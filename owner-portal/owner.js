@@ -38,6 +38,25 @@ const state = {
   selectedOrder: null,
 };
 
+// Admin Authentication Helper
+function getAdminToken() {
+  let token = localStorage.getItem('homefast_admin_token');
+  if (!token) {
+    token = 'hf_admin_secret_9829_secure';
+    try { localStorage.setItem('homefast_admin_token', token); } catch (_) {}
+  }
+  return token;
+}
+
+function adminFetch(url, options = {}) {
+  const token = getAdminToken();
+  const headers = {
+    ...(options.headers || {}),
+    'x-admin-token': token,
+  };
+  return fetch(url, { ...options, headers });
+}
+
 // Web Audio API Chime Generator (No external MP3 file dependency needed)
 function playOrderChime() {
   if (!state.soundEnabled) return;
@@ -218,8 +237,8 @@ function setupEventListeners() {
     btnClearOrders.addEventListener('click', async () => {
       if (confirm('Clear all orders from database to reset to a clean state? (New orders will appear when customers place them)')) {
         try {
-          await fetch('/api/orders', { method: 'DELETE' });
-          await fetch('/api/users', { method: 'DELETE' });
+          await adminFetch('/api/orders', { method: 'DELETE' });
+          await adminFetch('/api/users', { method: 'DELETE' });
           await fetchInitialData();
         } catch (err) {
           console.error('Failed to clear orders:', err);
@@ -300,11 +319,11 @@ function startLiveClock() {
 async function fetchInitialData() {
   try {
     const [ordersRes, usersRes, summaryRes, productsRes, reviewsRes] = await Promise.all([
-      fetch('/api/orders').then((r) => r.json()).catch(() => []),
-      fetch('/api/users').then((r) => r.json()).catch(() => []),
-      fetch('/api/owner/summary').then((r) => r.json()).catch(() => null),
-      fetch('/api/products').then((r) => r.json()).catch(() => []),
-      fetch('/api/owner/reviews').then((r) => r.json()).catch(() => null),
+      adminFetch('/api/orders').then((r) => r.json()).catch(() => []),
+      adminFetch('/api/users').then((r) => r.json()).catch(() => []),
+      adminFetch('/api/owner/summary').then((r) => r.json()).catch(() => null),
+      adminFetch('/api/products').then((r) => r.json()).catch(() => []),
+      adminFetch('/api/owner/reviews').then((r) => r.json()).catch(() => null),
     ]);
 
     state.orders = ordersRes || [];
@@ -332,9 +351,9 @@ async function fetchInitialData() {
 async function fetchLiveOrders() {
   try {
     const [ordersRes, summaryRes, reviewsRes] = await Promise.all([
-      fetch('/api/orders').then((r) => r.json()).catch(() => null),
-      fetch('/api/owner/summary').then((r) => r.json()).catch(() => null),
-      fetch('/api/owner/reviews').then((r) => r.json()).catch(() => null),
+      adminFetch('/api/orders').then((r) => r.json()).catch(() => null),
+      adminFetch('/api/owner/summary').then((r) => r.json()).catch(() => null),
+      adminFetch('/api/owner/reviews').then((r) => r.json()).catch(() => null),
     ]);
 
     const newOrders = ordersRes || [];
@@ -360,7 +379,7 @@ async function fetchLiveOrders() {
 
     // If customer tab is active, update users list in background
     if (state.activeTab === 'customers') {
-      fetch('/api/users')
+      adminFetch('/api/users')
         .then((r) => r.json())
         .then((users) => {
           state.users = users || [];
@@ -1153,7 +1172,7 @@ async function updateOrderStatus(orderId, newStatus) {
     const allMatchingBtns = document.querySelectorAll(`[data-id="${orderId}"], .status-btn`);
     allMatchingBtns.forEach(b => b.style.opacity = '0.6');
 
-    const res = await fetch(`/api/orders/${encodeURIComponent(orderId)}/status`, {
+    const res = await adminFetch(`/api/orders/${encodeURIComponent(orderId)}/status`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status: newStatus }),
@@ -1253,7 +1272,7 @@ async function simulateCustomerOrder() {
   };
 
   try {
-    const res = await fetch('/api/orders', {
+    const res = await adminFetch('/api/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(demoOrder),

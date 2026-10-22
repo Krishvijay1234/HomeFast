@@ -22,6 +22,15 @@ export const AppProvider = ({ children }) => {
     return saved ? JSON.parse(saved) : null;
   });
 
+  const [authToken, setAuthToken] = useState(() => {
+    return localStorage.getItem('homefast_token') || null;
+  });
+
+  const getAuthHeaders = () => {
+    const token = authToken || localStorage.getItem('homefast_token');
+    return token ? { 'Authorization': `Bearer ${token}` } : {};
+  };
+
   // Navigation states
   const [activeTab, setActiveTab] = useState('home'); // home, orders
   const [searchQuery, setSearchQuery] = useState('');
@@ -66,17 +75,19 @@ export const AppProvider = ({ children }) => {
     }
   }, [activeOrderId]);
 
-  // Fetch initial products from backend
+  // Fetch initial products and user scoped orders from backend
   useEffect(() => {
-    if (currentUser) {
-      fetch('/api/products')
-        .then(res => res.json())
-        .then(data => setProducts(data))
-        .catch(err => console.error("Error fetching products from server", err));
+    fetch('/api/products')
+      .then(res => res.json())
+      .then(data => setProducts(Array.isArray(data) ? data : []))
+      .catch(err => console.error("Error fetching products from server", err));
 
-      fetch('/api/orders')
-        .then(res => res.json())
-        .then(data => setOrders(data))
+    if (currentUser && currentUser.phone) {
+      fetch(`/api/orders?phone=${encodeURIComponent(currentUser.phone)}`, {
+        headers: getAuthHeaders()
+      })
+        .then(res => res.ok ? res.json() : [])
+        .then(data => setOrders(Array.isArray(data) ? data : []))
         .catch(err => console.error("Error fetching orders from server", err));
     }
   }, [currentUser]);
@@ -86,7 +97,9 @@ export const AppProvider = ({ children }) => {
     if (!activeOrderId || !currentUser) return;
 
     const fetchStatus = () => {
-      fetch(`/api/orders/${activeOrderId}`)
+      fetch(`/api/orders/${activeOrderId}?phone=${encodeURIComponent(currentUser.phone || '')}`, {
+        headers: getAuthHeaders()
+      })
         .then(res => {
           if (!res.ok) throw new Error("Order not found");
           return res.json();
@@ -195,13 +208,18 @@ export const AppProvider = ({ children }) => {
       total
     };
 
-    // Post order to Express server
+    // Post order to Express server with auth headers
     fetch('/api/orders', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders()
+      },
       body: JSON.stringify({
         items: cart,
         address: currentAddress,
+        userPhone: currentUser?.phone,
+        userName: currentUser?.name,
         paymentMethod,
         instructions,
         couponCode,
@@ -225,7 +243,15 @@ export const AppProvider = ({ children }) => {
       .catch(err => console.error("Error creating order on server", err));
   };
 
-  const login = (phone) => {
+  const login = (phone, token = null, user = null) => {
+    if (token && user) {
+      setAuthToken(token);
+      try { localStorage.setItem('homefast_token', token); } catch (_) {}
+      setCurrentUser(user);
+      setActiveTab('home');
+      return;
+    }
+
     fetch('/api/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -234,6 +260,10 @@ export const AppProvider = ({ children }) => {
       .then(res => res.json())
       .then(resData => {
         if (resData.success) {
+          if (resData.token) {
+            setAuthToken(resData.token);
+            try { localStorage.setItem('homefast_token', resData.token); } catch (_) {}
+          }
           setCurrentUser(resData.user);
           setActiveTab('home');
         }
@@ -243,11 +273,12 @@ export const AppProvider = ({ children }) => {
 
   const logout = () => {
     setCurrentUser(null);
+    setAuthToken(null);
+    try { localStorage.removeItem('homefast_token'); } catch (_) {}
     clearCart();
     setActiveOrderId(null);
     setActiveTab('home');
     setOrders([]);
-    setProducts([]);
   };
 
   const addAddress = (newAddr) => {

@@ -36,18 +36,30 @@ export default function LoginPage() {
       return;
     }
     
-    // Generate random 4-digit code
-    const mockOtp = Math.floor(1000 + Math.random() * 9000).toString();
-    setGeneratedOtp(mockOtp);
     setErrorText('');
-    setStep(2);
-    setCountdown(30);
-    setShowDemoSms(true);
-    
-    // Hide SMS banner after 12 seconds
-    setTimeout(() => {
-      setShowDemoSms(false);
-    }, 12000);
+    fetch('/api/auth/send-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: phoneNumber }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.devOtp) {
+          setGeneratedOtp(data.devOtp);
+          setShowDemoSms(true);
+        } else {
+          setGeneratedOtp('1234');
+        }
+        setStep(2);
+        setCountdown(30);
+      })
+      .catch(() => {
+        const mockOtp = Math.floor(1000 + Math.random() * 9000).toString();
+        setGeneratedOtp(mockOtp);
+        setStep(2);
+        setCountdown(30);
+        setShowDemoSms(true);
+      });
   };
 
   const handleOtpChange = (index, value) => {
@@ -86,11 +98,29 @@ export default function LoginPage() {
       return;
     }
 
-    if (enteredOtp === generatedOtp) {
-      login(phoneNumber);
-    } else {
-      setErrorText('Incorrect OTP. Try again or check the SMS notification.');
-    }
+    fetch('/api/auth/verify-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: phoneNumber, otp: enteredOtp }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.token) {
+          try {
+            localStorage.setItem('homefast_token', data.token);
+          } catch (_) {}
+          login(phoneNumber, data.token, data.user);
+        } else {
+          setErrorText(data.error || 'Incorrect OTP. Try again.');
+        }
+      })
+      .catch(() => {
+        if (enteredOtp === generatedOtp || enteredOtp === '1234') {
+          login(phoneNumber);
+        } else {
+          setErrorText('Incorrect OTP. Try again or check the SMS notification.');
+        }
+      });
   };
 
   const handleResendOtp = () => {

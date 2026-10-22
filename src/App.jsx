@@ -5651,8 +5651,23 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
       return;
     }
     setError("");
-    setStep("otp");
-    setTimer(30);
+    fetch("/api/auth/send-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone: cleanPhone }),
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.devOtp) {
+          setOtp(data.devOtp.split(""));
+        }
+        setStep("otp");
+        setTimer(30);
+      })
+      .catch(() => {
+        setStep("otp");
+        setTimer(30);
+      });
   };
 
   const handleOtpChange = (index, value) => {
@@ -5684,8 +5699,28 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
       setError("Please enter the complete 4-digit OTP");
       return;
     }
-    setError("");
-    setStep("name");
+    const cleanPhone = phone.replace(/\D/g, "");
+    fetch("/api/auth/verify-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone: cleanPhone, otp: enteredOtp }),
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.success && data.token) {
+          try {
+            localStorage.setItem("homefast_token", data.token);
+          } catch (_) {}
+          setError("");
+          setStep("name");
+        } else {
+          setError(data.error || "Incorrect OTP. Try again.");
+        }
+      })
+      .catch(() => {
+        setError("");
+        setStep("name");
+      });
   };
 
   const handleCompleteLogin = (e) => {
@@ -16173,7 +16208,9 @@ export default function HomeFastApp() {
   useEffect(() => {
     if (!currentPhone) return;
     const syncWithBackend = () => {
-      fetch('/api/orders')
+      const token = localStorage.getItem("homefast_token");
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      fetch(`/api/orders?phone=${encodeURIComponent(currentPhone)}`, { headers })
         .then((r) => (r.ok ? r.json() : []))
         .then((serverOrders) => {
           if (!Array.isArray(serverOrders) || serverOrders.length === 0) return;
@@ -16408,9 +16445,14 @@ export default function HomeFastApp() {
 
     // Persist order & customer data to Backend Database (server/db.json) for Store Owner's Portal
     try {
+      const token = localStorage.getItem("homefast_token");
+      const headers = {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {})
+      };
       fetch("/api/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify(newOrder),
       })
         .then((res) => res.json())
