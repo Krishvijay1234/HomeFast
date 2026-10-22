@@ -2335,7 +2335,6 @@ function ProductDetailModal({ product, isOpen, onClose, qty, onChange, onSharePr
           background: BRAND.white,
           borderTopLeftRadius: 22,
           borderTopRightRadius: 22,
-          maxHeight: "90vh",
           maxHeight: "90dvh",
           overflowY: "auto",
           overscrollBehavior: "contain",
@@ -3501,101 +3500,214 @@ function formatIndianAddress(data, lat, lng) {
 
 function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLocation, permissionState }) {
   const mapContainerRef = useRef(null);
-  const mapInstanceRef = useRef(null);
-  const tileLayerRef = useRef(null);
+  const leafletMapRef = useRef(null);
+  const leafletTileRef = useRef(null);
+  const googleMapRef = useRef(null);
   const [mapType, setMapType] = useState("roadmap"); // "roadmap" | "hybrid"
   const [isDragging, setIsDragging] = useState(false);
+  const [activeEngine, setActiveEngine] = useState("detecting"); // "google" | "tiles"
 
-  // Initialize Map
+  // Initialize Map Engine (Google Maps JavaScript API preferred)
   useEffect(() => {
-    const L = window.L;
-    if (!L || !mapContainerRef.current) return;
+    let unmounted = false;
+    let dragListener = null;
+    let idleListener = null;
 
-    if (!mapInstanceRef.current) {
-      const map = L.map(mapContainerRef.current, {
-        center: [lat, lng],
-        zoom: 17,
-        zoomControl: false,
-        attributionControl: false,
-      });
+    const setupGoogleMap = (maps) => {
+      if (!mapContainerRef.current || googleMapRef.current || unmounted) return;
 
-      // Google Maps Official Tile Layer
-      const googleTileUrl =
-        mapType === "hybrid"
-          ? "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}"
-          : "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}";
+      // Clean up Leaflet if it was temporarily initialized
+      if (leafletMapRef.current) {
+        try {
+          leafletMapRef.current.remove();
+        } catch (e) {}
+        leafletMapRef.current = null;
+      }
 
-      const layer = L.tileLayer(googleTileUrl, {
-        maxZoom: 20,
-        subdomains: ["mt0", "mt1", "mt2", "mt3"],
-      }).addTo(map);
+      try {
+        const map = new maps.Map(mapContainerRef.current, {
+          center: { lat: Number(lat) || 28.6369, lng: Number(lng) || 77.3712 },
+          zoom: 17,
+          mapTypeId: mapType === "hybrid" ? maps.MapTypeId.HYBRID : maps.MapTypeId.ROADMAP,
+          disableDefaultUI: true,
+          gestureHandling: "greedy",
+          clickableIcons: false,
+          fullscreenControl: false,
+          streetViewControl: false,
+        });
 
-      tileLayerRef.current = layer;
+        dragListener = map.addListener("dragstart", () => {
+          setIsDragging(true);
+        });
 
-      map.on("movestart", () => {
-        setIsDragging(true);
-      });
+        idleListener = map.addListener("idle", () => {
+          setIsDragging(false);
+          const center = map.getCenter();
+          if (center && onLocationChange) {
+            onLocationChange(center.lat(), center.lng());
+          }
+        });
 
-      map.on("moveend", () => {
-        setIsDragging(false);
-        const center = map.getCenter();
-        if (onLocationChange) {
-          onLocationChange(center.lat, center.lng);
+        googleMapRef.current = map;
+        setActiveEngine("google");
+      } catch (err) {
+        console.warn("[HomeFast] Google Maps API init error, falling back to tiles:", err);
+        setupLeafletMap();
+      }
+    };
+
+    const setupLeafletMap = () => {
+      const L = window.L;
+      if (!L || !mapContainerRef.current || leafletMapRef.current || googleMapRef.current || unmounted) return;
+
+      try {
+        if (mapContainerRef.current && mapContainerRef.current._leaflet_id) {
+          delete mapContainerRef.current._leaflet_id;
         }
-      });
 
-      mapInstanceRef.current = map;
+        const map = L.map(mapContainerRef.current, {
+          center: [Number(lat) || 28.6369, Number(lng) || 77.3712],
+          zoom: 17,
+          zoomControl: false,
+          attributionControl: false,
+        });
 
-      // Invalidate size after layout settles to guarantee complete rendering
-      setTimeout(() => {
-        if (mapInstanceRef.current) {
-          mapInstanceRef.current.invalidateSize();
+        const googleTileUrl =
+          mapType === "hybrid"
+            ? "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}"
+            : "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}";
+
+        const layer = L.tileLayer(googleTileUrl, {
+          maxZoom: 20,
+          subdomains: ["mt0", "mt1", "mt2", "mt3"],
+        }).addTo(map);
+
+        leafletTileRef.current = layer;
+
+        map.on("movestart", () => setIsDragging(true));
+        map.on("moveend", () => {
+          setIsDragging(false);
+          const center = map.getCenter();
+          if (onLocationChange) {
+            onLocationChange(center.lat, center.lng);
+          }
+        });
+
+        leafletMapRef.current = map;
+        setActiveEngine("tiles");
+
+        setTimeout(() => {
+          if (leafletMapRef.current) {
+            leafletMapRef.current.invalidateSize();
+          }
+        }, 150);
+      } catch (e) {
+        console.warn("[HomeFast] Leaflet tile init error:", e);
+      }
+    };
+
+    // If Google Maps API is already loaded in window
+    if (typeof window !== "undefined" && window.google?.maps?.Map) {
+      setupGoogleMap(window.google.maps);
+    } else {
+      // Listen for window event dispatched by HTML script loader
+      const onGoogleMapsReady = () => {
+        window.removeEventListener("google-maps-ready", onGoogleMapsReady);
+        if (!unmounted && window.google?.maps?.Map && !googleMapRef.current) {
+          setupGoogleMap(window.google.maps);
         }
-      }, 150);
+      };
+      window.addEventListener("google-maps-ready", onGoogleMapsReady);
+
+      // Safe timeout: if Google Maps JS API script doesn't resolve in 800ms, use resilient Leaflet Google tiles
+      const timer = setTimeout(() => {
+        if (!unmounted && !googleMapRef.current && !leafletMapRef.current) {
+          setupLeafletMap();
+        }
+      }, 800);
+
+      return () => {
+        window.removeEventListener("google-maps-ready", onGoogleMapsReady);
+        clearTimeout(timer);
+      };
     }
 
     return () => {
-      if (mapInstanceRef.current) {
-        mapInstanceRef.current.remove();
-        mapInstanceRef.current = null;
+      unmounted = true;
+      if (dragListener && window.google?.maps?.event) {
+        window.google.maps.event.removeListener(dragListener);
+      }
+      if (idleListener && window.google?.maps?.event) {
+        window.google.maps.event.removeListener(idleListener);
+      }
+      if (googleMapRef.current) {
+        googleMapRef.current = null;
+      }
+      if (leafletMapRef.current) {
+        try {
+          leafletMapRef.current.remove();
+        } catch (e) {}
+        leafletMapRef.current = null;
       }
     };
   }, []);
 
-  // Update center when props change from external search/GPS
+  // Sync center when props change from external search/GPS
   useEffect(() => {
-    if (mapInstanceRef.current) {
-      mapInstanceRef.current.invalidateSize();
-      const current = mapInstanceRef.current.getCenter();
+    if (googleMapRef.current) {
+      const center = googleMapRef.current.getCenter();
+      if (center && (Math.abs(center.lat() - lat) > 0.0001 || Math.abs(center.lng() - lng) > 0.0001)) {
+        googleMapRef.current.panTo({ lat: Number(lat), lng: Number(lng) });
+      }
+    } else if (leafletMapRef.current) {
+      leafletMapRef.current.invalidateSize();
+      const current = leafletMapRef.current.getCenter();
       if (Math.abs(current.lat - lat) > 0.0001 || Math.abs(current.lng - lng) > 0.0001) {
-        mapInstanceRef.current.flyTo([lat, lng], 17, { animate: true, duration: 0.8 });
+        leafletMapRef.current.flyTo([lat, lng], 17, { animate: true, duration: 0.8 });
       }
     }
   }, [lat, lng]);
 
   // Switch between Google Roadmap & Google Satellite
   const toggleMapType = () => {
-    const L = window.L;
     const nextType = mapType === "roadmap" ? "hybrid" : "roadmap";
     setMapType(nextType);
-    if (mapInstanceRef.current && L) {
-      if (tileLayerRef.current) {
-        mapInstanceRef.current.removeLayer(tileLayerRef.current);
+
+    if (googleMapRef.current && window.google?.maps) {
+      googleMapRef.current.setMapTypeId(
+        nextType === "hybrid" ? window.google.maps.MapTypeId.HYBRID : window.google.maps.MapTypeId.ROADMAP
+      );
+    } else if (leafletMapRef.current && window.L) {
+      if (leafletTileRef.current) {
+        leafletMapRef.current.removeLayer(leafletTileRef.current);
       }
       const newUrl =
         nextType === "hybrid"
           ? "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}"
           : "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}";
-      const layer = L.tileLayer(newUrl, {
+      const layer = window.L.tileLayer(newUrl, {
         maxZoom: 20,
         subdomains: ["mt0", "mt1", "mt2", "mt3"],
-      }).addTo(mapInstanceRef.current);
-      tileLayerRef.current = layer;
+      }).addTo(leafletMapRef.current);
+      leafletTileRef.current = layer;
     }
   };
 
-  const zoomIn = () => mapInstanceRef.current && mapInstanceRef.current.zoomIn();
-  const zoomOut = () => mapInstanceRef.current && mapInstanceRef.current.zoomOut();
+  const zoomIn = () => {
+    if (googleMapRef.current) {
+      googleMapRef.current.setZoom((googleMapRef.current.getZoom() || 17) + 1);
+    } else if (leafletMapRef.current) {
+      leafletMapRef.current.zoomIn();
+    }
+  };
+
+  const zoomOut = () => {
+    if (googleMapRef.current) {
+      googleMapRef.current.setZoom(Math.max(1, (googleMapRef.current.getZoom() || 17) - 1));
+    } else if (leafletMapRef.current) {
+      leafletMapRef.current.zoomOut();
+    }
+  };
 
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
 
@@ -3696,7 +3808,7 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
       </div>
 
       {/* Top Left: Google Maps Brand Badge & Layer Switcher */}
-      <div style={{ position: "absolute", top: 10, left: 10, zIndex: 1000, display: "flex", gap: 6 }}>
+      <div style={{ position: "absolute", top: 10, left: 10, zIndex: 1000, display: "flex", gap: 6, alignItems: "center" }}>
         <button
           type="button"
           onClick={toggleMapType}
@@ -3717,6 +3829,26 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
         >
           <span>{mapType === "roadmap" ? "🛰️ Satellite" : "🗺️ Google Map"}</span>
         </button>
+
+        {/* Google Maps Engine Active Indicator */}
+        <div
+          style={{
+            background: "rgba(255,255,255,0.96)",
+            border: "1px solid #DCD9D0",
+            padding: "5px 9px",
+            borderRadius: 8,
+            fontSize: 10.5,
+            fontWeight: 800,
+            color: "#1A73E8",
+            display: "flex",
+            alignItems: "center",
+            gap: 5,
+            boxShadow: "0 2px 8px rgba(0,0,0,0.14)",
+          }}
+        >
+          <span style={{ width: 6, height: 6, borderRadius: "50%", background: activeEngine === "google" ? "#34A853" : "#FBBC05", boxShadow: "0 0 5px rgba(52,168,83,0.6)" }} />
+          <span>{activeEngine === "google" ? "Google Maps API" : "Google Maps"}</span>
+        </div>
       </div>
 
       {/* Top Right: Open in Google Maps App Button */}
@@ -5652,8 +5784,23 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
       return;
     }
     setError("");
-    setStep("otp");
-    setTimer(30);
+    fetch("/api/auth/send-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone: cleanPhone }),
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.devOtp) {
+          setOtp(data.devOtp.split(""));
+        }
+        setStep("otp");
+        setTimer(30);
+      })
+      .catch(() => {
+        setStep("otp");
+        setTimer(30);
+      });
   };
 
   const handleOtpChange = (index, value) => {
@@ -5685,8 +5832,28 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
       setError("Please enter the complete 4-digit OTP");
       return;
     }
-    setError("");
-    setStep("name");
+    const cleanPhone = phone.replace(/\D/g, "");
+    fetch("/api/auth/verify-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone: cleanPhone, otp: enteredOtp }),
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.success && data.token) {
+          try {
+            localStorage.setItem("homefast_token", data.token);
+          } catch (_) {}
+          setError("");
+          setStep("name");
+        } else {
+          setError(data.error || "Incorrect OTP. Try again.");
+        }
+      })
+      .catch(() => {
+        setError("");
+        setStep("name");
+      });
   };
 
   const handleCompleteLogin = (e) => {
@@ -13154,6 +13321,7 @@ const clientMapStyles = `
 function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs = 0 }) {
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
+  const googleMapRef = useRef(null);
   const truckMarkerRef = useRef(null);
   const destMarkerRef = useRef(null);
   const routeCasingRef = useRef(null);
@@ -13161,6 +13329,14 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
   const remainingLineRef = useRef(null);
   const tileLayerRef = useRef(null);
 
+  const gTruckOverlayRef = useRef(null);
+  const gWarehouseOverlayRef = useRef(null);
+  const gDestOverlayRef = useRef(null);
+  const gCasingLineRef = useRef(null);
+  const gTraveledLineRef = useRef(null);
+  const gRemainingLineRef = useRef(null);
+
+  const [activeEngine, setActiveEngine] = useState("detecting"); // "google" | "leaflet"
   const [mapTheme, setMapTheme] = useState("default"); // "default" | "google" | "satellite"
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [useFallback, setUseFallback] = useState(false);
@@ -13307,89 +13483,189 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
     }
   }
 
-  // Auto-follow truck if enabled
-  useEffect(() => {
-    if (followTruck && mapInstanceRef.current && currentTruckCoord) {
-      mapInstanceRef.current.panTo(currentTruckCoord, { animate: true, duration: 0.5 });
+  // Google Maps HTML Overlay Helper
+  const createGoogleHtmlOverlay = (map, position, htmlContent, anchor = "center") => {
+    if (!window.google?.maps?.OverlayView) return null;
+
+    class CustomGOverlay extends window.google.maps.OverlayView {
+      constructor() {
+        super();
+        this.position = position;
+        this.html = htmlContent;
+        this.anchor = anchor;
+        this.div = document.createElement("div");
+        this.div.style.position = "absolute";
+        this.div.style.cursor = "pointer";
+        this.div.innerHTML = htmlContent;
+        this.setMap(map);
+      }
+      onAdd() {
+        const panes = this.getPanes();
+        if (panes && panes.overlayMouseTarget) {
+          panes.overlayMouseTarget.appendChild(this.div);
+        }
+      }
+      draw() {
+        if (!this.div || !this.position) return;
+        const projection = this.getProjection();
+        if (!projection) return;
+        const latLng = new window.google.maps.LatLng(this.position.lat, this.position.lng);
+        const point = projection.fromLatLngToDivPixel(latLng);
+        if (point) {
+          this.div.style.left = `${point.x}px`;
+          this.div.style.top = `${point.y}px`;
+          this.div.style.transform = this.anchor === "bottom" ? "translate(-50%, -100%)" : "translate(-50%, -50%)";
+        }
+      }
+      setPosition(newPos) {
+        this.position = newPos;
+        this.draw();
+      }
+      setHtml(newHtml) {
+        this.html = newHtml;
+        if (this.div) {
+          this.div.innerHTML = newHtml;
+        }
+      }
+      onRemove() {
+        if (this.div && this.div.parentNode) {
+          this.div.parentNode.removeChild(this.div);
+        }
+        this.div = null;
+      }
     }
-  }, [followTruck, currentTruckCoord]);
 
-  // Switch Tile Layer when mapTheme changes
+    return new CustomGOverlay();
+  };
+
+  // Initialize Map Engine (Google Maps API preferred, Leaflet as resilient backup)
   useEffect(() => {
-    const L = window.L;
-    if (!mapInstanceRef.current || !L) return;
+    let unmounted = false;
 
-    try {
-      if (tileLayerRef.current) {
-        mapInstanceRef.current.removeLayer(tileLayerRef.current);
-      }
+    const setupGoogleTrackingMap = (maps) => {
+      if (!mapContainerRef.current || googleMapRef.current || unmounted) return;
 
-      let newLayer;
-      if (mapTheme === "satellite") {
-        newLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
-          maxZoom: 20,
-          subdomains: ["mt0", "mt1", "mt2", "mt3"],
-        });
-      } else if (mapTheme === "google") {
-        newLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
-          maxZoom: 20,
-          subdomains: ["mt0", "mt1", "mt2", "mt3"],
-        });
-      } else {
-        newLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-          maxZoom: 19,
-          subdomains: ["a", "b", "c", "d"],
-        });
-      }
-
-      newLayer.addTo(mapInstanceRef.current);
-      tileLayerRef.current = newLayer;
-    } catch (e) {}
-  }, [mapTheme]);
-
-  // Ensure Leaflet is loaded and clean up on unmount
-  const [leafletReady, setLeafletReady] = useState(() => typeof window !== "undefined" && !!window.L);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.L) {
-      setLeafletReady(true);
-      return;
-    }
-    const interval = setInterval(() => {
-      if (window.L) {
-        setLeafletReady(true);
-        clearInterval(interval);
-      }
-    }, 150);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Cleanup map instance on unmount
-  useEffect(() => {
-    return () => {
       if (mapInstanceRef.current) {
         try {
           mapInstanceRef.current.remove();
         } catch (e) {}
         mapInstanceRef.current = null;
       }
-    };
-  }, []);
 
-  // Initialize Leaflet Map
-  useEffect(() => {
-    const L = window.L;
-    if (!L || !mapContainerRef.current) {
-      return;
-    }
+      try {
+        const centerLat = (HOMEFAST_WAREHOUSE.lat + destInfo.lat) / 2;
+        const centerLng = (HOMEFAST_WAREHOUSE.lng + destInfo.lng) / 2;
 
-    try {
-      if (mapContainerRef.current && mapContainerRef.current._leaflet_id) {
-        delete mapContainerRef.current._leaflet_id;
+        const gmap = new maps.Map(mapContainerRef.current, {
+          center: { lat: centerLat, lng: centerLng },
+          zoom: 15,
+          mapTypeId: mapTheme === "satellite" ? maps.MapTypeId.HYBRID : maps.MapTypeId.ROADMAP,
+          disableDefaultUI: true,
+          gestureHandling: "greedy",
+        });
+
+        googleMapRef.current = gmap;
+        setActiveEngine("google");
+
+        // 1. Warehouse Overlay: Vijayvargiya Sanitarywares
+        const whHtml = `
+          <div style="position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;">
+            <div style="background:#1B1F23;color:#FFFFFF;padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,0.35);border:2px solid #FFB627;display:flex;align-items:center;gap:6px;">
+              <span style="font-size:14px;">🏬</span>
+              <div>
+                <div style="color:#FFB627;font-size:9.5px;letter-spacing:0.4px;text-transform:uppercase;">HomeFast Hub</div>
+                <div style="font-size:11px;font-weight:800;">Vijayvargiya Sanitarywares</div>
+              </div>
+            </div>
+            <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #1B1F23;"></div>
+            <div style="width:14px;height:14px;border-radius:50%;background:#FFB627;border:3px solid #FFFFFF;box-shadow:0 0 10px #FFB627;margin-top:2px;"></div>
+          </div>
+        `;
+        gWarehouseOverlayRef.current = createGoogleHtmlOverlay(gmap, { lat: HOMEFAST_WAREHOUSE.lat, lng: HOMEFAST_WAREHOUSE.lng }, whHtml, "bottom");
+
+        // 2. Destination Overlay
+        const destHtml = `
+          <div style="position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;">
+            <div style="background:#0C831F;color:#FFFFFF;padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px rgba(12,131,31,0.4);border:2px solid #FFFFFF;display:flex;align-items:center;gap:5px;">
+              <span>📍</span>
+              <span>Delivery Address</span>
+            </div>
+            <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #0C831F;"></div>
+            <div style="width:14px;height:14px;border-radius:50%;background:#0C831F;border:3px solid #FFFFFF;box-shadow:0 0 10px #0C831F;margin-top:2px;"></div>
+          </div>
+        `;
+        gDestOverlayRef.current = createGoogleHtmlOverlay(gmap, { lat: destInfo.lat, lng: destInfo.lng }, destHtml, "bottom");
+
+        // 3. Polylines
+        const pathCoords = routeWaypoints.map(([lat, lng]) => ({ lat, lng }));
+
+        gCasingLineRef.current = new maps.Polyline({
+          path: pathCoords,
+          strokeColor: "#0C831F",
+          strokeOpacity: 0.20,
+          strokeWeight: 10,
+          map: gmap,
+        });
+
+        gRemainingLineRef.current = new maps.Polyline({
+          path: pathCoords,
+          strokeColor: "#F59E0B",
+          strokeOpacity: 0.95,
+          strokeWeight: 5,
+          map: gmap,
+        });
+
+        gTraveledLineRef.current = new maps.Polyline({
+          path: [pathCoords[0] || { lat: HOMEFAST_WAREHOUSE.lat, lng: HOMEFAST_WAREHOUSE.lng }],
+          strokeColor: "#0C831F",
+          strokeOpacity: 0.98,
+          strokeWeight: 6,
+          map: gmap,
+        });
+
+        // 4. Live Vehicle Overlay
+        const truckLabel = isMoving ? "🚚 Partner on the way" : (stage === 1 ? "📦 Packed at Warehouse" : done ? "✓ Arrived at Doorstep" : "HomeFast Express");
+        const truckHtml = `
+          <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
+            <div style="position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(12,131,31,0.22);animation:hfRadarPing 1.6s infinite;pointer-events:none;"></div>
+            <div style="position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(12,131,31,0.35);animation:hfRadarPing 1.6s 0.4s infinite;pointer-events:none;"></div>
+            <div style="background:#0C831F;color:#FFFFFF;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(12,131,31,0.45);border:2.5px solid #FFFFFF;z-index:2;transform:rotate(${heading}deg);transition:transform 0.35s ease;">
+              <span style="font-size:20px;">🚚</span>
+            </div>
+            <div style="position:absolute;top:44px;background:#1B1F23;color:#FFFFFF;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,0.35);border:1px solid #0C831F;display:flex;align-items:center;gap:4px;">
+              <span style="width:6px;height:6px;border-radius:50%;background:#10B981;box-shadow:0 0 6px #10B981;"></span>
+              <span>${truckLabel}</span>
+            </div>
+          </div>
+        `;
+
+        gTruckOverlayRef.current = createGoogleHtmlOverlay(
+          gmap,
+          { lat: currentTruckCoord[0], lng: currentTruckCoord[1] },
+          truckHtml,
+          "center"
+        );
+
+        if (routeWaypoints.length > 0) {
+          const bounds = new maps.LatLngBounds();
+          routeWaypoints.forEach(([lat, lng]) => bounds.extend({ lat, lng }));
+          gmap.fitBounds(bounds, { top: 50, right: 50, bottom: 50, left: 50 });
+        }
+      } catch (err) {
+        console.warn("[HomeFast] Google tracking map init failed, using Leaflet:", err);
+        setupLeafletTrackingMap();
       }
+    };
 
-      if (!mapInstanceRef.current) {
+    const setupLeafletTrackingMap = () => {
+      const L = window.L;
+      if (!L || !mapContainerRef.current || mapInstanceRef.current || googleMapRef.current || unmounted) return;
+
+      try {
+        if (mapContainerRef.current && mapContainerRef.current._leaflet_id) {
+          delete mapContainerRef.current._leaflet_id;
+        }
+
         const map = L.map(mapContainerRef.current, {
           center: [(HOMEFAST_WAREHOUSE.lat + destInfo.lat) / 2, (HOMEFAST_WAREHOUSE.lng + destInfo.lng) / 2],
           zoom: 15,
@@ -13397,14 +13673,12 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
           attributionControl: false,
         });
 
-        // Base Layer (Clean modern vector)
         const initialLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
           maxZoom: 19,
           subdomains: ["a", "b", "c", "d"],
         }).addTo(map);
         tileLayerRef.current = initialLayer;
 
-        // 1. Warehouse Marker: Vijayvargiya Sanitarywares
         const warehouseIcon = L.divIcon({
           className: "hf-warehouse-marker",
           html: `
@@ -13423,19 +13697,8 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
           iconSize: [0, 0],
         });
 
-        const warehouseMarker = L.marker([HOMEFAST_WAREHOUSE.lat, HOMEFAST_WAREHOUSE.lng], { icon: warehouseIcon }).addTo(map);
-        warehouseMarker.bindPopup(`
-          <div style="font-family:sans-serif;padding:6px;">
-            <div style="font-size:10px;font-weight:800;color:#0C831F;text-transform:uppercase;letter-spacing:0.5px;">● Verified Fulfillment Hub</div>
-            <div style="font-weight:800;font-size:13.5px;color:#1B1F23;margin-top:2px;">Vijayvargiya Sanitarywares</div>
-            <div style="font-size:11px;color:#555;margin-top:2px;">Plot 14, Kala Patthar Marg, Indirapuram</div>
-            <div style="margin-top:6px;font-size:11px;font-weight:700;color:#0C831F;display:flex;align-items:center;gap:4px;">
-              ✓ Dispatched via Tata Ace EV
-            </div>
-          </div>
-        `);
+        L.marker([HOMEFAST_WAREHOUSE.lat, HOMEFAST_WAREHOUSE.lng], { icon: warehouseIcon }).addTo(map);
 
-        // 2. Destination Marker
         const destIcon = L.divIcon({
           className: "hf-dest-marker",
           html: `
@@ -13453,16 +13716,7 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
 
         const destMarker = L.marker([destInfo.lat, destInfo.lng], { icon: destIcon }).addTo(map);
         destMarkerRef.current = destMarker;
-        destMarker.bindPopup(`
-          <div style="font-family:sans-serif;padding:6px;">
-            <div style="font-size:10px;font-weight:800;color:#0C831F;text-transform:uppercase;">Drop-off Location</div>
-            <div style="font-weight:800;font-size:13px;color:#1B1F23;margin-top:2px;">${destInfo.label}</div>
-            <div style="font-size:11px;color:#666;margin-top:3px;line-height:1.3;">${destInfo.full}</div>
-          </div>
-        `);
 
-        // 3. Real Road Polylines
-        // Ambient road glow casing
         const casing = L.polyline(routeWaypoints, {
           color: "#0C831F",
           weight: 10,
@@ -13472,7 +13726,6 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
         }).addTo(map);
         routeCasingRef.current = casing;
 
-        // Remaining road route (dashed amber)
         const remLine = L.polyline(routeWaypoints, {
           color: "#F59E0B",
           weight: 5,
@@ -13483,7 +13736,6 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
         }).addTo(map);
         remainingLineRef.current = remLine;
 
-        // Traveled road path (solid emerald green)
         const travLine = L.polyline([routeWaypoints[0] || [HOMEFAST_WAREHOUSE.lat, HOMEFAST_WAREHOUSE.lng]], {
           color: "#0C831F",
           weight: 6,
@@ -13493,7 +13745,6 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
         }).addTo(map);
         traveledLineRef.current = travLine;
 
-        // 4. Live Vehicle Marker
         const truckLabel = isMoving ? "🚚 Partner on the way" : (stage === 1 ? "📦 Packed at Warehouse" : done ? "✓ Arrived at Doorstep" : "HomeFast Express");
         const truckIcon = L.divIcon({
           className: "hf-truck-marker",
@@ -13521,76 +13772,194 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
         }
 
         mapInstanceRef.current = map;
+        setActiveEngine("leaflet");
+      } catch (err) {
+        console.warn("[HomeFast] Leaflet init error:", err);
+        setUseFallback(true);
       }
-    } catch (err) {
-      console.warn("Leaflet init error, using fallback view:", err);
-      setUseFallback(true);
+    };
+
+    if (typeof window !== "undefined" && window.google?.maps?.Map) {
+      setupGoogleTrackingMap(window.google.maps);
+    } else {
+      const onGoogleMapsReady = () => {
+        window.removeEventListener("google-maps-ready", onGoogleMapsReady);
+        if (!unmounted && window.google?.maps?.Map && !googleMapRef.current) {
+          setupGoogleTrackingMap(window.google.maps);
+        }
+      };
+      window.addEventListener("google-maps-ready", onGoogleMapsReady);
+
+      const timer = setTimeout(() => {
+        if (!unmounted && !googleMapRef.current && !mapInstanceRef.current) {
+          setupLeafletTrackingMap();
+        }
+      }, 800);
+
+      return () => {
+        window.removeEventListener("google-maps-ready", onGoogleMapsReady);
+        clearTimeout(timer);
+      };
     }
-  }, [destInfo, leafletReady]);
+
+    return () => {
+      unmounted = true;
+      if (gTruckOverlayRef.current) gTruckOverlayRef.current.onRemove();
+      if (gWarehouseOverlayRef.current) gWarehouseOverlayRef.current.onRemove();
+      if (gDestOverlayRef.current) gDestOverlayRef.current.onRemove();
+      if (gCasingLineRef.current) gCasingLineRef.current.setMap(null);
+      if (gRemainingLineRef.current) gRemainingLineRef.current.setMap(null);
+      if (gTraveledLineRef.current) gTraveledLineRef.current.setMap(null);
+      googleMapRef.current = null;
+      if (mapInstanceRef.current) {
+        try {
+          mapInstanceRef.current.remove();
+        } catch (e) {}
+        mapInstanceRef.current = null;
+      }
+    };
+  }, [destInfo]);
 
   // Update polylines when routeWaypoints change (e.g. from live OSRM response)
   useEffect(() => {
-    const L = window.L;
-    if (!mapInstanceRef.current || !L || routeWaypoints.length === 0) return;
-
-    try {
-      if (routeCasingRef.current) {
-        routeCasingRef.current.setLatLngs(routeWaypoints);
-      }
-      if (destMarkerRef.current) {
-        destMarkerRef.current.setLatLng([destInfo.lat, destInfo.lng]);
-      }
+    // 1. Google Maps Engine Update
+    if (googleMapRef.current && window.google?.maps && routeWaypoints.length > 0) {
+      const pathCoords = routeWaypoints.map(([lat, lng]) => ({ lat, lng }));
+      if (gCasingLineRef.current) gCasingLineRef.current.setPath(pathCoords);
+      if (gDestOverlayRef.current) gDestOverlayRef.current.setPosition({ lat: destInfo.lat, lng: destInfo.lng });
       if (!followTruck) {
-        mapInstanceRef.current.fitBounds(L.latLngBounds(routeWaypoints), { padding: [50, 50], animate: true });
+        const bounds = new window.google.maps.LatLngBounds();
+        pathCoords.forEach((p) => bounds.extend(p));
+        googleMapRef.current.fitBounds(bounds, { top: 50, right: 50, bottom: 50, left: 50 });
       }
-    } catch (e) {}
+    }
+
+    // 2. Leaflet Engine Update
+    const L = window.L;
+    if (mapInstanceRef.current && L && routeWaypoints.length > 0) {
+      try {
+        if (routeCasingRef.current) routeCasingRef.current.setLatLngs(routeWaypoints);
+        if (destMarkerRef.current) destMarkerRef.current.setLatLng([destInfo.lat, destInfo.lng]);
+        if (!followTruck) {
+          mapInstanceRef.current.fitBounds(L.latLngBounds(routeWaypoints), { padding: [50, 50], animate: true });
+        }
+      } catch (e) {}
+    }
   }, [routeWaypoints, destInfo, followTruck]);
 
   // Update vehicle position, heading, and live traveled/remaining paths
   useEffect(() => {
+    const truckLabel = isMoving ? "🚚 Partner on the way" : (stage === 1 ? "📦 Packed at Warehouse" : done ? "✓ Arrived at Doorstep" : "HomeFast Express");
+    const truckHtml = `
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
+        <div style="position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(12,131,31,0.22);animation:hfRadarPing 1.6s infinite;pointer-events:none;"></div>
+        <div style="position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(12,131,31,0.35);animation:hfRadarPing 1.6s 0.4s infinite;pointer-events:none;"></div>
+        <div style="background:#0C831F;color:#FFFFFF;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(12,131,31,0.45);border:2.5px solid #FFFFFF;z-index:2;transform:rotate(${heading}deg);transition:transform 0.35s ease;">
+          <span style="font-size:20px;">🚚</span>
+        </div>
+        <div style="position:absolute;top:44px;background:#1B1F23;color:#FFFFFF;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,0.35);border:1px solid #0C831F;display:flex;align-items:center;gap:4px;">
+          <span style="width:6px;height:6px;border-radius:50%;background:#10B981;box-shadow:0 0 6px #10B981;"></span>
+          <span>${truckLabel}</span>
+        </div>
+      </div>
+    `;
+
+    // 1. Google Maps Engine live update
+    if (googleMapRef.current && currentTruckCoord) {
+      try {
+        if (gTruckOverlayRef.current) {
+          gTruckOverlayRef.current.setPosition({ lat: currentTruckCoord[0], lng: currentTruckCoord[1] });
+          gTruckOverlayRef.current.setHtml(truckHtml);
+        }
+
+        const traveled = routeWaypoints.slice(0, currentCoordIndex + 1).map(([lat, lng]) => ({ lat, lng }));
+        const remaining = routeWaypoints.slice(currentCoordIndex).map(([lat, lng]) => ({ lat, lng }));
+
+        if (gTraveledLineRef.current) {
+          gTraveledLineRef.current.setPath(traveled.length > 0 ? traveled : [{ lat: routeWaypoints[0][0], lng: routeWaypoints[0][1] }]);
+        }
+        if (gRemainingLineRef.current) {
+          gRemainingLineRef.current.setPath(remaining.length > 0 ? remaining : [{ lat: routeWaypoints[routeWaypoints.length - 1][0], lng: routeWaypoints[routeWaypoints.length - 1][1] }]);
+        }
+
+        if (followTruck) {
+          googleMapRef.current.panTo({ lat: currentTruckCoord[0], lng: currentTruckCoord[1] });
+        }
+      } catch (e) {}
+    }
+
+    // 2. Leaflet Engine live update
     const L = window.L;
-    if (!mapInstanceRef.current || !L) return;
+    if (mapInstanceRef.current && L) {
+      try {
+        if (truckMarkerRef.current && currentTruckCoord) {
+          truckMarkerRef.current.setLatLng(currentTruckCoord);
+          const truckIcon = L.divIcon({
+            className: "hf-truck-marker",
+            html: truckHtml,
+            iconSize: [0, 0],
+          });
+          truckMarkerRef.current.setIcon(truckIcon);
+        }
 
-    try {
-      if (truckMarkerRef.current && currentTruckCoord) {
-        truckMarkerRef.current.setLatLng(currentTruckCoord);
+        const traveled = routeWaypoints.slice(0, currentCoordIndex + 1);
+        const remaining = routeWaypoints.slice(currentCoordIndex);
 
-        const truckLabel = isMoving ? "🚚 Partner on the way" : (stage === 1 ? "📦 Packed at Warehouse" : done ? "✓ Arrived at Doorstep" : "HomeFast Express");
-        const truckIcon = L.divIcon({
-          className: "hf-truck-marker",
-          html: `
-            <div style="position:relative;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);">
-              <div style="position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(12,131,31,0.22);animation:hfRadarPing 1.6s infinite;pointer-events:none;"></div>
-              <div style="position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(12,131,31,0.35);animation:hfRadarPing 1.6s 0.4s infinite;pointer-events:none;"></div>
-              <div style="background:#0C831F;color:#FFFFFF;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(12,131,31,0.45);border:2.5px solid #FFFFFF;z-index:2;transform:rotate(${heading}deg);transition:transform 0.35s ease;">
-                <span style="font-size:20px;">🚚</span>
-              </div>
-              <div style="position:absolute;top:44px;background:#1B1F23;color:#FFFFFF;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,0.35);border:1px solid #0C831F;display:flex;align-items:center;gap:4px;">
-                <span style="width:6px;height:6px;border-radius:50%;background:#10B981;box-shadow:0 0 6px #10B981;"></span>
-                <span>${truckLabel}</span>
-              </div>
-            </div>
-          `,
-          iconSize: [0, 0],
-        });
-        truckMarkerRef.current.setIcon(truckIcon);
-      }
+        if (traveledLineRef.current) {
+          traveledLineRef.current.setLatLngs(traveled.length > 0 ? traveled : [routeWaypoints[0]]);
+        }
+        if (remainingLineRef.current) {
+          remainingLineRef.current.setLatLngs(remaining.length > 0 ? remaining : [routeWaypoints[routeWaypoints.length - 1]]);
+        }
 
-      // Update real road traveled & remaining segments
-      const traveled = routeWaypoints.slice(0, currentCoordIndex + 1);
-      const remaining = routeWaypoints.slice(currentCoordIndex);
+        if (followTruck && currentTruckCoord) {
+          mapInstanceRef.current.panTo(currentTruckCoord, { animate: true, duration: 0.5 });
+        }
+      } catch (e) {}
+    }
+  }, [currentCoordIndex, currentTruckCoord, heading, routeWaypoints, isMoving, done, stage, followTruck]);
 
-      if (traveledLineRef.current) {
-        traveledLineRef.current.setLatLngs(traveled.length > 0 ? traveled : [routeWaypoints[0]]);
-      }
-      if (remainingLineRef.current) {
-        remainingLineRef.current.setLatLngs(remaining.length > 0 ? remaining : [routeWaypoints[routeWaypoints.length - 1]]);
-      }
-    } catch (e) {}
-  }, [currentCoordIndex, currentTruckCoord, heading, routeWaypoints, isMoving, done, stage]);
+  // Switch Map Theme / Layer
+  useEffect(() => {
+    if (googleMapRef.current && window.google?.maps) {
+      googleMapRef.current.setMapTypeId(
+        mapTheme === "satellite" ? window.google.maps.MapTypeId.HYBRID : window.google.maps.MapTypeId.ROADMAP
+      );
+    }
+    const L = window.L;
+    if (mapInstanceRef.current && L) {
+      try {
+        if (tileLayerRef.current) {
+          mapInstanceRef.current.removeLayer(tileLayerRef.current);
+        }
+        let newLayer;
+        if (mapTheme === "satellite") {
+          newLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
+            maxZoom: 20,
+            subdomains: ["mt0", "mt1", "mt2", "mt3"],
+          });
+        } else if (mapTheme === "google") {
+          newLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+            maxZoom: 20,
+            subdomains: ["mt0", "mt1", "mt2", "mt3"],
+          });
+        } else {
+          newLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+            maxZoom: 19,
+            subdomains: ["a", "b", "c", "d"],
+          });
+        }
+        newLayer.addTo(mapInstanceRef.current);
+        tileLayerRef.current = newLayer;
+      } catch (e) {}
+    }
+  }, [mapTheme]);
 
   const handleCenterTruck = () => {
-    if (mapInstanceRef.current && currentTruckCoord) {
+    if (googleMapRef.current && currentTruckCoord) {
+      googleMapRef.current.panTo({ lat: currentTruckCoord[0], lng: currentTruckCoord[1] });
+      setFollowTruck(true);
+    } else if (mapInstanceRef.current && currentTruckCoord) {
       mapInstanceRef.current.panTo(currentTruckCoord, { animate: true, duration: 0.6 });
       setFollowTruck(true);
     }
@@ -13598,9 +13967,12 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
 
   const handleFitRoute = () => {
     setFollowTruck(false);
-    const L = window.L;
-    if (mapInstanceRef.current && L && routeWaypoints.length > 0) {
-      mapInstanceRef.current.fitBounds(L.latLngBounds(routeWaypoints), { padding: [50, 50], animate: true });
+    if (googleMapRef.current && window.google?.maps && routeWaypoints.length > 0) {
+      const bounds = new window.google.maps.LatLngBounds();
+      routeWaypoints.forEach(([lat, lng]) => bounds.extend({ lat, lng }));
+      googleMapRef.current.fitBounds(bounds, { top: 50, right: 50, bottom: 50, left: 50 });
+    } else if (mapInstanceRef.current && window.L && routeWaypoints.length > 0) {
+      mapInstanceRef.current.fitBounds(window.L.latLngBounds(routeWaypoints), { padding: [50, 50], animate: true });
     }
   };
 
@@ -13702,7 +14074,7 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
                 animation: "hfPulseDot 1.4s infinite",
               }}
             />
-            <span>LIVE GPS ROAD ROUTE</span>
+            <span>{activeEngine === "google" ? "⚡ GOOGLE MAPS API LIVE" : "LIVE GPS ROAD ROUTE"}</span>
           </div>
 
           <div
@@ -15959,6 +16331,7 @@ export default function HomeFastApp() {
       return {};
     }
   });
+  const [isPhoneMode, setIsPhoneMode] = useState(false);
 
   const handleSaveDeliveryFeedback = (orderId, feedbackObj) => {
     // Post to Backend Server for Owner Portal
@@ -16174,7 +16547,9 @@ export default function HomeFastApp() {
   useEffect(() => {
     if (!currentPhone) return;
     const syncWithBackend = () => {
-      fetch('/api/orders')
+      const token = localStorage.getItem("homefast_token");
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      fetch(`/api/orders?phone=${encodeURIComponent(currentPhone)}`, { headers })
         .then((r) => (r.ok ? r.json() : []))
         .then((serverOrders) => {
           if (!Array.isArray(serverOrders) || serverOrders.length === 0) return;
@@ -16409,9 +16784,14 @@ export default function HomeFastApp() {
 
     // Persist order & customer data to Backend Database (server/db.json) for Store Owner's Portal
     try {
+      const token = localStorage.getItem("homefast_token");
+      const headers = {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {})
+      };
       fetch("/api/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify(newOrder),
       })
         .then((res) => res.json())
@@ -16432,11 +16812,11 @@ export default function HomeFastApp() {
 
   return (
     <div
-      className="homefast-mobile-frame"
+      className={`homefast-mobile-frame ${isPhoneMode ? "phone-view-mode" : ""}`}
       style={{
         fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         width: "100%",
-        maxWidth: 440,
+        maxWidth: isPhoneMode ? 440 : 1240,
         margin: "0 auto",
         background: BRAND.paper,
         position: "relative",
@@ -16446,8 +16826,29 @@ export default function HomeFastApp() {
         overflowX: "hidden",
         boxSizing: "border-box",
         WebkitFontSmoothing: "antialiased",
+        boxShadow: isPhoneMode ? "0 0 40px rgba(0,0,0,0.15)" : "none",
+        transition: "max-width 0.3s ease",
       }}
     >
+      <div className="view-mode-toggle-bar">
+        <span>🌐 HomeFast Official Website</span>
+        <div style={{ display: "flex", gap: 6 }}>
+          <button
+            type="button"
+            className={`view-mode-btn ${!isPhoneMode ? "active" : ""}`}
+            onClick={() => setIsPhoneMode(false)}
+          >
+            🖥️ Full Website View
+          </button>
+          <button
+            type="button"
+            className={`view-mode-btn ${isPhoneMode ? "active" : ""}`}
+            onClick={() => setIsPhoneMode(true)}
+          >
+            📱 Mobile App View
+          </button>
+        </div>
+      </div>
       {view === "home" && (
         <>
           <TopBar activeAddress={activeAddress} onOpenAddress={() => setAddressModalOpen(true)} cartCount={cartCount} onCartClick={() => setCartOpen(true)} query={query} setQuery={setQuery} view={view} setView={setView} ordersCount={userOrders.length} user={user} onOpenLogin={() => setLoginModalOpen(true)} onOpenAccount={() => setAccountDrawerOpen(true)} />
@@ -16566,8 +16967,8 @@ export default function HomeFastApp() {
                   <div
                     style={{
                       display: "grid",
-                      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                      gap: 10,
+                      gridTemplateColumns: isPhoneMode ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(240px, 1fr))",
+                      gap: 12,
                       padding: "0 16px 20px",
                     }}
                   >
@@ -16779,8 +17180,8 @@ export default function HomeFastApp() {
                       <div
                         style={{
                           display: "grid",
-                          gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                          gap: 10,
+                          gridTemplateColumns: isPhoneMode ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(240px, 1fr))",
+                          gap: 12,
                           padding: "0 16px 16px",
                         }}
                       >
@@ -16884,8 +17285,8 @@ export default function HomeFastApp() {
                       <div
                         style={{
                           display: "grid",
-                          gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                          gap: 10,
+                          gridTemplateColumns: isPhoneMode ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(240px, 1fr))",
+                          gap: 12,
                           padding: "0 16px 16px",
                         }}
                       >
@@ -16903,7 +17304,7 @@ export default function HomeFastApp() {
             <div style={{ height: 8 }} />
           </div>
           {cartCount > 0 && !cartOpen && (
-            <div style={{ position: "fixed", bottom: "calc(64px + env(safe-area-inset-bottom, 0px))", left: "50%", transform: "translateX(-50%)", width: "calc(100% - 24px)", maxWidth: 416, zIndex: 45, padding: 0 }}>
+            <div style={{ position: "fixed", bottom: "calc(64px + env(safe-area-inset-bottom, 0px))", left: "50%", transform: "translateX(-50%)", width: "calc(100% - 24px)", maxWidth: isPhoneMode ? 416 : 800, zIndex: 45, padding: 0 }}>
               <button
                 onClick={() => setCartOpen(true)}
                 style={{
@@ -17095,7 +17496,7 @@ export default function HomeFastApp() {
           left: "50%",
           transform: "translateX(-50%)",
           width: "100%",
-          maxWidth: 440,
+          maxWidth: isPhoneMode ? 440 : 1240,
           zIndex: 50,
           background: BRAND.white,
           borderTop: "1px solid #EAE8E0",

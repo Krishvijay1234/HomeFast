@@ -14,7 +14,25 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <meta name="description" content="Get premium quality hardware, sanitaryware, and plywood delivered to your doorstep in under 59 minutes with HomeFast. Heavy-duty tools, fixtures, and materials on-demand." />
-    <!-- Leaflet & Google Maps Engine -->
+    <!-- Google Maps JavaScript API Engine -->
+    <script>
+      (function() {
+        window.initGoogleMaps = function() {
+          window.__googleMapsReady = true;
+          window.dispatchEvent(new Event('google-maps-ready'));
+        };
+        const script = document.createElement('script');
+        const key = (typeof window !== 'undefined' && window.GOOGLE_MAPS_API_KEY) || (typeof localStorage !== 'undefined' && localStorage.getItem('google_maps_api_key')) || "";
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${key}&libraries=places,geometry&callback=initGoogleMaps&loading=async`;
+        script.async = true;
+        script.defer = true;
+        script.onerror = function() {
+          console.warn("Google Maps JS API failed to load, using adaptive map fallback.");
+        };
+        document.head.appendChild(script);
+      })();
+    </script>
+    <!-- Fallback Map Engine -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
       <!-- High-Priority Image Preloads for Instant Initial Render -->
