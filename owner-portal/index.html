@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeFast Store Owner Portal — Live Orders & Customer Database</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="owner.css" />
+  <!-- Leaflet CSS for customer map preview -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Navigation Header -->
+    <header class="owner-header">
+      <div class="header-left">
+        <div class="brand-logo">
+          <div class="logo-icon">⚡</div>
+          <div class="brand-text">
+            <div class="brand-title">HomeFast <span>Owner Portal</span></div>
+            <div class="brand-sub">Store Manager &amp; Jaipur Central Hub #1</div>
+          </div>
+        </div>
+        <div class="store-status-pill online">
+          <span class="status-dot"></span>
+          <span>STORE ONLINE</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="live-sync-indicator" id="syncStatus">
+          <span class="sync-dot pulse"></span>
+          <span class="sync-text">Live Auto-Sync Active (3s)</span>
+        </div>
+        <div class="header-clock" id="liveClock">--:--:--</div>
+      </div>
+
+      <div class="header-right">
+        <!-- Sound Toggle -->
+        <button class="sound-toggle-btn" id="soundToggleBtn" title="Toggle audio chime for incoming orders">
+          <span id="soundIcon">🔔</span>
+          <span id="soundLabel">Sound ON</span>
+        </button>
+
+        <!-- Customer Store Link -->
+        <a href="/" target="_blank" class="store-link-btn" title="Open customer app in new tab">
+          <span>🛍️ Customer App</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+
+        <!-- Owner Avatar -->
+        <div class="owner-badge">
+          <div class="owner-avatar">👑</div>
+          <div class="owner-info">
+            <span class="owner-name">Krish Vijay</span>
+            <span class="owner-role">Store Owner</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="owner-main">
+      <!-- KPI Stats Banner Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card revenue-card">
+          <div class="kpi-header">
+            <span class="kpi-label">TODAY'S REVENUE</span>
+            <span class="kpi-icon">💰</span>
+          </div>
+          <div class="kpi-value" id="kpiTodayRevenue">₹0</div>
+          <div class="kpi-sub" id="kpiTodayCount">0 orders received today</div>
+        </div>
+
+        <div class="kpi-card orders-card">
+          <div class="kpi-header">
+            <span class="kpi-label">ACTIVE / PENDING ORDERS</span>
+            <span class="kpi-icon">⚡</span>
+          </div>
+          <div class="kpi-value text-amber" id="kpiActiveOrders">0</div>
+          <div class="kpi-sub" id="kpiTotalOrders">Total all-time orders: 0</div>
+        </div>
+
+        <div class="kpi-card speed-card">
+          <div class="kpi-header">
+            <span class="kpi-label">SPEED DISPATCH RATIO</span>
+            <span class="kpi-icon">🚚</span>
+          </div>
+          <div class="kpi-speed-row">
+            <div class="speed-item">
+              <span class="speed-badge express">⚡ 59-Min</span>
+              <strong id="kpi59Count">0</strong>
+            </div>
+            <div class="speed-item">
+              <span class="speed-badge heavy">🚚 1-Day</span>
+              <strong id="kpi1DayCount">0</strong>
+            </div>
+          </div>
+          <div class="kpi-sub">Quick Commerce vs Heavy Supply</div>
+        </div>
+
+        <div class="kpi-card users-card">
+          <div class="kpi-header">
+            <span class="kpi-label">TOTAL CUSTOMERS</span>
+            <span class="kpi-icon">👥</span>
+          </div>
+          <div class="kpi-value text-blue" id="kpiTotalCustomers">0</div>
+          <div class="kpi-sub" id="kpiTotalSpend">All-Time Revenue: ₹0</div>
+        </div>
+      </section>
+
+      <!-- View Navigation Tabs -->
+      <div class="view-tabs-container">
+        <div class="view-tabs">
+          <button class="view-tab active" data-tab="orders" id="tabOrders">
+            <span class="tab-icon">📦</span>
+            <span>Live Orders</span>
+            <span class="tab-badge" id="badgeActiveCount">0</span>
+          </button>
+          <button class="view-tab" data-tab="customers" id="tabCustomers">
+            <span class="tab-icon">👥</span>
+            <span>Customer Database</span>
+            <span class="tab-badge secondary" id="badgeCustomersCount">0</span>
+          </button>
+          <button class="view-tab" data-tab="analytics" id="tabAnalytics">
+            <span class="tab-icon">📊</span>
+            <span>Sales Analytics</span>
+          </button>
+          <button class="view-tab" data-tab="inventory" id="tabInventory">
+            <span class="tab-icon">🗄️</span>
+            <span>Inventory Watch</span>
+          </button>
+          <button class="view-tab" data-tab="feedback" id="tabFeedback">
+            <span class="tab-icon">⭐</span>
+            <span>Customer Feedback</span>
+            <span class="tab-badge secondary" id="badgeFeedbackCount">0</span>
+          </button>
+        </div>
+
+        <div class="view-controls">
+          <button class="action-btn-sm" id="btnRefresh" title="Refresh all data from server">
+            <span class="btn-icon">🔄</span>
+            <span>Refresh Now</span>
+          </button>
+          <button class="action-btn-sm danger" id="btnClearOrders" title="Clear past orders and reset to clean state">
+            <span class="btn-icon">🗑️</span>
+            <span>Clear Orders</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: LIVE ORDERS VIEW -->
+      <section class="tab-pane active" id="paneOrders">
+        <!-- Order Filters Toolbar -->
+        <div class="orders-toolbar">
+          <div class="filter-pills-group" id="statusFilters">
+            <button class="filter-pill active" data-status="all">All Orders (<span id="countFilterAll">0</span>)</button>
+            <button class="filter-pill" data-status="placed">🟡 New / Placed (<span id="countFilterPlaced">0</span>)</button>
+            <button class="filter-pill" data-status="accepted">🔵 Accepted / Packing (<span id="countFilterAccepted">0</span>)</button>
+            <button class="filter-pill" data-status="dispatched">🟣 Out for Delivery (<span id="countFilterDispatched">0</span>)</button>
+            <button class="filter-pill" data-status="delivered">🟢 Delivered (<span id="countFilterDelivered">0</span>)</button>
+            <button class="filter-pill" data-status="cancelled">🔴 Cancelled (<span id="countFilterCancelled">0</span>)</button>
+          </div>
+
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="orderSearchInput" placeholder="Search by Order ID, Customer Name, Mobile, or Jaipur Locality..." />
+            <button class="clear-search-btn" id="btnClearOrderSearch" style="display:none;">✕</button>
+          </div>
+        </div>
+
+        <!-- Orders Grid / List -->
+        <div class="orders-container" id="ordersContainer">
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <div>Loading live orders from database...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CUSTOMER DATABASE VIEW -->
+      <section class="tab-pane" id="paneCustomers">
+        <div class="section-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Registered &amp; Ordering Customers</h2>
+              <p class="section-desc">Real-time database of every customer who ordered from HomeFast, their verified phone numbers, saved Jaipur delivery addresses, and lifetime order history.</p>
+            </div>
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="customerSearchInput" placeholder="Search customer by name, mobile number, or address..." />
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table" id="customersTable">
+              <thead>
+                <tr>
+                  <th>CUSTOMER</th>
+                  <th>PHONE NUMBER</th>
+                  <th>PRIMARY DELIVERY ADDRESS</th>
+                  <th>TOTAL ORDERS</th>
+                  <th>LIFETIME VALUE</th>
+                  <th>LAST ORDER DATE</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody">
+                <tr>
+                  <td colspan="7" class="text-center py-8">Loading customer records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SALES ANALYTICS VIEW -->
+      <section class="tab-pane" id="paneAnalytics">
+        <div class="analytics-grid">
+          <div class="section-card">
+            <h3 class="section-title">Today's Quick Summary</h3>
+            <div class="metrics-list" id="analyticsMetricsList">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <div class="section-card">
+            <h3 class="section-title">Delivery Speed Distribution</h3>
+            <div class="speed-breakdown-card" id="speedBreakdownCard">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: INVENTORY WATCH VIEW -->
+      <section class="tab-pane" id="paneInventory">
+        <div class="section-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Real-Time Product Stock &amp; Inventory</h2>
+              <p class="section-desc">Monitors product inventory as customer orders are placed. Products decrement automatically in the database.</p>
+            </div>
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="inventorySearchInput" placeholder="Filter products by name or category..." />
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table" id="inventoryTable">
+              <thead>
+                <tr>
+                  <th>PRODUCT</th>
+                  <th>CATEGORY</th>
+                  <th>PRICE</th>
+                  <th>CURRENT STOCK</th>
+                  <th>STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody">
+                <tr>
+                  <td colspan="5" class="text-center py-8">Loading inventory...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CUSTOMER REVIEWS & FEEDBACK VIEW -->
+      <section class="tab-pane" id="paneFeedback">
+        <div class="feedback-kpis-grid">
+          <div class="feedback-kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">DELIVERY RATING AVERAGE</span>
+              <span class="kpi-icon">🚚</span>
+            </div>
+            <div class="kpi-value-stars">
+              <span class="kpi-big-num" id="kpiAvgDelivery">5.0</span>
+              <span class="stars-gold" id="kpiDeliveryStars">★★★★★</span>
+            </div>
+            <div class="kpi-sub" id="kpiTotalDeliveryFeedbacks">Based on 0 customer delivery ratings</div>
+          </div>
+
+          <div class="feedback-kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">PRODUCT SATISFACTION SCORE</span>
+              <span class="kpi-icon">📦</span>
+            </div>
+            <div class="kpi-value-stars">
+              <span class="kpi-big-num" id="kpiAvgProduct">5.0</span>
+              <span class="stars-gold" id="kpiProductStars">★★★★★</span>
+            </div>
+            <div class="kpi-sub" id="kpiTotalProductReviews">Based on 0 verified product reviews</div>
+          </div>
+
+          <div class="feedback-kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">5-STAR SATISFACTION RATE</span>
+              <span class="kpi-icon">🌟</span>
+            </div>
+            <div class="kpi-value text-green" id="kpiFiveStarRate">100%</div>
+            <div class="kpi-sub">Customers rating 5/5 stars</div>
+          </div>
+        </div>
+
+        <div class="section-card" style="margin-top: 20px;">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Customer Feedback &amp; Reviews Log</h2>
+              <p class="section-desc">Real-time stream of all ratings and reviews submitted by customers for delivery performance and product quality.</p>
+            </div>
+            <div class="filter-pills-group" id="feedbackTypeFilters">
+              <button class="filter-pill active" data-fb-type="all">All Feedback (<span id="countFbAll">0</span>)</button>
+              <button class="filter-pill" data-fb-type="delivery">🚚 Delivery Only (<span id="countFbDelivery">0</span>)</button>
+              <button class="filter-pill" data-fb-type="product">📦 Products Only (<span id="countFbProduct">0</span>)</button>
+            </div>
+          </div>
+
+          <div id="feedbackStreamContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ORDER DETAIL MODAL -->
+    <div class="modal-overlay" id="orderModal" style="display:none;">
+      <div class="modal-content order-detail-modal">
+        <div class="modal-header">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap;">
+              <span class="modal-pretitle" id="modalOrderTier">⚡ 59-MIN EXPRESS ORDER</span>
+              <span class="modal-status-badge placed" id="modalOrderStatusBadge">🟡 Order Placed</span>
+            </div>
+            <h2 class="modal-title" id="modalOrderNumber">Order #HF-000000</h2>
+            <div class="modal-time" id="modalOrderTime">Placed at --:--:--</div>
+          </div>
+          <button class="modal-close-btn" id="modalCloseBtn">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="order-modal-columns">
+            <!-- Left Column: Customer & Address Info -->
+            <div class="modal-column">
+              <div class="card-box">
+                <div class="box-title">👤 Customer Information</div>
+                <div class="customer-profile-card">
+                  <div class="cust-avatar-large" id="modalCustAvatar">👤</div>
+                  <div class="cust-profile-info">
+                    <h3 id="modalCustName">Customer Name</h3>
+                    <div class="cust-phone-row">
+                      <span id="modalCustPhone">+91 00000 00000</span>
+                    </div>
+                    <div class="cust-actions-row">
+                      <a href="#" id="modalCallBtn" class="cust-action-pill call">
+                        <span>📞 Call Customer</span>
+                      </a>
+                      <a href="#" id="modalWhatsAppBtn" target="_blank" class="cust-action-pill whatsapp">
+                        <span>💬 WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-box">
+                <div class="box-title">📍 Delivery Address &amp; Coordinates</div>
+                <div class="address-detail-block">
+                  <div class="address-line-main" id="modalAddressFull">Address details loading...</div>
+                  <div class="address-badges-row">
+                    <span class="addr-badge" id="modalAddressPincode">PIN: 302021</span>
+                    <span class="addr-badge city">Jaipur, Rajasthan</span>
+                    <span class="addr-badge type" id="modalAddressType">Home</span>
+                  </div>
+                  <div class="gps-coords-pill" id="modalGpsCoords">GPS: 26.9069° N, 75.7412° E</div>
+                  <a href="#" id="modalGoogleMapsLink" target="_blank" class="gmaps-link-btn">
+                    <span>🗺️ Open in Google Maps Navigation</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="card-box">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <div class="box-title" style="margin-bottom: 0;">⚙️ Update Order Status (Owner Control)</div>
+                  <span id="modalCurrentStatusIndicator" style="font-size: 11px; font-weight: 800; color: #2563EB; background: #EFF6FF; padding: 2px 8px; border-radius: 4px; border: 1px solid #BFDBFE;">Order Placed</span>
+                </div>
+                <div style="font-size: 11.5px; color: #64748B; margin-bottom: 10px;">Select a new status below to immediately update this order:</div>
+                <div class="status-action-grid">
+                  <button class="status-btn btn-accept" data-status="Order Accepted">
+                    <span>✓</span> Accept Order
+                  </button>
+                  <button class="status-btn btn-pack" data-status="Packing &amp; Quality Check">
+                    <span>📦</span> Mark Packing
+                  </button>
+                  <button class="status-btn btn-dispatch" data-status="Out for Delivery">
+                    <span>🚚</span> Dispatch (Out for Delivery)
+                  </button>
+                  <button class="status-btn btn-deliver" data-status="Delivered">
+                    <span>✅</span> Mark Delivered
+                  </button>
+                  <button class="status-btn btn-cancel" data-status="Cancelled">
+                    <span>✕</span> Cancel Order
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Ordered Items & Bill -->
+            <div class="modal-column">
+              <div class="card-box">
+                <div class="box-title">🛒 Ordered Items (<span id="modalItemsCount">0</span>)</div>
+                <div class="items-list-container" id="modalItemsList">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+
+              <div class="card-box">
+                <div class="box-title">💵 Payment &amp; Bill Breakdown</div>
+                <div class="bill-summary">
+                  <div class="bill-row">
+                    <span>Items Subtotal</span>
+                    <span id="modalBillSubtotal">₹0</span>
+                  </div>
+                  <div class="bill-row">
+                    <span>Delivery Fee</span>
+                    <span id="modalBillDelivery">FREE</span>
+                  </div>
+                  <div class="bill-row">
+                    <span>Payment Mode</span>
+                    <span class="pay-method-badge" id="modalBillPayMode">Cash on Delivery</span>
+                  </div>
+                  <div class="bill-row total">
+                    <span>Grand Total</span>
+                    <span id="modalBillTotal">₹0</span>
+                  </div>
+                </div>
+
+                <div class="modal-actions-footer">
+                  <button class="print-receipt-btn" id="modalPrintBtn">
+                    <span>🖨️ Print Delivery Invoice</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Customer Feedback & Ratings Section -->
+              <div class="card-box" id="modalFeedbackCard">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <div class="box-title" style="margin-bottom: 0;">⭐ Customer Feedback &amp; Ratings</div>
+                  <span id="modalFeedbackStatusBadge" class="feedback-status-badge pending">Pending Rating</span>
+                </div>
+                <div id="modalFeedbackContent">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIO ELEMENT FOR NEW ORDER NOTIFICATION -->
+    <audio id="orderNotificationAudio" preload="auto">
+      <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVoGAACBhYqFbF1fdJivrJBhNjVgodDbqWE2MDCZ3vLDci8sK5Xg8s2BLCgokNzxxX4tLCuR3fLEfiwsK5Dd8sR+LCwrkN3yxH4sLCuQ3fLEfiwsK5Dd8sR+LCwrkN3yxH4sLCuQ3fLEfiwsK5Dd8sR+LCwrkN3yxH4sLCuQ3fLEfiwsK5Dd8sR+LCwr" type="audio/wav">
+    </audio>
+
+    <!-- LIVE INCOMING ORDER FLOATING TOAST -->
+    <div class="live-toast-notification" id="liveOrderToast" style="display:none;">
+      <div class="toast-icon">⚡</div>
+      <div class="toast-body">
+        <div class="toast-title" id="toastTitle">New Order Received!</div>
+        <div class="toast-desc" id="toastDesc">HF-10234 by Rahul Kumar • ₹1,299</div>
+      </div>
+      <button class="toast-view-btn" id="toastViewBtn">View Order</button>
+      <button class="toast-close-btn" id="toastCloseBtn">✕</button>
+    </div>
+  </div>
+
+  <!-- Leaflet JS for Map rendering -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Owner Portal Controller -->
+  <script src="owner.js"></script>
+</body>
+</html>
