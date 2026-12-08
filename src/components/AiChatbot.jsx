@@ -3936,8 +3936,8 @@ export default function AiChatbot({
         style={{
           width: "100%",
           maxWidth: 440,
-          height: isVoiceCallMode ? "100vh" : "90vh",
-          maxHeight: isVoiceCallMode ? "100vh" : 780,
+          height: isVoiceCallMode ? "100dvh" : "90dvh",
+          maxHeight: isVoiceCallMode ? "100dvh" : "min(780px, 90dvh)",
           background: BRAND.paper,
           borderTopLeftRadius: isVoiceCallMode ? 0 : 24,
           borderTopRightRadius: isVoiceCallMode ? 0 : 24,
@@ -4962,7 +4962,7 @@ export default function AiChatbot({
             <div
               style={{
                 background: BRAND.white,
-                padding: "10px 14px",
+                padding: "10px 14px calc(12px + env(safe-area-inset-bottom, 0px))",
                 borderTop: "1px solid #E5E7EB",
                 display: "flex",
                 alignItems: "center",

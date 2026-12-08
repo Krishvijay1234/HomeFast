@@ -7319,7 +7319,8 @@ function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAd
           position: "relative",
           width: "100%",
           maxWidth: 340,
-          height: "100vh",
+          height: "100%",
+          maxHeight: "100dvh",
           background: BRAND.paper,
           display: "flex",
           flexDirection: "column",
@@ -7333,7 +7334,8 @@ function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAd
           style={{
             background: BRAND.charcoal,
             color: BRAND.white,
-            padding: "24px 20px 20px",
+            padding: showCustomerCare ? "calc(12px + env(safe-area-inset-top, 0px)) 16px 12px" : "calc(20px + env(safe-area-inset-top, 0px)) 20px 18px",
+            flexShrink: 0,
           }}
         >
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
@@ -7405,7 +7407,7 @@ function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAd
 
         {/* Action Menu, Wishlist View, or Customer Care Chat */}
         {showCustomerCare ? (
-          <div style={{ padding: "12px 14px", flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }}>
+          <div style={{ padding: "10px 14px calc(24px + env(safe-area-inset-bottom, 0px))", flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingBottom: 8, marginBottom: 8, borderBottom: "1px solid #EAE8E0", flexShrink: 0 }}>
               <button
                 type="button"
@@ -7741,7 +7743,7 @@ function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAd
 
         {/* Bottom Logout Button (only shown on main Account menu) */}
         {!showWishlist && !showCustomerCare && (
-          <div style={{ padding: "14px 16px 20px", background: BRAND.white, borderTop: "1px solid #EAE8E0" }}>
+          <div style={{ padding: "14px 16px calc(24px + env(safe-area-inset-bottom, 0px))", background: BRAND.white, borderTop: "1px solid #EAE8E0" }}>
             <button
               onClick={() => {
                 onClose();
@@ -9318,7 +9320,7 @@ function CartDrawer({ open, onClose, cart, products, onChange, onCheckout, subto
           position: "relative",
           width: "100%",
           maxWidth: 440,
-          height: "100vh",
+          height: "100%",
           maxHeight: "100dvh",
           background: BRAND.paper,
           display: "flex",
@@ -17208,7 +17210,7 @@ export default function HomeFastApp() {
             })()}
               </>
             )}
-            <div style={{ height: 8 }} />
+            <div style={{ height: cartCount > 0 && !cartOpen ? 68 : 8 }} />
           </div>
           {cartCount > 0 && !cartOpen && (
             <div style={{ position: "fixed", bottom: "calc(64px + env(safe-area-inset-bottom, 0px))", left: "50%", transform: "translateX(-50%)", width: "calc(100% - 24px)", maxWidth: 416, zIndex: 45, padding: 0 }}>
@@ -17581,7 +17583,7 @@ export default function HomeFastApp() {
       </div>
 
       {/* Floating AI Assistant Trigger Pill */}
-      {!aiChatbotOpen && (
+      {!aiChatbotOpen && !cartOpen && !accountDrawerOpen && !addressModalOpen && !loginModalOpen && !selectedProduct && !reviewProduct && !deliveryFeedbackOrder && !sharingProduct && view !== "checkout" && (
         <button
           type="button"
           onClick={() => {
@@ -17590,9 +17592,11 @@ export default function HomeFastApp() {
           }}
           style={{
             position: "fixed",
-            bottom: "calc(70px + env(safe-area-inset-bottom, 0px))",
+            bottom: (view === "home" && cartCount > 0 && !cartOpen)
+              ? "calc(124px + env(safe-area-inset-bottom, 0px))"
+              : "calc(70px + env(safe-area-inset-bottom, 0px))",
             right: 16,
-            zIndex: 9999,
+            zIndex: 44,
             background: "linear-gradient(135deg, #1B1F23 0%, #2D3339 100%)",
             color: BRAND.white,
             border: "2px solid " + BRAND.amber,
@@ -17603,6 +17607,7 @@ export default function HomeFastApp() {
             alignItems: "center",
             gap: 8,
             cursor: "pointer",
+            transition: "bottom 0.2s ease",
           }}
         >
           <div style={{ position: "relative" }}>

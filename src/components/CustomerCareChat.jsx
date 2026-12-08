@@ -854,6 +854,7 @@ export default function CustomerCareChat({
           alignItems: "center",
           gap: 6,
           paddingTop: 8,
+          paddingBottom: "calc(8px + env(safe-area-inset-bottom, 0px))",
           borderTop: "1px solid #EAE8E0",
           flexShrink: 0,
         }}
@@ -861,6 +862,11 @@ export default function CustomerCareChat({
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          onFocus={() => {
+            setTimeout(() => {
+              messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+            }, 250);
+          }}
           placeholder="Ask any question about products, delivery, orders..."
           style={{
             flex: 1,
