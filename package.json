@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently \"node server/index.js\" \"vite\"",
+    "tunnel": "concurrently \"node server/index.js\" \"vite\" \".\\cloudflared.exe tunnel --url https://localhost:3000 --no-tls-verify --protocol http2 --edge-ip-version 4 --retries 50 --proxy-keepalive-timeout 4s\"",
     "server": "node server/index.js",
+    "start": "node server/index.js",
     "website": "node website/server.js",
     "build": "vite build",
     "preview": "vite preview"

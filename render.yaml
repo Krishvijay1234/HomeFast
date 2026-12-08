@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: homefast-vijayvargiya-brothers
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_SECRET_KEY
+        value: hf_admin_secret_9829_secure

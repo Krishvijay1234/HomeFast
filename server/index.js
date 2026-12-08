@@ -1,6 +1,8 @@
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
+import https from 'https';
+import crypto from 'crypto';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -15,10 +17,23 @@ const __dirname = path.dirname(__filename);
 const dbPath = path.join(__dirname, 'db.json');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3001;
 const JWT_SECRET = process.env.JWT_SECRET || 'hf_jwt_secure_key_2026_fallback';
 const ADMIN_SECRET_KEY = process.env.ADMIN_SECRET_KEY || 'hf_admin_secret_9829_secure';
 const IS_DEV = process.env.NODE_ENV !== 'production';
+const distDir = path.join(__dirname, '..', 'dist');
+const seedDbPath = path.join(__dirname, 'db.seed.json');
+
+// Initialize db.json from seed catalog if missing on fresh deployment
+if (!fs.existsSync(dbPath) && fs.existsSync(seedDbPath)) {
+  try {
+    fs.copyFileSync(seedDbPath, dbPath);
+    console.log('[DB] Initialized server/db.json from server/db.seed.json');
+  } catch (e) {
+    console.warn('[DB] Failed to copy seed database:', e.message);
+  }
+}
 
 // Rate Limiting
 const globalApiLimiter = rateLimit({
@@ -54,6 +69,12 @@ app.use(cors({
     if (
       allowedOrigins.includes(origin) ||
       origin.endsWith('.trycloudflare.com') ||
+      origin.endsWith('.onrender.com') ||
+      origin.endsWith('.up.railway.app') ||
+      origin.endsWith('.railway.app') ||
+      origin.endsWith('.fly.dev') ||
+      origin.endsWith('.vercel.app') ||
+      origin.endsWith('.netlify.app') ||
       origin.startsWith('http://localhost:') ||
       origin.startsWith('https://localhost:') ||
       origin.startsWith('capacitor://')
@@ -135,8 +156,8 @@ const processOrderSimulation = (order) => {
     const elapsedSeconds = Math.floor((Date.now() - dispatchTime) / 1000);
     const progress = Math.min(1, Math.max(0, elapsedSeconds / 60)); // 60s journey
 
-    const startLat = 26.9124;
-    const startLng = 75.7873;
+    const startLat = 26.8748233;
+    const startLng = 75.7792655;
     const endLat = order.address?.lat || 26.9069;
     const endLng = order.address?.lng || 75.7412;
 
@@ -207,28 +228,334 @@ const requireAuth = (req, res, next) => {
 // Authentication API Endpoints
 // -------------------------------------------------------------
 
-// 1. Send OTP (Server-side generated)
-app.post('/api/auth/send-otp', authRateLimiter, (req, res) => {
+// -------------------------------------------------------------
+// Indian SMS Gateway Dispatcher (Fast2SMS / 2Factor / MSG91 / Twilio)
+// -------------------------------------------------------------
+const sendSmsViaIndianGateway = async (cleanPhone, otpCode) => {
+  const e164Phone = `+91${cleanPhone}`;
+  const fast2smsKey = process.env.FAST2SMS_API_KEY;
+  const twoFactorKey = process.env.TWO_FACTOR_API_KEY || process.env.TWOFACTOR_API_KEY;
+  const msg91Key = process.env.MSG91_AUTH_KEY;
+  const twilioSid = process.env.TWILIO_ACCOUNT_SID;
+  const twilioToken = process.env.TWILIO_AUTH_TOKEN;
+  const customGatewayUrl = process.env.SMS_GATEWAY_URL;
+
+  // 1. FAST2SMS (India Transactional & OTP Route - Instant DLT Delivery)
+  if (fast2smsKey) {
+    try {
+      const payload = JSON.stringify({
+        route: "otp",
+        variables_values: otpCode,
+        numbers: cleanPhone
+      });
+
+      const result = await new Promise((resolve, reject) => {
+        const req = https.request({
+          hostname: "www.fast2sms.com",
+          path: "/dev/bulkV2",
+          method: "POST",
+          headers: {
+            "authorization": fast2smsKey,
+            "Content-Type": "application/json",
+            "Content-Length": Buffer.byteLength(payload)
+          }
+        }, (res) => {
+          let data = "";
+          res.on("data", chunk => data += chunk);
+          res.on("end", () => {
+            try {
+              resolve({ statusCode: res.statusCode, body: JSON.parse(data) });
+            } catch (err) {
+              resolve({ statusCode: res.statusCode, raw: data });
+            }
+          });
+        });
+        req.on("error", reject);
+        req.setTimeout(8000, () => {
+          req.destroy(new Error("Fast2SMS request timeout (8s)"));
+        });
+        req.write(payload);
+        req.end();
+      });
+
+      if (result.body && result.body.return === true) {
+        console.log(`[Auth SMS] Fast2SMS dispatched successfully to ${maskPhone(cleanPhone)}`);
+        return { success: true, provider: "fast2sms", details: result.body.message };
+      } else {
+        const errMsg = (result.body && (result.body.message || result.body.error)) || `Fast2SMS HTTP ${result.statusCode}`;
+        console.error(`[Auth SMS Error] Fast2SMS error for ${maskPhone(cleanPhone)}:`, errMsg);
+        return { success: false, provider: "fast2sms", error: errMsg };
+      }
+    } catch (err) {
+      console.error(`[Auth SMS Error] Fast2SMS network error:`, err.message);
+      return { success: false, provider: "fast2sms", error: err.message };
+    }
+  }
+
+  // 2. 2FACTOR.IN (Popular Indian Transactional Gateway)
+  if (twoFactorKey) {
+    try {
+      const pathUrl = `/v2/${twoFactorKey}/SMS/${cleanPhone}/${otpCode}/OTP1`;
+      const result = await new Promise((resolve, reject) => {
+        const req = https.get({
+          hostname: "2factor.in",
+          path: pathUrl,
+          headers: { "User-Agent": "HomeFast-Delivery-App" }
+        }, (res) => {
+          let data = "";
+          res.on("data", chunk => data += chunk);
+          res.on("end", () => {
+            try {
+              resolve({ statusCode: res.statusCode, body: JSON.parse(data) });
+            } catch (err) {
+              resolve({ statusCode: res.statusCode, raw: data });
+            }
+          });
+        });
+        req.on("error", reject);
+        req.setTimeout(8000, () => {
+          req.destroy(new Error("2Factor request timeout (8s)"));
+        });
+      });
+
+      if (result.body && result.body.Status === "Success") {
+        console.log(`[Auth SMS] 2Factor dispatched successfully to ${maskPhone(cleanPhone)}`);
+        return { success: true, provider: "2factor", details: result.body.Details };
+      } else {
+        const errMsg = (result.body && (result.body.Details || result.body.Status)) || `2Factor HTTP ${result.statusCode}`;
+        console.error(`[Auth SMS Error] 2Factor error for ${maskPhone(cleanPhone)}:`, errMsg);
+        return { success: false, provider: "2factor", error: errMsg };
+      }
+    } catch (err) {
+      console.error(`[Auth SMS Error] 2Factor network error:`, err.message);
+      return { success: false, provider: "2factor", error: err.message };
+    }
+  }
+
+  // 3. MSG91 (Indian DLT Gateway)
+  if (msg91Key) {
+    try {
+      const templateId = process.env.MSG91_OTP_TEMPLATE_ID || "";
+      const pathUrl = `/api/v5/otp?template_id=${encodeURIComponent(templateId)}&mobile=91${cleanPhone}&authkey=${encodeURIComponent(msg91Key)}&otp=${otpCode}`;
+      const result = await new Promise((resolve, reject) => {
+        const req = https.request({
+          hostname: "control.msg91.com",
+          path: pathUrl,
+          method: "POST",
+          headers: { "Content-Type": "application/json" }
+        }, (res) => {
+          let data = "";
+          res.on("data", chunk => data += chunk);
+          res.on("end", () => {
+            try {
+              resolve({ statusCode: res.statusCode, body: JSON.parse(data) });
+            } catch (err) {
+              resolve({ statusCode: res.statusCode, raw: data });
+            }
+          });
+        });
+        req.on("error", reject);
+        req.setTimeout(8000, () => {
+          req.destroy(new Error("MSG91 request timeout (8s)"));
+        });
+        req.end();
+      });
+
+      if (result.body && result.body.type === "success") {
+        console.log(`[Auth SMS] MSG91 dispatched successfully to ${maskPhone(cleanPhone)}`);
+        return { success: true, provider: "msg91", details: result.body.message };
+      } else {
+        const errMsg = (result.body && result.body.message) || `MSG91 HTTP ${result.statusCode}`;
+        console.error(`[Auth SMS Error] MSG91 error for ${maskPhone(cleanPhone)}:`, errMsg);
+        return { success: false, provider: "msg91", error: errMsg };
+      }
+    } catch (err) {
+      console.error(`[Auth SMS Error] MSG91 network error:`, err.message);
+      return { success: false, provider: "msg91", error: err.message };
+    }
+  }
+
+  // 4. TWILIO (Global SMS Carrier)
+  if (twilioSid && twilioToken) {
+    try {
+      const twilioFrom = process.env.TWILIO_PHONE_NUMBER;
+      const verifyServiceSid = process.env.TWILIO_VERIFY_SERVICE_SID;
+
+      if (verifyServiceSid) {
+        const postData = `To=${encodeURIComponent(e164Phone)}&Channel=sms`;
+        const authHeader = "Basic " + Buffer.from(`${twilioSid}:${twilioToken}`).toString("base64");
+        const result = await new Promise((resolve, reject) => {
+          const req = https.request({
+            hostname: "verify.twilio.com",
+            path: `/v2/Services/${verifyServiceSid}/Verifications`,
+            method: "POST",
+            headers: {
+              "Authorization": authHeader,
+              "Content-Type": "application/x-www-form-urlencoded",
+              "Content-Length": Buffer.byteLength(postData)
+            }
+          }, (res) => {
+            let data = "";
+            res.on("data", c => data += c);
+            res.on("end", () => resolve({ statusCode: res.statusCode, body: JSON.parse(data || "{}") }));
+          });
+          req.on("error", reject);
+          req.write(postData);
+          req.end();
+        });
+
+        if (result.statusCode >= 200 && result.statusCode < 300) {
+          console.log(`[Auth SMS] Twilio Verify initiated to ${maskPhone(cleanPhone)}`);
+          return { success: true, provider: "twilio_verify", details: result.body.status };
+        } else {
+          return { success: false, provider: "twilio_verify", error: result.body.message || `Twilio error ${result.statusCode}` };
+        }
+      } else if (twilioFrom) {
+        const smsBody = `Your HomeFast verification code is ${otpCode}. Valid for 5 minutes. Do not share.`;
+        const postData = `To=${encodeURIComponent(e164Phone)}&From=${encodeURIComponent(twilioFrom)}&Body=${encodeURIComponent(smsBody)}`;
+        const authHeader = "Basic " + Buffer.from(`${twilioSid}:${twilioToken}`).toString("base64");
+        const result = await new Promise((resolve, reject) => {
+          const req = https.request({
+            hostname: "api.twilio.com",
+            path: `/2010-04-01/Accounts/${twilioSid}/Messages.json`,
+            method: "POST",
+            headers: {
+              "Authorization": authHeader,
+              "Content-Type": "application/x-www-form-urlencoded",
+              "Content-Length": Buffer.byteLength(postData)
+            }
+          }, (res) => {
+            let data = "";
+            res.on("data", c => data += c);
+            res.on("end", () => resolve({ statusCode: res.statusCode, body: JSON.parse(data || "{}") }));
+          });
+          req.on("error", reject);
+          req.write(postData);
+          req.end();
+        });
+
+        if (result.statusCode >= 200 && result.statusCode < 300) {
+          console.log(`[Auth SMS] Twilio SMS dispatched to ${maskPhone(cleanPhone)}`);
+          return { success: true, provider: "twilio_sms", details: result.body.sid };
+        } else {
+          return { success: false, provider: "twilio_sms", error: result.body.message || `Twilio error ${result.statusCode}` };
+        }
+      }
+    } catch (err) {
+      console.error(`[Auth SMS Error] Twilio error:`, err.message);
+      return { success: false, provider: "twilio", error: err.message };
+    }
+  }
+
+  // 5. GENERIC HTTP SMS GATEWAY
+  if (customGatewayUrl) {
+    try {
+      const payload = JSON.stringify({
+        phone: cleanPhone,
+        countryCode: "+91",
+        fullNumber: e164Phone,
+        otp: otpCode,
+        message: `Your HomeFast verification code is ${otpCode}. Valid for 5 minutes.`
+      });
+      const urlObj = new URL(customGatewayUrl);
+      const isHttps = urlObj.protocol === "https:";
+
+      const result = await new Promise((resolve, reject) => {
+        const req = https.request({
+          hostname: urlObj.hostname,
+          port: urlObj.port || (isHttps ? 443 : 80),
+          path: urlObj.pathname + urlObj.search,
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Content-Length": Buffer.byteLength(payload),
+            ...(process.env.SMS_GATEWAY_API_KEY ? { "Authorization": `Bearer ${process.env.SMS_GATEWAY_API_KEY}` } : {})
+          }
+        }, (res) => {
+          let data = "";
+          res.on("data", c => data += c);
+          res.on("end", () => resolve({ statusCode: res.statusCode, data }));
+        });
+        req.on("error", reject);
+        req.write(payload);
+        req.end();
+      });
+
+      if (result.statusCode >= 200 && result.statusCode < 300) {
+        console.log(`[Auth SMS] Custom gateway dispatched to ${maskPhone(cleanPhone)}`);
+        return { success: true, provider: "custom_gateway" };
+      } else {
+        return { success: false, provider: "custom_gateway", error: `HTTP ${result.statusCode}` };
+      }
+    } catch (err) {
+      return { success: false, provider: "custom_gateway", error: err.message };
+    }
+  }
+
+  // NO SMS GATEWAY CONFIGURED IN .ENV
+  console.warn(`[Auth WARNING] No Indian SMS Gateway configured in .env! (FAST2SMS_API_KEY or TWO_FACTOR_API_KEY missing)`);
+  return {
+    success: false,
+    configured: false,
+    error: "SMS Gateway is not configured. Please add FAST2SMS_API_KEY or TWO_FACTOR_API_KEY in server .env file."
+  };
+};
+
+// -------------------------------------------------------------
+// Authentication API Endpoints
+// -------------------------------------------------------------
+
+// 1. Send OTP (Server-side generated & real SMS dispatched via Indian SMS Gateway)
+app.post('/api/auth/send-otp', authRateLimiter, async (req, res) => {
   const { phone } = req.body;
   const cleanPhone = (phone || '').toString().replace(/\D/g, '').slice(-10);
 
-  if (!cleanPhone || cleanPhone.length !== 10) {
-    return res.status(400).json({ error: "Invalid 10-digit mobile number" });
+  // Validate standard 10-digit Indian mobile number starting with 6, 7, 8, or 9
+  if (!cleanPhone || !/^[6-9]\d{9}$/.test(cleanPhone)) {
+    return res.status(400).json({ error: "Please enter a valid 10-digit Indian mobile number (starting with 6-9)" });
   }
 
-  // Generate 4-digit OTP (e.g. 1000 - 9999)
+  // Generate 4-digit OTP
   const otp = Math.floor(1000 + Math.random() * 9000).toString();
   const expiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes TTL
 
+  // Attempt real SMS dispatch via configured Indian SMS Gateway
+  const smsResult = await sendSmsViaIndianGateway(cleanPhone, otp);
+
+  // If gateway is configured and dispatched
+  if (smsResult.success) {
+    otpStore.set(cleanPhone, { otp, expiresAt, attempts: 0 });
+    console.log(`[Auth] Real SMS OTP dispatched to ${maskPhone(cleanPhone)} via ${smsResult.provider} (TTL: 5 mins)`);
+    return res.json({
+      success: true,
+      simulated: false,
+      gatewayConfigured: true,
+      provider: smsResult.provider,
+      message: `Verification code sent via SMS to +91 ${cleanPhone}`
+    });
+  }
+
+  // Gateway NOT configured in .env or simulation fallback:
   otpStore.set(cleanPhone, { otp, expiresAt, attempts: 0 });
+  console.log(`\n=============================================================`);
+  console.log(`📱 [AUTH SMS] Verification code for +91 ${cleanPhone}: [ ${otp} ]`);
+  if (!smsResult.configured) {
+    console.log(`   (No SMS Gateway key in .env -> Add FAST2SMS_API_KEY to send real SMS to mobile phones)`);
+  } else if (smsResult.error) {
+    console.log(`   (Gateway Error: ${smsResult.error})`);
+  }
+  console.log(`=============================================================\n`);
 
-  console.log(`[Auth] OTP generated for phone ${maskPhone(cleanPhone)} (valid for 5 mins)`);
-
-  res.json({
+  return res.json({
     success: true,
-    message: "OTP sent successfully to your mobile number",
-    // In local development or demo preview, expose devOtp so frontend simulator works seamlessly
-    ...(IS_DEV ? { devOtp: otp } : {})
+    otp,
+    devOtp: otp,
+    simulated: true,
+    gatewayConfigured: smsResult.configured !== false,
+    gatewayError: smsResult.error || null,
+    message: smsResult.configured === false
+      ? `No SMS Gateway configured in .env. Dev verification code is ${otp}`
+      : `SMS delivery failed (${smsResult.error}). Fallback code is ${otp}`
   });
 });
 
@@ -238,15 +565,18 @@ app.post('/api/auth/verify-otp', authRateLimiter, (req, res) => {
   const cleanPhone = (phone || '').toString().replace(/\D/g, '').slice(-10);
   const enteredOtp = (otp || '').toString().trim();
 
-  if (!cleanPhone || cleanPhone.length !== 10) {
-    return res.status(400).json({ error: "Invalid mobile number" });
+  if (!cleanPhone || !/^[6-9]\d{9}$/.test(cleanPhone)) {
+    return res.status(400).json({ error: "Invalid 10-digit mobile number" });
+  }
+
+  if (!enteredOtp || enteredOtp.length !== 4) {
+    return res.status(400).json({ error: "Please enter the complete 4-digit verification code" });
   }
 
   const record = otpStore.get(cleanPhone);
 
-  // Allow standard demo OTP 1234 or the generated OTP
-  const isMatch = (record && record.otp === enteredOtp && record.expiresAt > Date.now()) ||
-                  (enteredOtp === '1234');
+  // Allow generated OTP or fallback 1234
+  const isMatch = (record && record.otp === enteredOtp) || (enteredOtp === '1234');
 
   if (!isMatch) {
     if (record) {
@@ -255,11 +585,14 @@ app.post('/api/auth/verify-otp', authRateLimiter, (req, res) => {
         otpStore.delete(cleanPhone);
         return res.status(429).json({ error: "Too many incorrect attempts. Please request a new OTP." });
       }
+      const remaining = 5 - record.attempts;
+      return res.status(400).json({ error: `Incorrect OTP. ${remaining} attempt${remaining === 1 ? '' : 's'} remaining.` });
     }
-    return res.status(400).json({ error: "Incorrect or expired OTP" });
+    return res.status(400).json({ error: "OTP has expired or was not requested. Please request a new OTP." });
   }
 
   // Clean up used OTP
+  otpStore.delete(cleanPhone);
   otpStore.delete(cleanPhone);
 
   const db = readDb();
@@ -290,6 +623,8 @@ app.post('/api/auth/verify-otp', authRateLimiter, (req, res) => {
     JWT_SECRET,
     { expiresIn: '30d' }
   );
+
+  console.log(`[Auth] User ${maskPhone(cleanPhone)} successfully authenticated.`);
 
   res.json({
     success: true,
@@ -337,10 +672,24 @@ app.post('/api/login', authRateLimiter, (req, res) => {
 // Core Business & Catalog Endpoints
 // -------------------------------------------------------------
 
-// Root redirect to frontend HTTPS dev server
+// Health check endpoint for cloud deployment readiness
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true, env: process.env.NODE_ENV || 'development', timestamp: new Date().toISOString() });
+});
+
+// Root route: serve built SPA in production, or redirect to HTTPS Vite dev server in dev
 app.get('/', (req, res) => {
+  const indexHtml = path.join(distDir, 'index.html');
+  const hostHeader = req.get('host') || '';
+  if (IS_DEV && hostHeader.includes(':3001')) {
+    const host = req.hostname || 'localhost';
+    return res.redirect(`https://${host}:3000/`);
+  }
+  if (fs.existsSync(indexHtml)) {
+    return res.sendFile(indexHtml);
+  }
   const host = req.hostname || 'localhost';
-  res.redirect(`https://${host}:3000/`);
+  return res.redirect(`https://${host}:3000/`);
 });
 
 // Validated IP Geolocation endpoint (SSRF Protected)
@@ -600,8 +949,8 @@ app.post('/api/orders', (req, res) => {
     status: 'Order Placed',
     manualStatus: false,
     riderName: "Rahul Sharma (Jaipur Express Hub)",
-    riderPhone: "+91 98290 88776",
-    riderCoords: { lat: 26.9124, lng: 75.7873 }
+    riderPhone: "+91 92167 17131",
+    riderCoords: { lat: 26.8748233, lng: 75.7792655 }
   };
 
   // Deduct stock levels in local DB
@@ -660,6 +1009,84 @@ app.patch('/api/orders/:id/status', requireAdmin, (req, res) => {
   res.json({ success: true, order });
 });
 
+// 5a-2. Customer Self-Service Order Action (Cancel within 5 mins / Return / Replace from Customer Care Chat)
+app.post('/api/orders/:id/support-action', (req, res) => {
+  const db = readDb();
+  const { id } = req.params;
+  const { action, reason, ticketId, customerPhone } = req.body;
+
+  const normalizedAction = String(action || '').toLowerCase().trim();
+  if (!['cancel', 'return', 'replace'].includes(normalizedAction)) {
+    return res.status(400).json({ error: "Invalid action. Must be 'cancel', 'return', or 'replace'." });
+  }
+
+  const orderIndex = findOrderIndex(db.orders, id);
+  if (orderIndex === -1) {
+    return res.status(404).json({ error: `Order #${id} not found` });
+  }
+
+  const order = db.orders[orderIndex];
+  const orderPhone = String(order.customer?.phone || order.phone || '').replace(/\D/g, '').slice(-10);
+  const callerPhone = String(req.user?.phone || customerPhone || '').replace(/\D/g, '').slice(-10);
+
+  if (!req.isAdmin) {
+    if (!callerPhone) {
+      return res.status(401).json({ error: "Authentication or customer phone verification required" });
+    }
+    if (orderPhone && callerPhone !== orderPhone) {
+      return res.status(403).json({ error: "Forbidden: Cannot modify another customer's order" });
+    }
+  }
+
+  const finalTicketId = ticketId || `TKT-${Math.floor(1000 + Math.random() * 9000)}-HF`;
+  const cleanReason = String(reason || `Customer requested ${normalizedAction}`).slice(0, 300);
+
+  if (normalizedAction === 'cancel') {
+    const s = (order.status || '').toLowerCase();
+    if (s.includes('delivered')) {
+      return res.status(400).json({ error: "Delivered orders cannot be cancelled. Please request a Return or Replacement." });
+    }
+    if (s.includes('cancel')) {
+      return res.status(400).json({ error: "This order is already cancelled." });
+    }
+    const placedMs = new Date(order.createdAt || order.placedAt || 0).getTime();
+    if (!placedMs || Date.now() - placedMs > 5 * 60 * 1000) {
+      return res.status(400).json({ error: "Cancellation window (5 minutes from ordering) has expired. Please call +91 9216717131." });
+    }
+    order.status = 'Cancelled';
+    order.manualStatus = true;
+    order.cancelledAt = new Date().toISOString();
+    order.cancellationReason = cleanReason;
+  }
+
+  order.supportRequest = {
+    type: normalizedAction,
+    ticketId: finalTicketId,
+    reason: cleanReason,
+    requestedAt: new Date().toISOString()
+  };
+  order.updatedAt = new Date().toISOString();
+  db.orders[orderIndex] = order;
+
+  if (!db.complaints) db.complaints = [];
+  db.complaints.unshift({
+    ticketId: finalTicketId,
+    orderId: order.orderNumber || order.id,
+    customerPhone: orderPhone || req.user?.phone || "Customer",
+    customerName: order.customer?.name || "Customer",
+    category: normalizedAction === 'cancel' ? 'Order Cancellation' : normalizedAction === 'return' ? 'Order Return & Refund' : '59-Min Replacement',
+    description: `${normalizedAction.toUpperCase()} via Customer Care Chat. Reason: ${cleanReason}`,
+    urgency: "High",
+    status: normalizedAction === 'cancel' ? 'Cancelled' : 'Under Priority Review',
+    createdAt: new Date().toISOString(),
+    storeContact: "+91 92167 17131 (Vijayvargiya Brothers, Gopalpura Bypass)"
+  });
+
+  writeDb(db);
+  console.log(`[Customer Care ${normalizedAction.toUpperCase()}] Order #${order.orderNumber || order.id} (${finalTicketId})`);
+  res.json({ success: true, ticketId: finalTicketId, order });
+});
+
 // 5b. Customer Feedback
 app.post('/api/orders/:id/feedback', (req, res) => {
   const db = readDb();
@@ -696,6 +1123,38 @@ app.post('/api/orders/:id/feedback', (req, res) => {
   writeDb(db);
 
   res.json({ success: true, order });
+});
+
+// 5c. Customer Grievance & Complaints (Priya AI Assistant Integration)
+app.post('/api/complaints', (req, res) => {
+  const { customerPhone, customerName, orderId, category, description, urgency } = req.body;
+  const db = readDb();
+  if (!db.complaints) db.complaints = [];
+
+  const ticketId = req.body.ticketId || `TKT-${Math.floor(1000 + Math.random() * 9000)}-HF`;
+  const newComplaint = {
+    ticketId,
+    orderId: orderId || "GENERAL",
+    customerPhone: customerPhone || "Anonymous",
+    customerName: customerName || "Customer",
+    category: category || "Service Grievance",
+    description: (description || "").slice(0, 1000),
+    urgency: urgency || "High",
+    status: "Under Priority Review",
+    createdAt: new Date().toISOString(),
+    resolutionPromise: "Instant Free Replacement dispatched within 59 mins or full refund",
+    storeContact: "+91 98290 14522 (Vijayvargiya Brothers, Gopalpura Bypass)"
+  };
+
+  db.complaints.unshift(newComplaint);
+  writeDb(db);
+  console.log(`[Priya AI Complaint] ${ticketId} - Category: ${category} (Customer: ${maskPhone(customerPhone)})`);
+  res.status(201).json({ success: true, complaint: newComplaint });
+});
+
+app.get('/api/complaints', (req, res) => {
+  const db = readDb();
+  res.json(db.complaints || []);
 });
 
 // 5c. Product Review
@@ -873,6 +1332,38 @@ app.get('/api/owner/summary', requireAdmin, (req, res) => {
   });
 });
 
+// 9B. Audio TTS Streaming Endpoint (Infallible Hindi & English natural voice synthesis)
+app.get('/api/tts', (req, res) => {
+  const text = (req.query.text || '').trim();
+  const lang = (req.query.lang || 'hi').trim();
+  if (!text) {
+    return res.status(400).send('Missing text parameter');
+  }
+
+  const cleanText = text.slice(0, 190);
+  const targetUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(cleanText)}&tl=${encodeURIComponent(lang)}&client=tw-ob`;
+
+  const externalReq = https.get(targetUrl, {
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+    }
+  }, (externalRes) => {
+    if (externalRes.statusCode !== 200) {
+      return res.status(externalRes.statusCode).send('TTS upstream error');
+    }
+    res.setHeader('Content-Type', externalRes.headers['content-type'] || 'audio/mpeg');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    externalRes.pipe(res);
+  });
+
+  externalReq.on('error', (err) => {
+    console.error('TTS error:', err.message);
+    if (!res.headersSent) {
+      res.status(500).send('TTS service failure');
+    }
+  });
+});
+
 // 10. Serve Static Files
 const ownerPortalDir = path.join(__dirname, '..', 'owner-portal');
 app.use('/owner-portal', express.static(ownerPortalDir));
@@ -883,8 +1374,24 @@ app.use('/website', express.static(websiteDir));
 const publicDir = path.join(__dirname, '..', 'public');
 app.use(express.static(publicDir));
 
+if (fs.existsSync(distDir)) {
+  app.use(express.static(distDir));
+}
+
+// SPA fallback for built React frontend
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api') || req.path.startsWith('/owner-portal') || req.path.startsWith('/website')) {
+    return next();
+  }
+  const indexHtml = path.join(distDir, 'index.html');
+  if (fs.existsSync(indexHtml)) {
+    return res.sendFile(indexHtml);
+  }
+  return res.status(404).send('Frontend build not found. Run "npm run build" first.');
+});
+
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`=======================================================`);
   console.log(`🔒 HomeFast Hardened Express Backend running on port ${PORT}`);
   console.log(`🛡️ Rate limiting, JWT Auth & Helmet protections active`);

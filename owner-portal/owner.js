@@ -247,18 +247,41 @@ function setupEventListeners() {
     });
   }
 
-  // Modal Close
+  // Modal Close & Background Scroll Restore
   const modalCloseBtn = document.getElementById('modalCloseBtn');
   const orderModal = document.getElementById('orderModal');
+  
+  function closeOrderModal() {
+    if (orderModal) orderModal.style.display = 'none';
+    state.selectedOrder = null;
+    document.body.classList.remove('modal-open');
+    document.body.style.overflow = '';
+  }
+
   if (modalCloseBtn && orderModal) {
-    modalCloseBtn.addEventListener('click', () => {
-      orderModal.style.display = 'none';
-      state.selectedOrder = null;
-    });
+    modalCloseBtn.addEventListener('click', closeOrderModal);
     orderModal.addEventListener('click', (e) => {
       if (e.target === orderModal) {
-        orderModal.style.display = 'none';
-        state.selectedOrder = null;
+        closeOrderModal();
+      }
+    });
+
+    // Prevent mouse wheel and touch dragging from leaking to background dashboard
+    orderModal.addEventListener('wheel', (e) => {
+      if (e.target === orderModal) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    orderModal.addEventListener('touchmove', (e) => {
+      if (e.target === orderModal) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && orderModal.style.display !== 'none') {
+        closeOrderModal();
       }
     });
   }
@@ -371,11 +394,18 @@ async function fetchLiveOrders() {
       showOrderToast(latestOrder);
     }
 
+    // Fingerprint orders to only re-render dashboard DOM if orders data actually changed
+    const ordersFingerprint = newOrders.map((o) => `${o.id || o.orderNumber}_${o.status}_${o.updatedAt || ''}_${o.deliveryFeedback?.rating || ''}`).join('|');
+    const ordersChanged = !state.hasInitialized || state.lastOrdersFingerprint !== ordersFingerprint;
+    state.lastOrdersFingerprint = ordersFingerprint;
+
     state.orders = newOrders;
     state.lastKnownOrderCount = newOrders.length;
 
     renderKPIs();
-    renderOrders();
+    if (ordersChanged) {
+      renderOrders();
+    }
 
     // If customer tab is active, update users list in background
     if (state.activeTab === 'customers') {
@@ -653,6 +683,14 @@ function createOrderCardHTML(order) {
           <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">${timeElapsed}</div>
         </div>
       </div>
+
+      ${(statusLower.includes('cancel') || order.supportRequest) ? `
+        <div style="margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; background: ${statusLower.includes('cancel') ? '#FEF2F2' : '#EFF6FF'}; color: ${statusLower.includes('cancel') ? '#B91C1C' : '#1E40AF'}; border: 1px solid ${statusLower.includes('cancel') ? '#FECACA' : '#BFDBFE'};">
+          ${statusLower.includes('cancel')
+            ? `❌ Cancelled by Customer${order.cancellationReason ? `: ${order.cancellationReason}` : ''}${order.supportRequest?.ticketId ? ` (${order.supportRequest.ticketId})` : ''}`
+            : `${order.supportRequest.type === 'replace' ? '🔄 59-Min Replacement Requested' : '↩️ Return Requested'}: ${order.supportRequest.reason || ''} (${order.supportRequest.ticketId || ''})`}
+        </div>
+      ` : ''}
 
       <!-- Customer Meta -->
       <div class="order-cust-block">
@@ -933,6 +971,9 @@ function openOrderDetailModal(order) {
   const modal = document.getElementById('orderModal');
   if (!modal) return;
 
+  const modalBody = modal.querySelector('.modal-body');
+  const prevScrollTop = (modal.style.display !== 'none' && modalBody) ? modalBody.scrollTop : 0;
+
   const is59 = order.deliveryTier === '59min';
   const custName = order.userName || order.customer?.name || 'Customer';
   const custPhone = order.userPhone || order.customer?.phone || '9829012345';
@@ -1125,6 +1166,11 @@ function openOrderDetailModal(order) {
   }
 
   modal.style.display = 'flex';
+  document.body.classList.add('modal-open');
+  document.body.style.overflow = 'hidden';
+  if (modalBody && prevScrollTop > 0) {
+    modalBody.scrollTop = prevScrollTop;
+  }
 }
 
 // Web Audio Chime for Status Update

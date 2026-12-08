@@ -1,0 +1,2167 @@
+{
+  "products": [
+    {
+      "id": "hw-1",
+      "name": "DeWalt 20V MAX Cordless Drill Driver Kit",
+      "category": "Hardware",
+      "price": 8499,
+      "rating": 4.8,
+      "reviewsCount": 142,
+      "brand": "DeWalt",
+      "stock": 10,
+      "deliveryEstimate": "59 mins",
+      "description": "High-performance motor delivers 300 unit watts out (UWO) of power completing a wide range of applications. Compact, lightweight design fits into tight areas.",
+      "features": [
+        "2-speed transmission (0-450 & 1,500 rpm) for optimal performance",
+        "Ergonomic handle delivers comfort and control",
+        "LED light with 20-second trigger release delay provides visibility",
+        "Includes 20V battery, charger, and contractor carrying bag"
+      ],
+      "specifications": {
+        "Voltage": "20V MAX",
+        "Chuck Size": "1/2 inch",
+        "Max Speed": "1500 RPM",
+        "Weight": "1.64 kg",
+        "Power Source": "Battery Powered"
+      },
+      "image": "/images/drill.jpg",
+      "svgIcon": "drill"
+    },
+    {
+      "id": "hw-2",
+      "name": "Solid Brass Premium Mortise Door Lock Set",
+      "category": "Hardware",
+      "price": 2850,
+      "rating": 4.6,
+      "reviewsCount": 88,
+      "brand": "Godrej",
+      "stock": 18,
+      "deliveryEstimate": "59 mins",
+      "description": "A luxury double-stage mortise door lock set with an anti-panic function. Crafted from premium solid brass with a satin nickel finish to provide maximum security and long life.",
+      "features": [
+        "Double-throw deadbolt for double security",
+        "Corrosion-free solid brass cylinder and keys",
+        "Suitable for left or right-handed doors opening inside/outside",
+        "Supplied with 3 computerized key copies"
+      ],
+      "specifications": {
+        "Material": "Solid Brass",
+        "Finish": "Satin Nickel",
+        "Door Thickness": "30mm to 50mm",
+        "Keys Included": "3 Keys",
+        "Warranty": "5 Years Manufacturer Warranty"
+      },
+      "svgIcon": "lock"
+    },
+    {
+      "id": "hw-3",
+      "name": "Fischer High-Performance Wall Anchors - Pack of 100",
+      "category": "Hardware",
+      "price": 450,
+      "rating": 4.9,
+      "reviewsCount": 310,
+      "brand": "Fischer",
+      "stock": 45,
+      "deliveryEstimate": "59 mins",
+      "description": "The Fischer DuoPower offers very good hold values as a result of its 2 components: The grey nylon component automatically activates the optimum product function for the best hold.",
+      "features": [
+        "Combination of two material components for higher load capacities",
+        "Great feed-back of the plug",
+        "The narrow plug rim prevents slipping into the drill hole",
+        "Anti-rotation lock prevents spinning in the drill hole during installation"
+      ],
+      "specifications": {
+        "Drill Diameter": "6 mm",
+        "Min. Drill Hole Depth": "40 mm",
+        "Anchor Length": "30 mm",
+        "Material": "High-grade Nylon",
+        "Pack Qty": "100 units"
+      },
+      "svgIcon": "anchor"
+    },
+    {
+      "id": "hw-4",
+      "name": "Soft-Close Full Extension Drawer Slides (Pair)",
+      "category": "Hardware",
+      "price": 780,
+      "rating": 4.5,
+      "reviewsCount": 65,
+      "brand": "Hettich",
+      "stock": 24,
+      "deliveryEstimate": "59 mins",
+      "description": "Heavy-duty steel ball-bearing drawer runners with integrated hydraulic soft-close mechanism. Prevents drawers from slamming shut, providing silent and smooth operations.",
+      "features": [
+        "Load capacity up to 45 kg per pair",
+        "Full extension allows easy access to the entire drawer space",
+        "Trigger disconnect lever for easy drawer removal",
+        "Double row steel ball bearings for ultra-smooth glide"
+      ],
+      "specifications": {
+        "Length": "18 inches (450mm)",
+        "Material": "Cold-rolled Steel",
+        "Finish": "Zinc Plated",
+        "Load Rating": "45 kg",
+        "Mechanism": "Hydraulic Soft-Close"
+      },
+      "svgIcon": "drawer"
+    },
+    {
+      "id": "hw-5",
+      "name": "Fevicol HeatX Wood Adhesive (1 kg)",
+      "category": "Hardware",
+      "price": 320,
+      "rating": 4.7,
+      "reviewsCount": 195,
+      "brand": "Pidilite",
+      "stock": 50,
+      "deliveryEstimate": "59 mins",
+      "description": "Fevicol HeatX is a heat-resistant synthetic resin adhesive. Formulated specifically to bond laminate to wood under high heat conditions, such as near kitchen stoves or direct sunlight.",
+      "features": [
+        "Resists temperatures up to 170°C",
+        "Fast setting time of 2 hours, no masking tape required",
+        "High coverage area of approx. 50-60 sq.ft per kg",
+        "Very high initial grab and structural strength"
+      ],
+      "specifications": {
+        "Weight": "1 kg",
+        "Color": "Off-white",
+        "Bonding Temp": "Up to 170°C",
+        "Setting Time": "2 Hours",
+        "Base": "Synthetic Rubber"
+      },
+      "svgIcon": "glue"
+    },
+    {
+      "id": "san-1",
+      "name": "Matte Black Professional Kitchen Sink Mixer Faucet",
+      "category": "Sanitaryware",
+      "price": 4200,
+      "rating": 4.7,
+      "reviewsCount": 76,
+      "brand": "Jaquar",
+      "stock": 8,
+      "deliveryEstimate": "59 mins",
+      "description": "Add a touch of contemporary luxury to your kitchen. Featuring a high-arch 360-degree swivel spout, dual-function spray head, and a premium anti-fingerprint matte black finish.",
+      "features": [
+        "Dual action spray head: Stream for filling, Spray for rinsing",
+        "High arc gooseneck spout allows ample clearance for large pots",
+        "Kerox ceramic disc cartridge ensures drip-free usage over 500k cycles",
+        "Lead-free solid brass core construction"
+      ],
+      "specifications": {
+        "Finish": "Matte Black",
+        "Core Material": "Solid Brass",
+        "Spout Rotation": "360 Degrees",
+        "Valve Type": "Ceramic Disk Cartridge",
+        "Hose Length": "24 inches pull-out"
+      },
+      "image": "/images/faucet.jpg",
+      "svgIcon": "faucet"
+    },
+    {
+      "id": "san-2",
+      "name": "Cera 8-Inch Multi-Flow Rainfall Shower Head",
+      "category": "Sanitaryware",
+      "price": 2450,
+      "rating": 4.4,
+      "reviewsCount": 112,
+      "brand": "Cera",
+      "stock": 15,
+      "deliveryEstimate": "59 mins",
+      "description": "Recreate the spa experience at home. This overhead shower features an 8-inch wide face plate, providing comprehensive rain coverage, and easy-clean silicone spray nozzles.",
+      "features": [
+        "Wide spray area for full-body coverage",
+        "Rub-clean silicone nozzles prevent lime scale build-up",
+        "Swivel brass ball joint allows easy angle adjustments",
+        "Includes a flow-restrictor to conserve water without sacrificing pressure"
+      ],
+      "specifications": {
+        "Diameter": "8 inches (200mm)",
+        "Finish": "Polished Chrome",
+        "Material": "Premium ABS + Brass Ball joint",
+        "Flow Rate": "2.5 GPM",
+        "Mounting": "Ceiling or Wall Arm"
+      },
+      "svgIcon": "shower"
+    },
+    {
+      "id": "san-3",
+      "name": "Modern Ceramic Wall-Hung Wash Basin",
+      "category": "Sanitaryware",
+      "price": 5800,
+      "rating": 4.5,
+      "reviewsCount": 42,
+      "brand": "Hindware",
+      "stock": 6,
+      "deliveryEstimate": "59 mins",
+      "description": "Elegant, minimalist design made of heavy-duty vitreous china. Features an anti-bacterial glaze finish and pre-drilled single tap hole, perfect for contemporary bathroom decors.",
+      "features": [
+        "Space-saving wall-mounted design",
+        "Ultra-glaze finish resists stains, yellowing, and scratches",
+        "Integrated overflow hole prevents water spillage",
+        "Easy to install with standard wall bracket fixings"
+      ],
+      "specifications": {
+        "Dimensions": "550mm x 410mm x 150mm",
+        "Material": "Vitreous China (Ceramic)",
+        "Color": "Glossy White",
+        "Mounting Type": "Wall Mounted",
+        "Weight": "14.5 kg"
+      },
+      "svgIcon": "basin"
+    },
+    {
+      "id": "san-4",
+      "name": "Hindware Chrome Angular Stop Cock (Pair)",
+      "category": "Sanitaryware",
+      "price": 1150,
+      "rating": 4.6,
+      "reviewsCount": 92,
+      "brand": "Hindware",
+      "stock": 30,
+      "deliveryEstimate": "59 mins",
+      "description": "Pack of 2 angular stop cocks designed to control water flow to geysers, wash basins, and toilet flushes. Built with quarter-turn operation and heavy-duty brass cores.",
+      "features": [
+        "Smooth quarter-turn knob operation",
+        "High quality mirror chrome plating resists tarnishing",
+        "Standard G 1/2 inch thread connection",
+        "Includes wall flange for a clean look"
+      ],
+      "specifications": {
+        "Inlet/Outlet": "1/2 inch BSP",
+        "Material": "Forged Brass",
+        "Qty": "Pack of 2",
+        "Working Pressure": "0.5 bar to 5.0 bar",
+        "Finish": "Chrome plated"
+      },
+      "svgIcon": "valve"
+    },
+    {
+      "id": "san-5",
+      "name": "Heavy Duty PVC S-Trap Drainage Pipe (110mm)",
+      "category": "Sanitaryware",
+      "price": 380,
+      "rating": 4.3,
+      "reviewsCount": 54,
+      "brand": "Supreme",
+      "stock": 20,
+      "deliveryEstimate": "59 mins",
+      "description": "Self-cleaning S-Trap bend pipe designed for waste lines in residential bathrooms. Engineered from high-strength unplasticized PVC (uPVC) to prevent leaks and blockages.",
+      "features": [
+        "Chemical and corrosion resistant uPVC construction",
+        "Ultra-smooth inner surface prevents clogging and scale deposit",
+        "100% leak-proof rubber ring joint system",
+        "High hydraulic flow capacity"
+      ],
+      "specifications": {
+        "Outer Diameter": "110 mm",
+        "Type": "S-Trap Bend",
+        "Material": "uPVC",
+        "Standard": "IS: 13592",
+        "Color": "Grey"
+      },
+      "svgIcon": "pipe"
+    },
+    {
+      "id": "ply-1",
+      "name": "Greenply Waterproof Marine Grade Plywood (18mm)",
+      "category": "Plywood & Timber",
+      "price": 4800,
+      "rating": 4.8,
+      "reviewsCount": 130,
+      "brand": "Greenply",
+      "stock": 10,
+      "deliveryEstimate": "59 mins",
+      "description": "IS:710 certified marine plywood. Treated to withstand 72 hours of boiling water without delamination, making it the ideal structural board for kitchens, bathrooms, and marine projects.",
+      "features": [
+        "Boiling Water Resistant (BWR) grade adhesive",
+        "100% select hardwood layers with vacuum-pressure treatment",
+        "Borer and termite proof with glue-line protection",
+        "High load-bearing capacity and screw holding strength"
+      ],
+      "specifications": {
+        "Thickness": "18 mm",
+        "Dimensions": "8 ft x 4 ft",
+        "Grade": "IS: 710 Marine Grade",
+        "Wood Species": "100% Hardwood",
+        "Density": "720 kg/m³"
+      },
+      "image": "/images/plywood.jpg",
+      "svgIcon": "plywood"
+    },
+    {
+      "id": "ply-2",
+      "name": "CenturyPly Pre-Laminated MDF Board (12mm)",
+      "category": "Plywood & Timber",
+      "price": 2600,
+      "rating": 4.5,
+      "reviewsCount": 77,
+      "brand": "CenturyPly",
+      "stock": 15,
+      "deliveryEstimate": "59 mins",
+      "description": "High-density fiberboard laminated on both sides with decorative woodgrain paper. Perfect for modular wardrobes, shelves, wall paneling, and partition walls.",
+      "features": [
+        "Double-sided pre-lamination with melamine impregnation",
+        "Extremely flat, smooth surface for high-end finish",
+        "Eco-friendly E1 grade formaldehyde emission levels",
+        "Moisture-resistant core prevents swelling"
+      ],
+      "specifications": {
+        "Thickness": "12 mm",
+        "Dimensions": "8 ft x 4 ft",
+        "Finish": "Warm Teak Matte",
+        "Density": "800 kg/m³"
+      },
+      "svgIcon": "mdf"
+    },
+    {
+      "id": "ply-3",
+      "name": "Premium Natural Teak Veneer Sheet (4mm)",
+      "category": "Plywood & Timber",
+      "price": 5200,
+      "rating": 4.9,
+      "reviewsCount": 59,
+      "brand": "Euro Veneers",
+      "stock": 8,
+      "deliveryEstimate": "59 mins",
+      "description": "Handpicked premium Burmese Teak decorative veneer. Gives ordinary boards the rich, luxurious finish of solid teak wood with exquisite crown cut grains.",
+      "features": [
+        "Burmese Teak face veneer layer with flecked patterns",
+        "Easy to polish, stain, or varnish",
+        "Backed with gurjan core veneer for structural stability",
+        "Termite and borer resistant"
+      ],
+      "specifications": {
+        "Thickness": "4 mm",
+        "Dimensions": "8 ft x 4 ft",
+        "Wood Type": "Natural Teak",
+        "Grain Pattern": "Crown Cut"
+      },
+      "svgIcon": "veneer"
+    },
+    {
+      "id": "ply-4",
+      "name": "Flexible PVC Edge Banding Roll (50m)",
+      "category": "Plywood & Timber",
+      "price": 650,
+      "rating": 4.6,
+      "reviewsCount": 49,
+      "brand": "Rehau",
+      "stock": 40,
+      "deliveryEstimate": "59 mins",
+      "description": "Premium PVC edge band roll designed to seal raw cut edges of plywood, MDF, and particle boards. Colors are perfectly matched to standard woodgrain laminates.",
+      "features": [
+        "Protects boards from moisture ingress and physical impacts",
+        "Excellent flexibility and ease of trimming",
+        "Pre-primed backing for high bonding strength with hotmelt glue",
+        "UV-stabilized to prevent fading and yellowing"
+      ],
+      "specifications": {
+        "Length": "50 meters",
+        "Width": "22 mm",
+        "Thickness": "2.0 mm",
+        "Material": "Polyvinyl Chloride (PVC)"
+      },
+      "svgIcon": "edgeband"
+    },
+    {
+      "id": "ply-5",
+      "name": "Seasoned Teak Wood Planks - Pack of 4",
+      "category": "Plywood & Timber",
+      "price": 1850,
+      "rating": 4.7,
+      "reviewsCount": 81,
+      "brand": "Local Timber Mart",
+      "stock": 14,
+      "deliveryEstimate": "59 mins",
+      "description": "Kiln-dried seasoned Indian Teak wood planks. Perfectly straight cut and planed on all four sides. Ideal for luxury DIY shelves, custom furniture accents, and trims.",
+      "features": [
+        "Kiln-dried to 8-12% moisture content to prevent warping",
+        "Planed and sanded on 4 sides (S4S)",
+        "High natural oil content makes it highly durable and rot-resistant",
+        "Gorgeous golden-brown color with straight grain lines"
+      ],
+      "specifications": {
+        "Length": "3 feet (900mm)",
+        "Width": "4 inches (100mm)",
+        "Thickness": "1 inch (25mm)",
+        "Qty": "4 Planks per pack"
+      },
+      "svgIcon": "planks"
+    },
+    {
+      "id": "cem-1",
+      "name": "ACC Gold Water Shield Premium Portland Cement (50kg)",
+      "category": "Cement & Building Materials",
+      "price": 460,
+      "rating": 4.8,
+      "reviewsCount": 210,
+      "brand": "ACC",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Premium water-shield cement engineered for water repellent properties. Prevents dampness in concrete structures, ensuring a stronger foundation and longer building lifespan.",
+      "features": [
+        "Special water-shield technology prevents moisture ingress",
+        "Superior strength performance for beams and slabs",
+        "Provides smoother surface finishing on walls",
+        "Reduced carbon footprint"
+      ],
+      "specifications": {
+        "Weight": "50 kg",
+        "Grade": "OPC 53 Grade Equivalent",
+        "Packaging": "Moisture-resistant paper bag",
+        "Shelf Life": "3 Months from manufacture"
+      },
+      "image": "/images/cement.jpg",
+      "svgIcon": "glue"
+    },
+    {
+      "id": "cem-2",
+      "name": "UltraTech Ready-Mix concrete plaster (25kg)",
+      "category": "Cement & Building Materials",
+      "price": 320,
+      "rating": 4.6,
+      "reviewsCount": 98,
+      "brand": "UltraTech",
+      "stock": 40,
+      "deliveryEstimate": "59 mins",
+      "description": "Pre-mixed sand-cement plaster requiring only water addition. Formulated with carefully graded sand and binders to ensure optimal bonding and crash resistance.",
+      "features": [
+        "Ready to use - just add water",
+        "Excellent water retention and strength properties",
+        "Resists shrinkage cracks on walls",
+        "High coverage area of approx. 15 sq.ft per bag at 12mm thickness"
+      ],
+      "specifications": {
+        "Weight": "25 kg",
+        "Recommended Thickness": "10mm to 15mm",
+        "Mix Ratio": "approx. 4.5L water per bag",
+        "Curing Duration": "7 Days standard"
+      },
+      "svgIcon": "glue"
+    },
+    {
+      "id": "cem-3",
+      "name": "Dr. Fixit Raincoat Waterproofing Liquid (1L)",
+      "category": "Cement & Building Materials",
+      "price": 280,
+      "rating": 4.7,
+      "reviewsCount": 143,
+      "brand": "Dr. Fixit",
+      "stock": 35,
+      "deliveryEstimate": "59 mins",
+      "description": "Acrylic elastomeric waterproofing coating for exterior walls. Provides a thick, elastic membrane that expands and contracts to cover fine structural hair cracks, preventing dampness.",
+      "features": [
+        "Forms a highly elastic, seamless membrane",
+        "Excellent UV and weather resistance",
+        "Prevents fungal growth and algae build-up on walls",
+        "Covers cracks up to 1mm thickness"
+      ],
+      "specifications": {
+        "Volume": "1 Liter",
+        "Coverage": "30-35 sq.ft/liter/2 coats",
+        "Application": "Brush or Roller",
+        "Drying Time": "4-6 Hours between coats"
+      },
+      "svgIcon": "glue"
+    },
+    {
+      "id": "ele-1",
+      "name": "Philips LED Cool Daylight Bulbs (Pack of 4)",
+      "category": "Electrical & Lighting",
+      "price": 380,
+      "rating": 4.9,
+      "reviewsCount": 420,
+      "brand": "Philips",
+      "stock": 50,
+      "deliveryEstimate": "59 mins",
+      "description": "Energy-efficient 9W LED bulbs offering bright cool daylight output. Built with EyeComfort technology to eliminate flicker and reduce eye strain.",
+      "features": [
+        "Up to 88% energy savings compared to incandescent bulbs",
+        "Long operational life of 15,000 hours",
+        "No UV/IR radiation in the light beam",
+        "Standard B22 base connector fitting"
+      ],
+      "specifications": {
+        "Wattage": "9W (equivalent to 70W GLS)",
+        "Lumen Output": "825 lm",
+        "Fitting Type": "B22 (Pin base)",
+        "Color Temp": "6500K (Cool Daylight)",
+        "Pack Qty": "4 Bulbs"
+      },
+      "svgIcon": "lock"
+    },
+    {
+      "id": "ele-2",
+      "name": "Havells LifeLine Single Core Wire (90m, 1.5 sq mm)",
+      "category": "Electrical & Lighting",
+      "price": 2490,
+      "rating": 4.8,
+      "reviewsCount": 182,
+      "brand": "Havells",
+      "stock": 15,
+      "deliveryEstimate": "59 mins",
+      "description": "HRFR (Heat Resistant Flame Retardant) PVC insulated industrial cable. Made with 100% pure electrolytic grade copper to ensure high conductivity and safety.",
+      "features": [
+        "Flame retardant PVC insulation resists fire hazard",
+        "Anti-rodent and anti-termite properties",
+        "High current carrying capacity with 1.5 sq mm cross-section",
+        "Certified IS 694 quality standards"
+      ],
+      "specifications": {
+        "Length": "90 meters",
+        "Conductor Material": "Electrolytic Copper",
+        "Gauge Size": "1.5 sq mm",
+        "Voltage Grade": "Up to 1100V",
+        "Insulation Type": "HRFR PVC"
+      },
+      "svgIcon": "edgeband"
+    },
+    {
+      "id": "ele-3",
+      "name": "Anchor Roma Modular 6-Switch Plate",
+      "category": "Electrical & Lighting",
+      "price": 180,
+      "rating": 4.5,
+      "reviewsCount": 73,
+      "brand": "Anchor",
+      "stock": 30,
+      "deliveryEstimate": "59 mins",
+      "description": "Elegant modular 6-module switch plate cover. Crafted from high-grade polycarbonate with a gloss finish to provide fire-resistant and shock-proof switches housing.",
+      "features": [
+        "Premium gloss finish matches modern wall styling",
+        "Made from impact-resistant flame-retardant polycarbonate",
+        "Easy snap-on mounting on standard modular metal box",
+        "Scratch-proof surface coating"
+      ],
+      "specifications": {
+        "Module Size": "6 Module",
+        "Material": "Polycarbonate",
+        "Color": "Classic White",
+        "Grid Dimensions": "210mm x 85mm"
+      },
+      "svgIcon": "lock"
+    },
+    {
+      "id": "pt-1",
+      "name": "Asian Paints Apex Exterior Emulsion (4L)",
+      "category": "Painting & Construction Tools",
+      "price": 1650,
+      "rating": 4.7,
+      "reviewsCount": 115,
+      "brand": "Asian Paints",
+      "stock": 12,
+      "deliveryEstimate": "59 mins",
+      "description": "Water-based modified acrylic exterior wall finish with silicon additives. Protects walls from heavy rains, humidity, and intense heat, preventing chalking and peeling.",
+      "features": [
+        "Silicon protection offers very good resistance to water",
+        "Specially formulated to prevent algal and fungal growth",
+        "Excellent UV resistance prevents shade fading",
+        "Provides a clean matte finish with high opacity coverage"
+      ],
+      "specifications": {
+        "Volume": "4 Liters",
+        "Finish Type": "Smooth Matt",
+        "Coverage": "50-60 sq.ft/liter/2 coats",
+        "Thinning Ratio": "1:0.4 with water"
+      },
+      "image": "/images/paint.jpg",
+      "svgIcon": "glue"
+    },
+    {
+      "id": "pt-2",
+      "name": "Taparia Claw Hammer with Steel Handle",
+      "category": "Painting & Construction Tools",
+      "price": 420,
+      "rating": 4.8,
+      "reviewsCount": 194,
+      "brand": "Taparia",
+      "stock": 20,
+      "deliveryEstimate": "59 mins",
+      "description": "Industrial-grade claw hammer forged from high-quality carbon steel. Head is heat-treated to ensure maximum strike durability, fitted with an ergonomic shock-absorbing rubber grip.",
+      "features": [
+        "Hardened and tempered hammer head for heavy striking",
+        "Curved claw head easily extracts nails from timber",
+        "Tubular steel handle provides strength and leverage balance",
+        "Comfortable rubberized sleeve grip resists hand slips"
+      ],
+      "specifications": {
+        "Weight": "450 grams (Head)",
+        "Material": "Carbon Steel Head + Steel Shaft",
+        "Handle Grip": "Slip-resistant Rubber",
+        "Length": "12.5 inches (320mm)"
+      },
+      "image": "/images/hammer.jpg",
+      "svgIcon": "drill"
+    },
+    {
+      "id": "pt-3",
+      "name": "Freemans Steel Measuring Tape (5m)",
+      "category": "Painting & Construction Tools",
+      "price": 180,
+      "rating": 4.6,
+      "reviewsCount": 240,
+      "brand": "Freemans",
+      "stock": 35,
+      "deliveryEstimate": "59 mins",
+      "description": "Heavy-duty steel tape measure with absolute class II accuracy. Features a spring return mechanism, a slider lock, and an impact-resistant ABS casing with rubber bumper.",
+      "features": [
+        "Double-sided printing (Metric & Imperial measurements)",
+        "Nylon coated blade resists abrasion and extends life",
+        "Three-rivet hook attachment for precise zero-point measurements",
+        "Ergonomic compact grip fits comfortably in hand"
+      ],
+      "specifications": {
+        "Length": "5 meters (16 feet)",
+        "Blade Width": "19 mm",
+        "Accuracy Class": "Class II EEC",
+        "Case Material": "ABS Plastic + Rubber Armor"
+      },
+      "svgIcon": "edgeband"
+    },
+    {
+      "id": "hw01",
+      "name": "Claw Hammer 500g",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 249,
+      "mrp": 320,
+      "rating": 4.8,
+      "reviewsCount": 1840,
+      "brand": "Stanley MaxSteel",
+      "unit": "1 pc (500g)",
+      "stock": 21,
+      "deliveryEstimate": "59 mins",
+      "description": "Professional-grade 500g claw hammer forged from high-carbon steel with an anti-vibration ergonomic fiberglass handle designed for heavy-duty carpentry and framing.",
+      "features": [
+        "Drop-forged, heat-treated high-carbon steel head for ultimate striking durability",
+        "Shock-absorbing ribbed fiberglass handle minimizes arm fatigue and vibration",
+        "Precision curved claw provides high leverage for effortless nail extraction",
+        "Epoxy-bonded head assembly ensures the hammer head never loosens or detaches"
+      ],
+      "specifications": {
+        "Brand": "Stanley",
+        "Head Weight": "500 grams (16 oz)",
+        "Head Material": "Drop-Forged High Carbon Steel",
+        "Handle Material": "Reinforced Fiberglass + Non-Slip Rubber Grip",
+        "Claw Type": "Curved Nail Puller Claw",
+        "Warranty": "1 Year Manufacturer Warranty"
+      },
+      "application": "Framing, cabinet making, general woodwork, and demolition.",
+      "tag": "Bestseller",
+      "image": "/images/claw_hammer.jpg"
+    },
+    {
+      "id": "hw02",
+      "name": "Screwdriver Set (6 pc)",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 399,
+      "mrp": 480,
+      "rating": 4.7,
+      "reviewsCount": 2150,
+      "brand": "Taparia Professional",
+      "unit": "1 set (6 drivers)",
+      "stock": 22,
+      "deliveryEstimate": "59 mins",
+      "description": "Heavy-duty 6-piece magnetic tip screwdriver set containing slotted and Phillips drivers crafted from hardened chrome vanadium steel for maximum torque.",
+      "features": [
+        "Precision-machined black oxide magnetic tips hold screws securely during alignment",
+        "Hardened Chrome Vanadium (Cr-V) steel blades resist stripping and twisting",
+        "Ergonomic fluted acetate handles offer comfortable high-torque gripping",
+        "Oil and chemical resistant construction built for daily workshop use"
+      ],
+      "specifications": {
+        "Brand": "Taparia",
+        "Material": "Chrome Vanadium (Cr-V) Steel",
+        "Sizes Included": "PH1x75mm, PH2x100mm, PH2x150mm, SL4x75mm, SL5x100mm, SL6x150mm",
+        "Handle Type": "High-Impact Cellulose Acetate Grip",
+        "Magnetic Tips": "Yes (Black Oxide Coated)",
+        "Warranty": "6 Months Manufacturer Warranty"
+      },
+      "application": "Electrical appliances, furniture assembly, automotive maintenance, and plumbing.",
+      "tag": "",
+      "image": "/images/screwdriver_set.jpg"
+    },
+    {
+      "id": "hw03",
+      "name": "Cordless Drill Machine",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 2899,
+      "mrp": 3499,
+      "rating": 4.9,
+      "reviewsCount": 3420,
+      "brand": "Bosch Professional GSB",
+      "unit": "1 complete kit",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "12V Li-Ion brushless cordless impact drill and driver featuring 2-speed gearbox, 20+1 torque clutch settings, and built-in LED illumination.",
+      "features": [
+        "High-efficiency brushless motor delivers 30% longer runtime and extended tool life",
+        "2-speed planetary gearbox (0-400 / 0-1,500 RPM) for precise drilling and screwdriving",
+        "10mm keyless auto-lock chuck enables quick one-handed bit changes",
+        "Electronic Cell Protection (ECP) guards battery against overload, overheating, and deep discharge"
+      ],
+      "specifications": {
+        "Brand": "Bosch",
+        "Voltage": "12 Volts Max",
+        "Max Torque": "30 Nm (Hard) / 14 Nm (Soft)",
+        "Chuck Size": "10 mm Keyless Auto-Lock",
+        "Battery Pack": "2x 2.0Ah Li-Ion + Fast Charger Included",
+        "Warranty": "1 Year Bosch Official Warranty"
+      },
+      "application": "Drilling in wood, metal, masonry walls, and fast furniture assembly.",
+      "tag": "Bestseller",
+      "image": "/images/cordless_drill.jpg"
+    },
+    {
+      "id": "hw04",
+      "name": "Measuring Tape 5m",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 149,
+      "mrp": 199,
+      "rating": 4.6,
+      "reviewsCount": 980,
+      "brand": "Freemans Dura-Steel",
+      "unit": "1 pc (5m / 16ft)",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "5-meter precision measuring tape with nylon-coated anti-abrasion steel blade and shock-absorbing rubberized ABS protective casing.",
+      "features": [
+        "Nylon polymer armor coated blade resists wear, abrasion, and bending up to 2.2m standout",
+        "Dual-sided metric and imperial markings for effortless readability at any angle",
+        "True-zero dynamic magnetic hook for exact internal and external dimension measurements",
+        "Ergonomic slide auto-lock mechanism and integrated stainless steel belt clip"
+      ],
+      "specifications": {
+        "Brand": "Freemans",
+        "Length": "5 Metres (16 Feet)",
+        "Blade Width": "19 mm",
+        "Accuracy": "Class II EEC Certified",
+        "Case": "Shock-Absorbing Rubberized ABS",
+        "Warranty": "6 Months Replacement Warranty"
+      },
+      "application": "Civil construction, interior carpentry, tile layout, and architectural surveying.",
+      "tag": "",
+      "image": "/images/measuring_tape.jpg"
+    },
+    {
+      "id": "hw05",
+      "name": "Safety Helmet",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 299,
+      "mrp": 349,
+      "rating": 4.8,
+      "reviewsCount": 820,
+      "brand": "Karam Safety Sentinel",
+      "unit": "1 pc",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "ISI-certified industrial safety helmet molded from high-impact virgin polymer with a 6-point textile suspension harness for superior head protection.",
+      "features": [
+        "High-density polyethylene (HDPE) shell provides high impact and penetration resistance",
+        "6-point textile suspension cradle disperses shock evenly across the skull",
+        "Slip-ratchet headband adjust mechanism allows custom snug fit (54cm to 62cm)",
+        "Built-in plush sweatband absorbs perspiration on hot construction job sites"
+      ],
+      "specifications": {
+        "Brand": "Karam",
+        "Standard": "IS:2925 & EN 397 Certified",
+        "Material": "Virgin High-Density Polyethylene (HDPE)",
+        "Harness": "6-Point Textile with Ratchet Adjustment",
+        "Weight": "380 grams",
+        "Warranty": "1 Year Safety Guarantee"
+      },
+      "application": "Construction job sites, heavy fabrication yards, warehouse operations, and civil works.",
+      "tag": "",
+      "image": "/images/safety_helmet.jpg"
+    },
+    {
+      "id": "hw06",
+      "name": "Cement OPC 43 Grade",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 389,
+      "mrp": 420,
+      "rating": 4.9,
+      "reviewsCount": 4100,
+      "brand": "UltraTech Premium",
+      "unit": "50 kg bag",
+      "stock": 24,
+      "deliveryEstimate": "59 mins",
+      "description": "Ordinary Portland Cement 43 Grade delivering superior compressive strength and optimal setting time for structural casting and masonry.",
+      "features": [
+        "Guaranteed minimum 28-day compressive strength exceeding 43 MPa (MegaPascals)",
+        "Low heat of hydration minimizes micro-shrinkage cracks in concrete slabs and columns",
+        "Finely ground clinker ensures smooth workability and superior plaster finish",
+        "Tamper-evident, moisture-resistant sealed HDPE packaging"
+      ],
+      "specifications": {
+        "Brand": "UltraTech",
+        "Grade": "OPC 43 Grade (IS 8112)",
+        "Weight": "50 kg Sealed HDPE Bag",
+        "Initial Setting Time": "30 minutes minimum",
+        "Final Setting Time": "600 minutes maximum",
+        "Warranty": "Fresh Stock Guarantee (Mfd within 15 days)"
+      },
+      "application": "Reinforced cement concrete (RCC) columns, beams, roofing slabs, brick masonry, and plastering.",
+      "tag": "Heavy item",
+      "image": "/images/cement_bag.jpg"
+    },
+    {
+      "id": "hw07",
+      "name": "PVC Pipe 2 inch",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 219,
+      "mrp": 260,
+      "rating": 4.7,
+      "reviewsCount": 1120,
+      "brand": "Astral Poly Technik",
+      "unit": "3 metre length",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Heavy-duty Class 3 rigid PVC plumbing pipe designed for pressurized potable water distribution and greywater drainage lines.",
+      "features": [
+        "100% virgin lead-free unplasticized PVC (uPVC) formulation safe for drinking water",
+        "Smooth glass-like inner bore prevents scale build-up and ensures high flow rates",
+        "High tensile and impact resistance prevents cracking under external soil pressure",
+        "UV-stabilized composition suitable for both indoor concealed and outdoor piping"
+      ],
+      "specifications": {
+        "Brand": "Astral",
+        "Diameter": "2 Inch (50 mm)",
+        "Length": "3 Metres (10 Feet)",
+        "Pressure Rating": "Class 3 (6 kg/cm²)",
+        "Standard": "IS:4985 Certified",
+        "Warranty": "10 Years Manufacturer Guarantee"
+      },
+      "application": "Household plumbing, borewell connections, rainwater harvesting, and drainage.",
+      "tag": "",
+      "image": "/images/pvc_pipe.jpg"
+    },
+    {
+      "id": "hw08",
+      "name": "Door Hinges Pack",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 179,
+      "mrp": 220,
+      "rating": 4.8,
+      "reviewsCount": 750,
+      "brand": "Godrej Architectural",
+      "unit": "pack of 4 hinges",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Pack of 4 stainless steel SS-304 butt hinges equipped with dual ball bearings for frictionless, silent door movement.",
+      "features": [
+        "SS-304 corrosion-proof grade ensures zero rust even in humid coastal areas",
+        "Dual precision ball bearings eliminate door sagging and irritating squeaks",
+        "Beveled countersunk holes with matching stainless steel screws included",
+        "Supports heavy door weights up to 60 kg per pair effortlessly"
+      ],
+      "specifications": {
+        "Brand": "Godrej",
+        "Material": "SS-304 Stainless Steel",
+        "Size": "4 Inch x 3 Inch (100mm x 75mm)",
+        "Thickness": "2.5 mm Heavy Duty",
+        "Finish": "Satin Brushed Nickel",
+        "Warranty": "5 Years Anti-Corrosion Guarantee"
+      },
+      "application": "Main entrance doors, flush doors, plywood bedroom doors, and window shutters.",
+      "tag": "",
+      "image": "/images/door_hinges.jpg"
+    },
+    {
+      "id": "hw09",
+      "name": "Brass Padlock 50mm",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 229,
+      "mrp": 270,
+      "rating": 4.8,
+      "reviewsCount": 1340,
+      "brand": "Harrison Security",
+      "unit": "1 pc (with 3 keys)",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Heavy solid brass padlock featuring a hardened boron steel shackle and 6-pin anti-pick brass tumbler mechanism for maximum security.",
+      "features": [
+        "Solid extruded forged brass body resists cutting, hammer strikes, and corrosion",
+        "Hardened boron alloy steel shackle withstands hacksaws and bolt-cutters",
+        "Dual stainless steel ball bearing locking system guards against prying",
+        "Includes 3 precision computerized dimple keys with unique keyways"
+      ],
+      "specifications": {
+        "Brand": "Harrison",
+        "Body Width": "50 mm",
+        "Body Material": "Solid Extruded Forged Brass",
+        "Shackle": "Hardened Boron Steel (9.5mm dia)",
+        "Keys": "3 Precision Computerized Keys",
+        "Warranty": "2 Years Security Warranty"
+      },
+      "application": "Main gates, commercial shutters, warehouse roll-up doors, and locker rooms.",
+      "tag": "",
+      "image": "/images/brass_padlock.jpg"
+    },
+    {
+      "id": "hw10",
+      "name": "Assorted Nails Box",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 159,
+      "mrp": 190,
+      "rating": 4.6,
+      "reviewsCount": 640,
+      "brand": "Stanley Hardware",
+      "unit": "1 kg assortment",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "1 kg assortment box of electro-galvanized high-tensile steel wire nails in popular carpentry sizes from 1 inch to 3 inches.",
+      "features": [
+        "Electro-galvanized zinc coating prevents rust, timber staining, and oxidation",
+        "Diamond piercing points penetrate hardwoods without splitting grain",
+        "Checkered textured heads prevent hammer slippage during striking",
+        "Supplied in a sturdy divided storage box with snap-tight lid"
+      ],
+      "specifications": {
+        "Brand": "Stanley",
+        "Weight": "1.0 kg Net",
+        "Material": "Cold-Drawn High-Tensile Steel",
+        "Coating": "Zinc Electro-Galvanized",
+        "Sizes Included": "1 Inch, 1.5 Inch, 2 Inch, 2.5 Inch, 3 Inch Wire Nails",
+        "Warranty": "Quality Assured"
+      },
+      "application": "Carpentry framing, baseboard installation, furniture fabrication, and masonry fixing.",
+      "tag": "",
+      "image": "/images/nails_box.jpg"
+    },
+    {
+      "id": "hw11",
+      "name": "Paint Brush Set",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 189,
+      "mrp": 230,
+      "rating": 4.7,
+      "reviewsCount": 890,
+      "brand": "Asian Paints TruCare",
+      "unit": "set of 4 brushes",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Set of 4 professional paint brushes with synthetic polyester bristles and lacquered wooden handles for smooth, streak-free paint application.",
+      "features": [
+        "Tapered synthetic filaments provide razor-sharp cut-in lines along walls and ceilings",
+        "Superior paint pick-up and release without dripping or bristle marks",
+        "Seamless stainless steel ferrule with epoxy lock prevents bristle shedding",
+        "Compatible with water-based emulsions, enamel paints, varnishes, and primers"
+      ],
+      "specifications": {
+        "Brand": "Asian Paints",
+        "Sizes Included": "1 Inch, 1.5 Inch, 2 Inch, 3 Inch Brushes",
+        "Bristles": "Solid Round Tapered Synthetic Filaments",
+        "Handle": "Lacquered Natural Hardwood",
+        "Ferrule": "Stainless Steel Seamless",
+        "Warranty": "100% Shed-Free Guarantee"
+      },
+      "application": "Interior wall emulsion, exterior weather coats, enamel trim, wood stains, and varnishes.",
+      "tag": "",
+      "image": "/images/paint_brushes.jpg"
+    },
+    {
+      "id": "hw12",
+      "name": "Wall Putty",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 349,
+      "mrp": 399,
+      "rating": 4.9,
+      "reviewsCount": 3200,
+      "brand": "Birla White Polymer",
+      "unit": "5 kg pack",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "White cement-based polymer modified wall putty that levels wall undulations and creates a silky smooth, water-resistant base for paint.",
+      "features": [
+        "Exceptional adhesion strength bonds tightly with plastered masonry surfaces",
+        "Water-resistant barrier prevents moisture seepage and paint peeling/flaking",
+        "Fills micro-pores and hairline cracks for mirror-like smooth finish",
+        "Reduces paint consumption by up to 25% by preventing substrate absorption"
+      ],
+      "specifications": {
+        "Brand": "Birla White",
+        "Weight": "5 kg Sealed Pack",
+        "Base": "White Portland Cement + Polymers",
+        "Coverage": "16 to 20 sq.ft per kg (in 2 coats)",
+        "Pot Life": "2 to 2.5 hours after mixing",
+        "Warranty": "Fresh Stock Guarantee"
+      },
+      "application": "Interior and exterior cement plastered walls, concrete ceilings, and gypsum boards before painting.",
+      "tag": "",
+      "image": "/images/wall_putty.jpg"
+    },
+    {
+      "id": "hw13",
+      "name": "FeviKwik Instant Adhesive (Pack of 12)",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 60,
+      "mrp": 60,
+      "rating": 4.9,
+      "reviewsCount": 6420,
+      "brand": "Pidilite FeviKwik",
+      "unit": "1 pack (12 x 0.5g tubes)",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Original Cyanoacrylate one-drop instant adhesive mini-tubes bonding plastics, metals, rubber, ceramics, and wood in 5 seconds.",
+      "features": [
+        "One-drop instant bonding formula cures and hardens at room temperature in less than 5 seconds",
+        "Binds plastic, metal, wood, rubber, ceramic, cardboard, and acrylic with extreme tensile strength",
+        "Compact single-use 0.5g precision nozzle tubes prevent glue drying out between occasional fixes",
+        "Resistant to water, household cleaning chemicals, and temperature fluctuations from -20°C to 80°C"
+      ],
+      "specifications": {
+        "Brand": "Pidilite FeviKwik",
+        "Base": "Ethyl Cyanoacrylate Super Glue",
+        "Set Time": "5 Seconds Instant Grab",
+        "Package": "Card of 12 Individual 0.5g Hermetically Sealed Tubes",
+        "Surfaces": "Plastic, Metal, Rubber, Ceramic, Leather, Wood",
+        "Warranty": "100% Genuine Pidilite Hologram Seal"
+      },
+      "application": "Instant home repairs, fixing broken ceramic mugs, cracked plastic handles, footwear soles, and model crafting.",
+      "tag": "Bestseller",
+      "image": "/images/fevikwik_adhesive.jpg"
+    },
+    {
+      "id": "hw14",
+      "name": "FeviKwik Gel Adhesive (20g)",
+      "category": "Hardware",
+      "cat": "hardware",
+      "price": 99,
+      "mrp": 120,
+      "rating": 4.8,
+      "reviewsCount": 3110,
+      "brand": "Pidilite FeviKwik All-Surface",
+      "unit": "1 bottle (20g non-drip gel)",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Thick non-drip cyanoacrylate instant glue gel with clog-free precision applicator cap for vertical surfaces and porous materials.",
+      "features": [
+        "No-run, no-drip gel consistency stays exactly where applied on vertical surfaces and ceilings without messy drips",
+        "Fills minor micro-gaps and hairline cracks between uneven or porous surfaces like wood, terracotta, and stone",
+        "Patented anti-clog twist nozzle cap prevents glue from hardening in the dispensing tip",
+        "Generous 20g workshop bottle ideal for ongoing repair projects, carpentry joints, and hardware repairs"
+      ],
+      "specifications": {
+        "Brand": "Pidilite FeviKwik",
+        "Form": "High-Viscosity Thixotropic Gel",
+        "Net Weight": "20 grams Sealed Bottle",
+        "Set Time": "10 to 15 Seconds Controlled Bond",
+        "Cap Type": "Self-Piercing Anti-Clog Pin Cap",
+        "Warranty": "100% Genuine Pidilite Product"
+      },
+      "application": "Vertical wall fixtures, porous wood and ceramic repairs, vehicle interior trims, and plumbing seals.",
+      "tag": "Popular",
+      "image": "/images/fevikwik_gel.jpg"
+    },
+    {
+      "id": "sw01",
+      "name": "Ceramic Wash Basin",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 1899,
+      "mrp": 2400,
+      "rating": 4.8,
+      "reviewsCount": 1490,
+      "brand": "Cera Sanitaryware",
+      "unit": "1 pc tabletop",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Table-top oval counter wash basin crafted from high-grade vitreous china ceramic with nano anti-bacterial glaze and deep splash-proof bowl.",
+      "features": [
+        "Nano-glaze non-porous ceramic surface repels water stains, dirt, and bacteria",
+        "Deep contoured bowl geometry prevents splashing even under high water pressure",
+        "Pre-drilled standard faucet hole and pop-up waste cutout for quick plumbing",
+        "Fired at 1200°C for exceptional resistance to scratches, chips, and thermal shock"
+      ],
+      "specifications": {
+        "Brand": "Cera",
+        "Mounting": "Countertop / Tabletop Mount",
+        "Dimensions": "480mm x 370mm x 135mm",
+        "Material": "Vitreous China Glazed Ceramic",
+        "Color": "Alpine High-Gloss White",
+        "Warranty": "10 Years Ceramic Glaze Warranty"
+      },
+      "application": "Modern master bathrooms, powder rooms, vanity counters, and dining handwash areas.",
+      "tag": "Bestseller",
+      "image": "/images/wash_basin.jpg"
+    },
+    {
+      "id": "sw02",
+      "name": "Western Toilet Commode",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 4499,
+      "mrp": 5600,
+      "rating": 4.9,
+      "reviewsCount": 2100,
+      "brand": "Hindware Italian Collection",
+      "unit": "1 pc complete set",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "One-piece floor-mounted Western commode featuring dual siphon 360° tornado flush and soft-closing UF hydraulic seat cover.",
+      "features": [
+        "360-degree dual rimless jet flush scours the entire bowl with minimal water usage",
+        "Soft-close hydraulic seat eliminates slamming noises and prevents finger pinching",
+        "Anti-microbial glazed ceramic repels stains, scale, and bad odors",
+        "Comfort-height ergonomic seating designed for natural posture and easy cleaning"
+      ],
+      "specifications": {
+        "Brand": "Hindware",
+        "Design": "One-Piece S-Trap 300mm Floor Mount",
+        "Dimensions": "650mm x 370mm x 720mm",
+        "Flush Type": "Dual Siphon 3/6 Litre Water-Saving Flush",
+        "Seat Cover": "Soft-Close Hydraulic UF Cover Included",
+        "Warranty": "10 Years Manufacturer Warranty on Ceramic"
+      },
+      "application": "Residential homes, guest bathrooms, executive suites, and boutique hotels.",
+      "tag": "Heavy item",
+      "image": "/images/toilet_commode.jpg"
+    },
+    {
+      "id": "sw03",
+      "name": "Bathroom Basin Faucet",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 899,
+      "mrp": 1100,
+      "rating": 4.8,
+      "reviewsCount": 2870,
+      "brand": "Jaquar Continental Prime",
+      "unit": "1 pc with braided pipes",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Single-lever basin mixer faucet forged from virgin brass with mirror-finish chrome plating and smooth ceramic disc cartridge.",
+      "features": [
+        "Heavy solid brass construction withstands water pressure surges up to 10 bar",
+        "German Neoperl honeycomb aerator infuses air for a soft, splash-free stream",
+        "Tested for over 500,000 operation cycles for guaranteed leak-free performance",
+        "Multi-layer nickel-chrome electroplating maintains mirror shine without tarnishing"
+      ],
+      "specifications": {
+        "Brand": "Jaquar",
+        "Material": "Solid Virgin Brass Ingots",
+        "Plating": "Multi-Layer Nickel (10µm) + Chrome (0.3µm)",
+        "Cartridge": "Ceramic Disc Quarter-Turn Cartridge",
+        "Included": "2x SS-304 Braided Inlet Connection Pipes (450mm)",
+        "Warranty": "10 Years Jaquar On-Site Warranty"
+      },
+      "application": "Washbasin vanity setups, granite countertops, and residential restrooms.",
+      "tag": "",
+      "image": "/images/basin_faucet.jpg"
+    },
+    {
+      "id": "sw04",
+      "name": "Overhead Shower Head",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 649,
+      "mrp": 799,
+      "rating": 4.8,
+      "reviewsCount": 1630,
+      "brand": "Kohler Rain Duet",
+      "unit": "1 pc shower head",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "8-inch square overhead rain shower head with air-induction technology and easy rub-clean silicone anti-clog nozzles.",
+      "features": [
+        "Air-injection technology infuses air into water droplets for a rich, luxurious downpour",
+        "100+ rub-clean flexible silicone nozzles allow calcium and scale removal in seconds",
+        "360-degree solid brass swivel ball joint allows customized spray angling",
+        "Sleek ultra-thin 2mm stainless steel profile creates a modern luxury aesthetic"
+      ],
+      "specifications": {
+        "Brand": "Kohler",
+        "Size": "8 Inch x 8 Inch (200mm x 200mm)",
+        "Material": "Grade 304 Stainless Steel + Mirror Chrome",
+        "Joint": "360° Solid Brass Swivel Ball Joint (1/2 Inch BSP thread)",
+        "Nozzles": "Anti-Clog Medical Grade Silicone",
+        "Warranty": "5 Years Manufacturer Warranty"
+      },
+      "application": "Master shower enclosures, modern bathroom walk-ins, and luxury suites.",
+      "tag": "",
+      "image": "/images/shower_head.jpg"
+    },
+    {
+      "id": "sw05",
+      "name": "Stainless Kitchen Sink",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 2499,
+      "mrp": 3200,
+      "rating": 4.9,
+      "reviewsCount": 1950,
+      "brand": "Franke Bell Luxury",
+      "unit": "1 pc single bowl",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Handmade single-bowl kitchen sink fabricated from food-grade AISI 304 18/10 stainless steel with sound-deadening rubber pads.",
+      "features": [
+        "Extra-deep 10-inch bowl accommodates large Indian kadhais, pressure cookers, and woks",
+        "Precision R10 rounded inside corners for effortless sponge cleaning without trapped grime",
+        "Heavy sound-deadening rubber underpads absorb clattering noise of utensils and water",
+        "Channeled grooved bottom slope ensures instantaneous and complete water drainage"
+      ],
+      "specifications": {
+        "Brand": "Franke",
+        "Bowl Dimensions": "24 Inch x 18 Inch x 10 Inch Deep",
+        "Material": "AISI 304 (18/10) Food-Grade Stainless Steel",
+        "Thickness": "1.2 mm Heavy Gauge",
+        "Includes": "Heavy-Duty Waste Coupling Basket & S-Trap Pipe",
+        "Warranty": "25 Years Stainless Steel Warranty"
+      },
+      "application": "Modular kitchen counters, utility washrooms, and open pantry islands.",
+      "tag": "",
+      "image": "/images/kitchen_sink.jpg"
+    },
+    {
+      "id": "sw06",
+      "name": "Health Faucet Set",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 499,
+      "mrp": 650,
+      "rating": 4.8,
+      "reviewsCount": 3100,
+      "brand": "Jaquar Kubix Prime",
+      "unit": "1 gun + 1.2m hose + hook",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Ergonomic ABS health faucet jet spray kit including 1.2m anti-twist flexible braided hose pipe and wall mounting bracket.",
+      "features": [
+        "Ergonomic thumb trigger with responsive pressure modulation",
+        "EPDM inner tube wrapped in SS-304 flexible armor prevents bursting under high water pressure",
+        "Anti-twist brass cone nuts prevent hose tangling during daily usage",
+        "Precision jet nozzles deliver an invigorating, hygienic cleaning spray"
+      ],
+      "specifications": {
+        "Brand": "Jaquar",
+        "Gun Body": "High-Impact Virgin ABS with Chrome Plating",
+        "Hose Length": "1.2 Metres (SS-304 Interlocked Hose)",
+        "Max Pressure": "Tested up to 10 Bar",
+        "Included": "Spray Gun, 1.2m Hose, Wall Bracket & Screws",
+        "Warranty": "3 Years Jaquar Warranty"
+      },
+      "application": "Beside Western commodes, bidet installations, and hygiene wash corners.",
+      "tag": "",
+      "image": "/images/health_faucet.jpg"
+    },
+    {
+      "id": "sw07",
+      "name": "Brass Angle Valve",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 349,
+      "mrp": 420,
+      "rating": 4.7,
+      "reviewsCount": 1280,
+      "brand": "Parryware Core",
+      "unit": "1 pc with flange",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Quarter-turn solid brass angle stop cock valve with chrome wall flange for geysers, toilet cisterns, and wash basins.",
+      "features": [
+        "100% leak-proof ceramic disc mechanism opens and closes with a quick 90-degree twist",
+        "Heavy solid brass body resists dezincification and internal calcification",
+        "Withstands high-temperature hot water outflow from water heaters and geysers",
+        "Mirror-polished chrome finish blends seamlessly with designer wall tiles"
+      ],
+      "specifications": {
+        "Brand": "Parryware",
+        "Material": "Forged Extruded CW617N Solid Brass",
+        "Cartridge": "Ceramic Disc Quarter-Turn Cartridge",
+        "Threads": "Standard 1/2 Inch Male BSP Threads",
+        "Working Temp": "Up to 90°C (Suitable for Geysers)",
+        "Warranty": "7 Years Leak-Free Warranty"
+      },
+      "application": "Water heater/geyser inlets, health faucets, toilet flush cisterns, and basin mixers.",
+      "tag": "",
+      "image": "/images/angle_valve.jpg"
+    },
+    {
+      "id": "sw08",
+      "name": "Bathroom Mirror 18x24",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 599,
+      "mrp": 750,
+      "rating": 4.8,
+      "reviewsCount": 850,
+      "brand": "Saint-Gobain SGG Miralite",
+      "unit": "1 pc beveled mirror",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "18x24 inch frameless beveled edge bathroom vanity mirror made with 5mm Saint-Gobain distortion-free silver float glass.",
+      "features": [
+        "Saint-Gobain float glass guarantees 100% distortion-free, crystal-clear reflection",
+        "Copper-free silver backing prevents black edge formation and bathroom humidity clouding",
+        "Polished beveled edges add an elegant framed illusion without bulky borders",
+        "Pre-installed heavy-duty hanging brackets for secure wall installation"
+      ],
+      "specifications": {
+        "Brand": "Saint-Gobain",
+        "Dimensions": "18 Inch x 24 Inch (450mm x 600mm)",
+        "Thickness": "5 mm Premium Float Glass",
+        "Edge Work": "1 Inch Precision Diamond-Polished Bevel Edge",
+        "Backing": "Lead-Free & Copper-Free Multi-Layer Anti-Corrosion Silver",
+        "Warranty": "5 Years Silvering Guarantee"
+      },
+      "application": "Bathroom vanities, powder rooms, hallway dressers, and bedroom makeup tables.",
+      "tag": "",
+      "image": "/images/bathroom_mirror.jpg"
+    },
+    {
+      "id": "sw09",
+      "name": "Liquid Soap Dispenser",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 399,
+      "mrp": 499,
+      "rating": 4.6,
+      "reviewsCount": 910,
+      "brand": "Kohler Style",
+      "unit": "1 pc countertop",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Countertop refillable liquid soap and lotion dispenser with frosted glass reservoir and rust-proof matte chrome pump.",
+      "features": [
+        "Clog-free pump mechanism smoothly dispenses liquid handwash, sanitizer, or dish soap",
+        "Heavy weighted glass base prevents tipping over when pressed with one hand",
+        "Wide mouth opening allows fast refilling without funnels or spills",
+        "Frosted glass aesthetic complements any marble or quartz countertop"
+      ],
+      "specifications": {
+        "Brand": "Kohler Style",
+        "Capacity": "350 ml Reservoir",
+        "Bottle Material": "Heavy Frosted Tempered Glass",
+        "Pump Material": "Corrosion-Proof ABS Pump with Stainless Steel Spring",
+        "Dispense Volume": "1.5 ml per pump stroke",
+        "Warranty": "1 Year Pump Warranty"
+      },
+      "application": "Bathroom vanity countertops, kitchen sink decks, and executive washbasins.",
+      "tag": "",
+      "image": "/images/soap_dispenser.jpg"
+    },
+    {
+      "id": "sw10",
+      "name": "Acrylic Bathtub",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 18999,
+      "mrp": 24000,
+      "rating": 4.9,
+      "reviewsCount": 420,
+      "brand": "Hindware Oasis",
+      "unit": "1 pc freestanding tub",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Freestanding ergonomic soaking bathtub molded from sanitary-grade Lucite acrylic reinforced with multilayer fiberglass.",
+      "features": [
+        "Ergonomic lumbar contoured curve supports spine for deep relaxation",
+        "Multi-layer fiberglass and resin insulation keeps bath water warmer for longer",
+        "Seamless non-porous acrylic surface resists stains, fading, and yellowing",
+        "Adjustable concealed leveling feet ensure rock-solid stability on uneven floor tiles"
+      ],
+      "specifications": {
+        "Brand": "Hindware",
+        "Dimensions": "5.5 Feet (1670mm x 760mm x 580mm)",
+        "Capacity": "220 Litres",
+        "Material": "Sanitary Grade Lucite Acrylic + Fiberglass Reinforcement",
+        "Includes": "Center Pop-Up Chrome Waste & Flexible Drain Hose",
+        "Warranty": "5 Years Structural Shell Warranty"
+      },
+      "application": "Master bathroom luxury renovations, spa suites, and private villas.",
+      "tag": "Heavy item",
+      "image": "/images/bathtub.jpg"
+    },
+    {
+      "id": "sw11",
+      "name": "Rain Shower Panel",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 6999,
+      "mrp": 8800,
+      "rating": 4.9,
+      "reviewsCount": 780,
+      "brand": "Jaquar Tower Luxe",
+      "unit": "1 pc shower tower",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "All-in-one luxury multi-function stainless steel shower panel with overhead rain cascade, 3 body massage jets, and handheld wand.",
+      "features": [
+        "Thermostatic temperature mixing valve prevents sudden accidental scalding",
+        "Hydro-powered LED temperature display runs on water flow without any electrical wiring",
+        "3 adjustable pulsating body massage jets relieve back and muscle fatigue",
+        "Anti-fingerprint brushed finish resists water marks and calcium deposits"
+      ],
+      "specifications": {
+        "Brand": "Jaquar",
+        "Dimensions": "1400mm Height x 200mm Width",
+        "Material": "SS-304 Brushed Stainless Steel with Nano-Coating",
+        "Functions": "Overhead Rain, Waterfall Cascade, 3 Body Jets, Hand Shower, Spout",
+        "Diverter": "4-Way Brass Ceramic Core Multi-Function Diverter",
+        "Warranty": "5 Years Comprehensive Warranty"
+      },
+      "application": "Master shower enclosures, penthouses, and wellness home spas.",
+      "tag": "Bestseller",
+      "image": "/images/shower_panel.jpg"
+    },
+    {
+      "id": "sw12",
+      "name": "PVC Flush Tank",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 549,
+      "mrp": 680,
+      "rating": 4.7,
+      "reviewsCount": 1890,
+      "brand": "Commander Cistern",
+      "unit": "1 pc with fitting kit",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Dual-flush 10-liter low-level slim cistern tank molded from virgin polypropylene with water-saving ball valve mechanism.",
+      "features": [
+        "Dual flush push buttons save up to 15,000 liters of water annually per household",
+        "Silent water-refill inlet valve fills cistern in under 60 seconds without noisy hissing",
+        "Slimline 135mm profile fits comfortably behind doors and in compact toilet cubicles",
+        "UV-stabilized virgin polymer resists yellowing and cracking over time"
+      ],
+      "specifications": {
+        "Brand": "Commander",
+        "Capacity": "10 Litres Maximum Flush Volume",
+        "Material": "Virgin High-Impact Polypropylene (PP)",
+        "Mechanism": "Dual Flush (3L Eco / 6-10L Full)",
+        "Included": "PVC Flush Bend Pipe, Wall Bracket & Rubber Gaskets",
+        "Warranty": "3 Years Mechanism Warranty"
+      },
+      "application": "Indian squatting pans (Orissa pan) and floor-mounted European Western commodes.",
+      "tag": "",
+      "image": "/images/flush_tank.jpg"
+    },
+    {
+      "id": "sw13",
+      "name": "Automatic Sensor Soap Dispenser",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 899,
+      "mrp": 1250,
+      "rating": 4.8,
+      "reviewsCount": 1420,
+      "brand": "Cera TouchFree",
+      "unit": "1 pc (500ml Wall Mount)",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Infrared touchless automatic liquid soap and sanitizer dispenser with 500ml clear reservoir, smart motion sensor, and waterproof IPX4 battery enclosure for washrooms and bathroom sinks.",
+      "features": [
+        "Smart infrared motion sensor detects hands within 0.2 seconds without physical touch for 100% germ-free hygiene",
+        "500ml heavy-duty frosted reservoir with visible liquid level window and wide drip-free refill opening",
+        "Adjustable 3-level soap volume output (1.0ml / 1.5ml / 2.0ml) reduces liquid soap wastage by up to 50%",
+        "IPX4 waterproof battery compartment with silicone seal protects against washroom water splashes"
+      ],
+      "specifications": {
+        "Brand": "Cera TouchFree",
+        "Mounting": "Wall Mounted (Screws & 3M Magic Adhesive Pad Included)",
+        "Capacity": "500 ml Liquid Reservoir",
+        "Sensor Range": "2 to 7 cm High-Speed Infrared Detection",
+        "Power Source": "4x AA Batteries (6 Months Long Battery Life)",
+        "Warranty": "2 Years Replacement Warranty"
+      },
+      "application": "Washrooms, master bathrooms, powder rooms, kitchen sinks, and commercial handwash counters.",
+      "tag": "Trending",
+      "image": "/images/soap_dispenser.jpg"
+    },
+    {
+      "id": "sw14",
+      "name": "Stainless Steel Towel Hanger & Rack",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 999,
+      "mrp": 1499,
+      "rating": 4.9,
+      "reviewsCount": 2150,
+      "brand": "Jaquar Continental",
+      "unit": "1 set (24 inch with 5 hooks)",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Foldable 24-inch bathroom towel rack and hanger crafted from pure 304-grade stainless steel with mirror chrome polish, lower hanging rod, and 5 sliding utility robe hooks.",
+      "features": [
+        "Fabricated from thick gauge AISI 304 anti-rust stainless steel with 5-layer nickel-chrome mirror polish",
+        "90-degree foldable top shelf stores 4-6 folded bath towels while saving space in compact washrooms",
+        "Dedicated lower towel hanging rod ensures fast drying of damp towels with continuous airflow",
+        "5 movable sliding J-hooks beneath for hanging loofahs, bath sponges, clothes, and bathroom accessories"
+      ],
+      "specifications": {
+        "Brand": "Jaquar Continental",
+        "Dimensions": "24 Inch (600mm) Length x 9.5 Inch Depth x 6.5 Inch Height",
+        "Material": "Grade 304 Stainless Steel (100% Rust-Proof)",
+        "Finish": "Electroplated Mirror Chrome (Nickel 10µm + Chrome 0.3µm)",
+        "Weight Capacity": "Supports up to 25 kg Load",
+        "Warranty": "10 Years Anti-Rust Guarantee"
+      },
+      "application": "Washrooms, shower enclosures, bathroom entry walls, hotel suites, and changing rooms.",
+      "tag": "Bestseller",
+      "image": "/images/towel_hanger.jpg"
+    },
+    {
+      "id": "sw15",
+      "name": "Ashirvad Brass Bib Cock Tap",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 549,
+      "mrp": 720,
+      "rating": 4.8,
+      "reviewsCount": 1890,
+      "brand": "Ashirvad FlowGuard Brass",
+      "unit": "1 pc (with wall flange)",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Quarter-turn heavy virgin brass bib cock wall tap engineered with high-flow Neoperl foam aerator, high-polish mirror chrome plating, and ceramic spindle.",
+      "features": [
+        "Heavy extruded solid brass body tested for over 500,000 smooth on/off quarter-turn cycles without dripping",
+        "Integrated Neoperl honeycomb aerator produces a gentle, splash-free champagne water stream",
+        "10-micron multi-layer nickel-chrome finish resists limescale, water spots, and corrosion in hard Jaipur water",
+        "Includes matching heavy brass wall flange with rubber gasket for an airtight, flush wall seal"
+      ],
+      "specifications": {
+        "Brand": "Ashirvad",
+        "Tap Type": "Quarter-Turn Bib Cock Wall Tap",
+        "Material": "Extruded Virgin Brass (IS 1264 Grade)",
+        "Inlet Thread": "Standard 1/2 Inch (15mm) Male BSP Thread",
+        "Working Pressure": "0.5 Bar to 10 Bar (Suitable for high overhead tank pressure)",
+        "Warranty": "7 Years Ashirvad Leak-Free Warranty"
+      },
+      "application": "Bathroom washbasins, washroom bucket-filling points, utility areas, and garden outdoor taps.",
+      "tag": "Popular",
+      "image": "/images/ashirvad_bib_cock.jpg"
+    },
+    {
+      "id": "sw16",
+      "name": "Ashirvad Brass Pillar Tap for Wash Basin",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 799,
+      "mrp": 1050,
+      "rating": 4.8,
+      "reviewsCount": 1320,
+      "brand": "Ashirvad FlowGuard Brass",
+      "unit": "1 pc tabletop tap",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Counter-mount pillar tap for wash basins featuring elegant swan-neck high spout, quarter-turn ceramic disc technology, and splash-proof aerator.",
+      "features": [
+        "High arch swan-neck spout provides ample vertical clearance for comfortable hand washing and face rinsing",
+        "Ceramic cartridge delivers ultra-smooth operation even under high calcification and hard borewell water",
+        "Solid virgin brass ingot casting ensures structural durability without porosity, pinholes, or bursting",
+        "Mirror-like chrome finish stays glossy with simple microfiber wiping without harsh chemical cleaning"
+      ],
+      "specifications": {
+        "Brand": "Ashirvad",
+        "Installation": "Deck / Countertop Mount on Ceramic Wash Basin",
+        "Height": "210 mm Overall Spout Height",
+        "Material": "Grade A CW617N Solid Brass",
+        "Aerator": "German Neoperl Honeycomb Anti-Clog Aerator",
+        "Warranty": "7 Years Ashirvad Replacement Warranty"
+      },
+      "application": "Countertop washbasins, bathroom vanity consoles, dining handwash alcoves, and powder rooms.",
+      "tag": "New Launch",
+      "image": "/images/ashirvad_pillar_tap.jpg"
+    },
+    {
+      "id": "sw17",
+      "name": "Ashirvad 2-in-1 Wall Mixer Tap",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 2699,
+      "mrp": 3499,
+      "rating": 4.9,
+      "reviewsCount": 1780,
+      "brand": "Ashirvad FlowGuard Brass",
+      "unit": "1 pc complete mixer kit",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "Heavy-duty brass 2-in-1 wall mixer tap with hot & cold water regulation knobs, lower bucket spout, and dedicated upper provision for overhead shower pipe connection.",
+      "features": [
+        "Dual control quarter-turn knobs allow precise proportional mixing of hot and cold geyser water",
+        "Center diverter knob switches water flow instantaneously between lower bucket spout and overhead shower",
+        "Forged from monolithic heavy brass casting weighing over 1.6 kg to withstand water hammer shocks",
+        "Supplied with 2x adjustable brass S-unions and decorative chrome flanges for 150mm standard wall plumbing"
+      ],
+      "specifications": {
+        "Brand": "Ashirvad",
+        "Configuration": "2-in-1 Wall Mixer with Overhead Shower Provision",
+        "Material": "Monolithic Heavy Extruded Brass (1.65 kg)",
+        "Center Distance": "Standard 150 mm ± 15 mm (via Brass S-Unions)",
+        "Inlet Connections": "Dual 1/2 Inch Hot & Cold Inlets",
+        "Warranty": "10 Years Ashirvad Manufacturer Warranty"
+      },
+      "application": "Master bathroom shower zones, tub and shower combinations, and guest washrooms.",
+      "tag": "Bestseller",
+      "image": "/images/ashirvad_wall_mixer.jpg"
+    },
+    {
+      "id": "sw18",
+      "name": "Ashirvad Overhead Rain Shower System",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 1499,
+      "mrp": 1999,
+      "rating": 4.9,
+      "reviewsCount": 2640,
+      "brand": "Ashirvad FlowGuard Bath",
+      "unit": "1 shower head + 12\" arm + flange",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "8x8 inch ultra-slim SS-304 overhead rain shower system with air-booster technology, 12-inch heavy solid brass shower arm, and self-cleaning silicone nozzles.",
+      "features": [
+        "2mm ultra-thin laser-welded SS-304 casing amplifies water pressure delivering a drenching full-body tropical downpour",
+        "Air-induction chamber mixes 30% oxygen into every water droplet for a gentle, luxurious stinging-free rainfall feel",
+        "121 flexible food-grade silicone nozzles prevent limescale accumulation; wipe clean in 2 seconds with a finger touch",
+        "Comes complete with 12-inch heavy brass shower arm and mirror chrome wall flange with 1/2\" BSP threading"
+      ],
+      "specifications": {
+        "Brand": "Ashirvad",
+        "Shower Size": "8 Inch x 8 Inch (200mm x 200mm) Ultra-Slim 2mm",
+        "Shower Material": "AISI 304 Surgical Grade Stainless Steel",
+        "Arm Specs": "12 Inch Heavy Solid Brass Curved Arm with Wall Flange",
+        "Ball Joint": "360° Rotatable Solid Brass Swivel Ball Joint",
+        "Warranty": "5 Years Ashirvad Comprehensive Warranty"
+      },
+      "application": "Enclosed walk-in showers, luxury master bathrooms, and hotel guest suites.",
+      "tag": "Bestseller",
+      "image": "/images/ashirvad_rain_shower.jpg"
+    },
+    {
+      "id": "sw19",
+      "name": "Ashirvad Multi-Flow Hand Shower System",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 999,
+      "mrp": 1350,
+      "rating": 4.8,
+      "reviewsCount": 1510,
+      "brand": "Ashirvad FlowGuard Bath",
+      "unit": "1 hand shower + 1.5m hose + wall hook",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "5-mode multi-flow handheld shower system featuring Rain, Massage, Mist, Rain+Massage, and Jet spray modes with 1.5m anti-twist SS-304 flexible hose.",
+      "features": [
+        "One-click thumb selector toggle switches effortlessly across 5 therapeutic spray patterns",
+        "High-pressure micro-nozzle array boosts water spray velocity even in low overhead tank pressure setups",
+        "1.5m double-interlocked SS-304 stainless steel hose with 360-degree anti-kink brass swivel nut",
+        "Ergonomic lightweight heat-insulated ABS body stays cool to the touch even under scalding 60°C hot water"
+      ],
+      "specifications": {
+        "Brand": "Ashirvad",
+        "Spray Modes": "5 Settings (Rain, Mist, Pulsating Massage, Jet, Combination)",
+        "Hose Length": "1.5 Metres (SS-304 Armor Flexible Interlock)",
+        "Bracket": "Multi-Angle Adjustable Wall Mount Bracket Included",
+        "Finish": "Electroplated Triple Chrome Finish",
+        "Warranty": "3 Years Ashirvad Warranty"
+      },
+      "application": "Targeted body washing, hair rinsing, child and elderly bathing, and shower tile cleaning.",
+      "tag": "Popular",
+      "image": "/images/ashirvad_hand_shower.jpg"
+    },
+    {
+      "id": "sw20",
+      "name": "Raksha CPVC Plumbing Pipe (1\" x 10ft)",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 380,
+      "mrp": 460,
+      "rating": 4.9,
+      "reviewsCount": 3210,
+      "brand": "Raksha Pipes (Class 1 SDR 11)",
+      "unit": "1 pipe (3m / 10ft length)",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "1-inch chlorinated polyvinyl chloride (CPVC) Class 1 SDR 11 hot & cold potable water plumbing pipe certified to IS 15778 and ASTM D2846 for residential piping.",
+      "features": [
+        "Withstands continuous hot water flow up to 93°C without thermal degradation, softening, or sagging",
+        "100% lead-free, non-toxic food-grade virgin resin ensures safe, clean drinking water without chemical leaching",
+        "Mirror-smooth internal bore eliminates scale deposition, biofilm buildup, and pressure friction losses",
+        "High mechanical impact resistance and UV-stabilized formulation suitable for concealed and exposed plumbing"
+      ],
+      "specifications": {
+        "Brand": "Raksha Pipes",
+        "Diameter": "1 Inch Nominal (25 mm)",
+        "Length": "3 Metres (10 Feet) per Pipe",
+        "Pressure Class": "SDR 11 (Class 1) - Rated up to 28 kg/cm² at 23°C",
+        "Standards": "IS 15778 / ASTM D2846 / NSF 14 & 61 Certified",
+        "Warranty": "50 Years Raksha Structural Life Guarantee"
+      },
+      "application": "Concealed bathroom plumbing, geyser hot water lines, multi-storey risers, and rooftop water distribution.",
+      "tag": "Bestseller",
+      "image": "/images/raksha_cpvc_pipe.jpg"
+    },
+    {
+      "id": "sw21",
+      "name": "Raksha UPVC High-Pressure Water Pipe (1.25\" x 10ft)",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 420,
+      "mrp": 510,
+      "rating": 4.8,
+      "reviewsCount": 2420,
+      "brand": "Raksha Pipes (Schedule 40)",
+      "unit": "1 pipe (3m / 10ft length)",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "1.25-inch unplasticized PVC (UPVC) Schedule 40 heavy-duty cold water plumbing pipe certified to ASTM D1785 with high tensile strength and chemical resistance.",
+      "features": [
+        "Engineered from virgin unplasticized resin with zero plasticizers for maximum tensile and burst strength",
+        "UV-resistant compounding prevents embrittlement and cracking when installed on exposed exterior building walls",
+        "Bacterial and chemical inertness resists corrosion from alkaline soils, saline groundwater, and chlorine",
+        "Fast solvent cement cold-welded joining creates permanent leak-proof joints within 15 minutes"
+      ],
+      "specifications": {
+        "Brand": "Raksha Pipes",
+        "Diameter": "1.25 Inch Nominal (32 mm)",
+        "Length": "3 Metres (10 Feet) per Pipe",
+        "Pressure Class": "Schedule 40 (Rated up to 31 kg/cm² at 23°C)",
+        "Certification": "ASTM D1785 / IS 4985 Certified",
+        "Warranty": "25 Years Raksha Warranty"
+      },
+      "application": "Overhead water tank down-take lines, borewell lines, industrial water lines, and garden irrigation.",
+      "tag": "Popular",
+      "image": "/images/raksha_upvc_pipe.jpg"
+    },
+    {
+      "id": "sw22",
+      "name": "Raksha SWR Drainage Pipe (4\" / 110mm x 10ft)",
+      "category": "Sanitaryware",
+      "cat": "sanitaryware",
+      "price": 680,
+      "mrp": 850,
+      "rating": 4.9,
+      "reviewsCount": 1840,
+      "brand": "Raksha Pipes (Type B Ring-Fit)",
+      "unit": "1 pipe (110mm x 3m / 10ft)",
+      "stock": 25,
+      "deliveryEstimate": "59 mins",
+      "description": "4-inch (110mm) soil, waste, and rainwater (SWR) Type B drainage pipe with integrated rubber ring socket for 100% leak-proof, push-fit sewerage lines.",
+      "features": [
+        "Integrated elastomeric rubber ring socket allows rapid push-fit jointing without messy glue or solvent cement",
+        "Type B heavy wall thickness withstands high external soil load and subterranean building settling vibrations",
+        "Chemical and rodent-resistant formulation prevents root intrusion, acid attack, and rodent gnawing",
+        "Mirror-smooth hydraulic interior prevents solid waste blockages and guarantees high velocity gravity drainage"
+      ],
+      "specifications": {
+        "Brand": "Raksha Pipes",
+        "Diameter": "110 mm Outer Diameter (4 Inch)",
+        "Length": "3 Metres (10 Feet) with Bell Ring Socket",
+        "Pipe Type": "Type B Heavy Duty SWR Pipe (IS 13592 Certified)",
+        "Joint Type": "Elastomeric EPDM Rubber Ring Push-Fit Socket",
+        "Warranty": "30 Years Raksha Underground Life Guarantee"
+      },
+      "application": "Bathroom toilet waste stacks, rainwater downpipes, underground septic lines, and kitchen drainage.",
+      "tag": "Heavy Duty",
+      "image": "/images/raksha_swr_pipe.jpg"
+    },
+    {
+      "id": "ply01",
+      "name": "19mm Waterproof Plywood",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 2499,
+      "mrp": 2950,
+      "rating": 4.9,
+      "reviewsCount": 2450,
+      "brand": "CenturyPly Club Prime",
+      "unit": "8ft x 4ft sheet",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "BWP (Boiling Water Proof) Grade IS:710 certified plywood bonded with fortified phenol formaldehyde resin, borer and termite proof.",
+      "features": [
+        "Boiling Water Proof (withstands 72-hour continuous boiling water test without delamination)",
+        "ViroKill and GLP (Glue Line Protection) technology kills 99.9% viruses and termites",
+        "Pre-calibrated uniform thickness ensures zero waviness for laminate/veneer pressing",
+        "High density and screw holding capacity for heavy kitchen cabinets and hinges"
+      ],
+      "specifications": {
+        "Brand": "CenturyPly",
+        "Thickness": "19 mm",
+        "Dimensions": "8 Feet x 4 Feet (2440mm x 1220mm)",
+        "Grade": "BWP Marine Grade (IS:710)",
+        "Resin": "100% Fortified Phenol Formaldehyde (PF)",
+        "Core Timber": "Selected Seasoned Hardwood",
+        "Warranty": "25 Years Borer & Termite Guarantee"
+      },
+      "application": "Modular kitchen cabinets, bathroom vanity carcases, wardrobes, and exterior door frames.",
+      "tag": "Bestseller",
+      "image": "/images/waterproof_plywood.jpg"
+    },
+    {
+      "id": "ply02",
+      "name": "12mm Plywood Sheet",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 1699,
+      "mrp": 1999,
+      "rating": 4.7,
+      "reviewsCount": 1820,
+      "brand": "Greenply Ecotec MR",
+      "unit": "8ft x 4ft sheet",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "Commercial Moisture Resistant (MR) Grade IS:303 plywood sheet manufactured from 100% seasoned hardwood veneers.",
+      "features": [
+        "Vacuum pressure treated with proprietary chemical preservatives against borer attack",
+        "Uniform veneer layer composition prevents warping, twisting, or bending",
+        "Smooth sanded face veneer provides ideal surface for laminate pasting",
+        "Optimal balance of structural strength and lightweight handling"
+      ],
+      "specifications": {
+        "Brand": "Greenply",
+        "Thickness": "12 mm",
+        "Dimensions": "8 Feet x 4 Feet (2440mm x 1220mm)",
+        "Grade": "MR Commercial Grade (IS:303)",
+        "Resin": "Melamine Urea Formaldehyde (MUF)",
+        "Density": "Over 680 kg/m³",
+        "Warranty": "10 Years Anti-Borer Warranty"
+      },
+      "application": "Bedroom wardrobes, wall paneling, ceiling linings, bookshelves, and partitions.",
+      "tag": "",
+      "image": "/images/plywood_sheet_12mm.jpg"
+    },
+    {
+      "id": "ply03",
+      "name": "MDF Board 18mm",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 1299,
+      "mrp": 1550,
+      "rating": 4.8,
+      "reviewsCount": 2100,
+      "brand": "Action TESA HDHMR",
+      "unit": "8ft x 4ft sheet",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "High-density moisture-resistant (HDHMR) engineered board with ultra-dense homogeneous core ideal for CNC carving and routing.",
+      "features": [
+        "High density (850+ kg/m³) provides clean, sharp CNC jaali cutting without chipped edges",
+        "Moisture resistant core withstands humid environments better than standard MDF",
+        "Zero grain and knot imperfections allow mirror-smooth PU and deco paint finishes",
+        "High screw pull-out retention strength on both face and edges"
+      ],
+      "specifications": {
+        "Brand": "Action TESA",
+        "Thickness": "18 mm",
+        "Dimensions": "8 Feet x 4 Feet (2440mm x 1220mm)",
+        "Grade": "High Density Moisture Resistant (HDHMR)",
+        "Density": "Over 850 kg/m³",
+        "Emissions": "E1 Eco-Friendly Low Formaldehyde",
+        "Warranty": "5 Years Manufacturer Warranty"
+      },
+      "application": "CNC decorative jaalis, wardrobe shutters, modular furniture, wall paneling, and routered cabinet doors.",
+      "tag": "",
+      "image": "/images/mdf_board.jpg"
+    },
+    {
+      "id": "ply04",
+      "name": "Decorative Laminate Sheet",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 899,
+      "mrp": 1150,
+      "rating": 4.8,
+      "reviewsCount": 1760,
+      "brand": "Merino Lamina Matt",
+      "unit": "8ft x 4ft sheet",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "1mm premium high-pressure decorative laminate (HPL) featuring anti-bacterial scratch-resistant suede woodgrain texture.",
+      "features": [
+        "Anti-bacterial coating prevents microbial growth on kitchen counters and table tops",
+        "Triple-treated surface resists daily scuffs, scratches, and household chemical stains",
+        "Uniform 1mm thickness allows clean 90-degree corner joints and seamless edging",
+        "Color-fast pigments resist UV fading under indoor ambient light"
+      ],
+      "specifications": {
+        "Brand": "Merino",
+        "Thickness": "1.0 mm Heavy Duty",
+        "Dimensions": "8 Feet x 4 Feet (2440mm x 1220mm)",
+        "Texture": "Suede Woodgrain Matte Finish",
+        "Standards": "IS:2046 & EN 438 Certified",
+        "Heat Resistance": "Up to 180°C"
+      },
+      "application": "Kitchen cabinet exteriors, wardrobe shutters, office desks, dining tables, and retail fixtures.",
+      "tag": "",
+      "image": "/images/laminate_sheet.jpg"
+    },
+    {
+      "id": "ply05",
+      "name": "Natural Veneer Sheet",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 1899,
+      "mrp": 2300,
+      "rating": 4.9,
+      "reviewsCount": 680,
+      "brand": "CenturyVeneers Senz木",
+      "unit": "8ft x 4ft sheet",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "Real natural teak wood decorative veneer sheet sliced from sustainably harvested mature timber logs with rich authentic grain.",
+      "features": [
+        "100% natural wood grain pattern guarantees unique, one-of-a-kind bespoke luxury",
+        "Pre-sanded smooth face absorbs PU, melamine, and natural oil polish evenly",
+        "Substantial 4mm base eliminates telegraphing and substrate show-through",
+        "Sustainably harvested and kiln-dried to under 10% moisture content"
+      ],
+      "specifications": {
+        "Brand": "CenturyPly",
+        "Species": "Natural Burma Teak Wood",
+        "Thickness": "4 mm (Veneer face backed on Gurjan ply)",
+        "Dimensions": "8 Feet x 4 Feet (2440mm x 1220mm)",
+        "Grain": "Quarter Sliced Crown & Straight Grain",
+        "Warranty": "Lifetime Quality Guarantee"
+      },
+      "application": "Living room accent walls, luxury main doors, executive conference tables, and master bed headboards.",
+      "tag": "",
+      "image": "/images/natural_veneer.jpg"
+    },
+    {
+      "id": "ply06",
+      "name": "Block Board 19mm",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 2199,
+      "mrp": 2600,
+      "rating": 4.8,
+      "reviewsCount": 1430,
+      "brand": "Greenply Gold Blockboard",
+      "unit": "8ft x 4ft sheet",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "Heavy-duty 19mm block board constructed from solid seasoned pine wood batons sandwiched between hardwood face veneers.",
+      "features": [
+        "Solid pine core offers exceptional dimensional stability and zero deflection/sagging over long spans",
+        "Ideal for long vertical wardrobe shutters exceeding 7 feet in height",
+        "Excellent screw-holding capacity along edges and face for European hinges",
+        "Borer and termite treated under high-vacuum pressure cylinders"
+      ],
+      "specifications": {
+        "Brand": "Greenply",
+        "Thickness": "19 mm",
+        "Dimensions": "8 Feet x 4 Feet (2440mm x 1220mm)",
+        "Core": "Kiln-Seasoned Solid Pine Wood Batons",
+        "Grade": "BWP Marine Grade (IS:1659)",
+        "Warranty": "20 Years Warranty"
+      },
+      "application": "Tall wardrobe doors (zero bend guarantee), wide bookshelf ledges, beds, and study tables.",
+      "tag": "",
+      "image": "/images/block_board.jpg"
+    },
+    {
+      "id": "ply07",
+      "name": "Marine Plywood",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 2799,
+      "mrp": 3400,
+      "rating": 4.9,
+      "reviewsCount": 2900,
+      "brand": "CenturyPly Marine 710",
+      "unit": "8ft x 4ft sheet",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "True Marine Grade IS:710 plywood bonded with undiluted phenolic resin, designed to withstand continuous saline water exposure.",
+      "features": [
+        "Extreme moisture and boiling water resistance prevents core gaps and fungal rotting",
+        "Engineered to withstand heavy structural loads, humidity cycles, and salt air",
+        "Glue Line Protection (GLP) chemical barrier repels subterranean termites",
+        "Calibrated by computer-controlled 4-head sanders for flawless flatness"
+      ],
+      "specifications": {
+        "Brand": "CenturyPly",
+        "Thickness": "18 mm",
+        "Dimensions": "8 Feet x 4 Feet (2440mm x 1220mm)",
+        "Grade": "Marine IS:710 Certified",
+        "Resin": "100% Undiluted Phenol Formaldehyde",
+        "Boiling Water Test": "Withstands 72 Hours at 100°C",
+        "Warranty": "Lifetime Warranty against Borer & Fungus"
+      },
+      "application": "Kitchen sink cabinets, wet bathroom partitions, boat interiors, marine docks, and exterior facades.",
+      "tag": "Heavy item",
+      "image": "/images/marine_plywood.jpg"
+    },
+    {
+      "id": "ply08",
+      "name": "Fevicol Adhesive",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 229,
+      "mrp": 270,
+      "rating": 4.9,
+      "reviewsCount": 5200,
+      "brand": "Pidilite Fevicol SH",
+      "unit": "1 kg tub",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "Synthetic resin polyvinyl acetate (PVAc) adhesive famous across India for unmatched bonding strength in woodworking.",
+      "features": [
+        "The gold standard adhesive for bonding wood, plywood, laminate, veneer, and MDF",
+        "Exceptional grab and shear bond strength withstands seasonal humidity shifts",
+        "Anti-bubble formula ensures perfectly smooth laminate pasting without air pockets",
+        "Dries to a transparent, invisible glue line that won't ruin aesthetics"
+      ],
+      "specifications": {
+        "Brand": "Pidilite",
+        "Weight": "1.0 kg Sealed Tub",
+        "Base": "Polyvinyl Acetate (PVAc) Emulsion",
+        "Bond Strength": "Over 280 kg/cm²",
+        "Setting Time": "6 to 8 hours under clamp pressure",
+        "Warranty": "100% Genuine Pidilite Seal"
+      },
+      "application": "Laminate and veneer pressing on plywood, furniture assembly, edge banding, and dowel joining.",
+      "tag": "Bestseller",
+      "image": "/images/fevicol_adhesive.jpg"
+    },
+    {
+      "id": "ply09",
+      "name": "Sunmica Sheet",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 699,
+      "mrp": 850,
+      "rating": 4.7,
+      "reviewsCount": 1580,
+      "brand": "CenturyLam Sunmica",
+      "unit": "8ft x 4ft sheet",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "0.8mm interior grade decorative paper-based laminate sheet in warm textured teak finish for cost-effective furniture lining.",
+      "features": [
+        "High-definition woodgrain print replicates real timber at a fraction of the cost",
+        "0.8mm flexibility makes it easier to handle and curve around gentle pillars",
+        "Resistant to common kitchen stains including turmeric, coffee, and oil",
+        "Easy to cut, trim, and bevel with router bits without chipping"
+      ],
+      "specifications": {
+        "Brand": "CenturyLam",
+        "Thickness": "0.8 mm",
+        "Dimensions": "8 Feet x 4 Feet (2440mm x 1220mm)",
+        "Finish": "Textured Teak Woodgrain",
+        "Material": "Kraft Paper Impregnated with Phenolic Resin",
+        "Warranty": "5 Years Manufacturer Warranty"
+      },
+      "application": "Wardrobe interiors, shoe racks, utility cabinets, office cubicle partitions, and rental flats.",
+      "tag": "",
+      "image": "/images/sunmica_sheet.jpg"
+    },
+    {
+      "id": "ply10",
+      "name": "Particle Board 16mm",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 949,
+      "mrp": 1150,
+      "rating": 4.5,
+      "reviewsCount": 920,
+      "brand": "Action TESA Chipboard",
+      "unit": "8ft x 4ft sheet",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "16mm pre-laminated plain chipboard manufactured from compressed wood shavings bonded with resin, ideal for modular units.",
+      "features": [
+        "Cost-effective engineered wood board with consistent thickness throughout",
+        "Uniform internal density distribution ensures no hollow voids or knots",
+        "Pre-sanded smooth surfaces suitable for edge-banded flat-pack modular furniture",
+        "Eco-friendly utilization of sustainable plantation timber flakes"
+      ],
+      "specifications": {
+        "Brand": "Action TESA",
+        "Thickness": "16 mm",
+        "Dimensions": "8 Feet x 4 Feet (2440mm x 1220mm)",
+        "Grade": "Grade 1 Interior Grade (IS:3087)",
+        "Density": "650 to 720 kg/m³",
+        "Warranty": "2 Years Manufacturer Warranty"
+      },
+      "application": "Modular workstation partitions, desk drawers, retail display racks, and shoe cabinets.",
+      "tag": "",
+      "image": "/images/particle_board.jpg"
+    },
+    {
+      "id": "ply11",
+      "name": "Flush Door",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 2699,
+      "mrp": 3200,
+      "rating": 4.8,
+      "reviewsCount": 1150,
+      "brand": "Greenply Solid Core",
+      "unit": "7ft x 3ft door",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "30mm solid core flush door shutter made with kiln-seasoned hardwood frame and cross-banded veneers with decorative teak face.",
+      "features": [
+        "Solid seasoned wood core ensures high impact resistance and acoustic sound isolation",
+        "100% flat and true: guaranteed zero twist or warping over changing seasons",
+        "Reinforced internal lock blocks on both sides for flexible mortise lock installation",
+        "Pre-sanded smooth face ready for laminate cladding, veneer, or paint"
+      ],
+      "specifications": {
+        "Brand": "Greenply",
+        "Thickness": "30 mm Heavy Duty",
+        "Dimensions": "7 Feet x 3 Feet (2100mm x 900mm)",
+        "Core": "Solid Pine Blockboard Timber Core",
+        "Grade": "BWP Marine Water-Resistant (IS:2202)",
+        "Warranty": "15 Years Warranty against Borer & Warping"
+      },
+      "application": "Main entrance doors, bedroom doors, hotel room doors, and conference halls.",
+      "tag": "Heavy item",
+      "image": "/images/flush_door.jpg"
+    },
+    {
+      "id": "ply12",
+      "name": "Decorative Plywood",
+      "category": "Plywood & Timber",
+      "cat": "plywood",
+      "price": 3199,
+      "mrp": 3850,
+      "rating": 4.9,
+      "reviewsCount": 1310,
+      "brand": "CenturyPly Architect Ply",
+      "unit": "8ft x 4ft sheet",
+      "stock": 25,
+      "deliveryEstimate": "1 day",
+      "description": "Architect-grade 12mm decorative pre-veneered hardwood plywood panel featuring premium walnut crown grain face.",
+      "features": [
+        "Combines structural strength of BWP marine plywood with the elegance of exotic veneer",
+        "Calibrated Gurjan hardwood core ensures total resistance to delamination and borer attack",
+        "Factory pre-coated base layer saves on polishing time and ensures uniform luster",
+        "Exotic crown grain pattern creates a striking architectural centerpiece"
+      ],
+      "specifications": {
+        "Brand": "CenturyPly",
+        "Thickness": "12 mm",
+        "Dimensions": "8 Feet x 4 Feet (2440mm x 1220mm)",
+        "Face": "0.5mm Exotic American Walnut Crown Sliced",
+        "Base": "100% Gurjan Hardwood BWP Core",
+        "Warranty": "Lifetime Warranty"
+      },
+      "application": "Feature TV unit walls, reception backdrop panels, executive cabin furniture, and luxury ceilings.",
+      "tag": "Bestseller",
+      "image": "/images/decorative_plywood.jpg"
+    }
+  ],
+  "orders": [],
+  "users": [],
+  "reviews": [],
+  "complaints": []
+}

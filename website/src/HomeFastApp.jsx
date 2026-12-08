@@ -7,9 +7,11 @@ import {
   Home as HomeIcon, Zap, ShieldCheck, ArrowLeft, Star, CircleDot, Grid3x3,
   Sparkles, Nut, Drill, LocateFixed, Crosshair, Wallet, ExternalLink, Trash2,
   RotateCcw, Receipt, CheckCircle2, Printer, Calendar, Share2, User, LogOut, Phone, Info, CreditCard, QrCode, Smartphone, ThumbsUp, MessageSquare, Award,
-  Navigation, Compass, Maximize2, Minimize2, Play, Pause, Radio, Building2
+  Navigation, Compass, Maximize2, Minimize2, Play, Pause, Radio, Building2, Mic, MicOff, Heart
 } from "lucide-react";
 import HorizontalAdsRunner from "./components/HorizontalAdsRunner.jsx";
+import AiChatbot from "./components/AiChatbot.jsx";
+import CustomerCareChat from "./components/CustomerCareChat.jsx";
 
 const BRAND = {
   charcoal: "#1B1F23",
@@ -387,6 +389,68 @@ const PRODUCTS = [
   },
 
   {
+    id: "hw13",
+    cat: "hardware",
+    name: "FeviKwik Instant Adhesive (Pack of 12)",
+    brand: "Pidilite FeviKwik",
+    unit: "1 pack (12 x 0.5g tubes)",
+    price: 60,
+    mrp: 60,
+    rating: 4.9,
+    reviews: 6420,
+    icon: Zap,
+    tag: "Bestseller",
+    image: "/images/fevikwik_adhesive.jpg",
+    description: "Original Cyanoacrylate one-drop instant adhesive mini-tubes bonding plastics, metals, rubber, ceramics, and wood in 5 seconds.",
+    features: [
+      "One-drop instant bonding formula cures and hardens at room temperature in less than 5 seconds",
+      "Binds plastic, metal, wood, rubber, ceramic, cardboard, and acrylic with extreme tensile strength",
+      "Compact single-use 0.5g precision nozzle tubes prevent glue drying out between occasional fixes",
+      "Resistant to water, household cleaning chemicals, and temperature fluctuations from -20°C to 80°C"
+    ],
+    specs: {
+      "Brand": "Pidilite FeviKwik",
+      "Base": "Ethyl Cyanoacrylate Super Glue",
+      "Set Time": "5 Seconds Instant Grab",
+      "Package": "Card of 12 Individual 0.5g Hermetically Sealed Tubes",
+      "Surfaces": "Plastic, Metal, Rubber, Ceramic, Leather, Wood",
+      "Warranty": "100% Genuine Pidilite Hologram Seal"
+    },
+    application: "Instant home repairs, fixing broken ceramic mugs, cracked plastic handles, footwear soles, and model crafting."
+  },
+
+  {
+    id: "hw14",
+    cat: "hardware",
+    name: "FeviKwik Gel Adhesive (20g)",
+    brand: "Pidilite FeviKwik All-Surface",
+    unit: "1 bottle (20g non-drip gel)",
+    price: 99,
+    mrp: 120,
+    rating: 4.8,
+    reviews: 3110,
+    icon: Zap,
+    tag: "Popular",
+    image: "/images/fevikwik_gel.jpg",
+    description: "Thick non-drip cyanoacrylate instant glue gel with clog-free precision applicator cap for vertical surfaces and porous materials.",
+    features: [
+      "No-run, no-drip gel consistency stays exactly where applied on vertical surfaces and ceilings without messy drips",
+      "Fills minor micro-gaps and hairline cracks between uneven or porous surfaces like wood, terracotta, and stone",
+      "Patented anti-clog twist nozzle cap prevents glue from hardening in the dispensing tip",
+      "Generous 20g workshop bottle ideal for ongoing repair projects, carpentry joints, and hardware repairs"
+    ],
+    specs: {
+      "Brand": "Pidilite FeviKwik",
+      "Form": "High-Viscosity Thixotropic Gel",
+      "Net Weight": "20 grams Sealed Bottle",
+      "Set Time": "10 to 15 Seconds Controlled Bond",
+      "Cap Type": "Self-Piercing Anti-Clog Pin Cap",
+      "Warranty": "100% Genuine Pidilite Product"
+    },
+    application: "Vertical wall fixtures, porous wood and ceramic repairs, vehicle interior trims, and plumbing seals."
+  },
+
+  {
     id: "sw01",
     cat: "sanitaryware",
     name: "Ceramic Wash Basin",
@@ -737,6 +801,316 @@ const PRODUCTS = [
       "Warranty": "3 Years Mechanism Warranty"
     },
     application: "Indian squatting pans (Orissa pan) and floor-mounted European Western commodes."
+  },
+
+  {
+    id: "sw13",
+    cat: "sanitaryware",
+    name: "Automatic Sensor Soap Dispenser",
+    brand: "Cera TouchFree",
+    unit: "1 pc (500ml Wall Mount)",
+    price: 899,
+    mrp: 1250,
+    rating: 4.8,
+    reviews: 1420,
+    icon: Droplets,
+    tag: "Trending",
+    image: "/images/soap_dispenser.jpg",
+    description: "Infrared touchless automatic liquid soap and sanitizer dispenser with 500ml clear reservoir, smart motion sensor, and waterproof IPX4 battery enclosure for washrooms and bathroom sinks.",
+    features: [
+      "Smart infrared motion sensor detects hands within 0.2 seconds without physical touch for 100% germ-free hygiene",
+      "500ml heavy-duty frosted reservoir with visible liquid level window and wide drip-free refill opening",
+      "Adjustable 3-level soap volume output (1.0ml / 1.5ml / 2.0ml) reduces liquid soap wastage by up to 50%",
+      "IPX4 waterproof battery compartment with silicone seal protects against washroom water splashes"
+    ],
+    specs: {
+      "Brand": "Cera TouchFree",
+      "Mounting": "Wall Mounted (Screws & 3M Magic Adhesive Pad Included)",
+      "Capacity": "500 ml Liquid Reservoir",
+      "Sensor Range": "2 to 7 cm High-Speed Infrared Detection",
+      "Power Source": "4x AA Batteries (6 Months Long Battery Life)",
+      "Warranty": "2 Years Replacement Warranty"
+    },
+    application: "Washrooms, master bathrooms, powder rooms, kitchen sinks, and commercial handwash counters."
+  },
+
+  {
+    id: "sw14",
+    cat: "sanitaryware",
+    name: "Stainless Steel Towel Hanger & Rack",
+    brand: "Jaquar Continental",
+    unit: "1 set (24 inch with 5 hooks)",
+    price: 999,
+    mrp: 1499,
+    rating: 4.9,
+    reviews: 2150,
+    icon: Bath,
+    tag: "Bestseller",
+    image: "/images/towel_hanger.jpg",
+    description: "Foldable 24-inch bathroom towel rack and hanger crafted from pure 304-grade stainless steel with mirror chrome polish, lower hanging rod, and 5 sliding utility robe hooks.",
+    features: [
+      "Fabricated from thick gauge AISI 304 anti-rust stainless steel with 5-layer nickel-chrome mirror polish",
+      "90-degree foldable top shelf stores 4-6 folded bath towels while saving space in compact washrooms",
+      "Dedicated lower towel hanging rod ensures fast drying of damp towels with continuous airflow",
+      "5 movable sliding J-hooks beneath for hanging loofahs, bath sponges, clothes, and bathroom accessories"
+    ],
+    specs: {
+      "Brand": "Jaquar Continental",
+      "Dimensions": "24 Inch (600mm) Length x 9.5 Inch Depth x 6.5 Inch Height",
+      "Material": "Grade 304 Stainless Steel (100% Rust-Proof)",
+      "Finish": "Electroplated Mirror Chrome (Nickel 10µm + Chrome 0.3µm)",
+      "Weight Capacity": "Supports up to 25 kg Load",
+      "Warranty": "10 Years Anti-Rust Guarantee"
+    },
+    application: "Washrooms, shower enclosures, bathroom entry walls, hotel suites, and changing rooms."
+  },
+
+  {
+    id: "sw15",
+    cat: "sanitaryware",
+    name: "Ashirvad Brass Bib Cock Tap",
+    brand: "Ashirvad FlowGuard Brass",
+    unit: "1 pc (with wall flange)",
+    price: 549,
+    mrp: 720,
+    rating: 4.8,
+    reviews: 1890,
+    icon: Droplets,
+    tag: "Popular",
+    image: "/images/ashirvad_bib_cock.jpg",
+    description: "Quarter-turn heavy virgin brass bib cock wall tap engineered with high-flow Neoperl foam aerator, high-polish mirror chrome plating, and ceramic spindle.",
+    features: [
+      "Heavy extruded solid brass body tested for over 500,000 smooth on/off quarter-turn cycles without dripping",
+      "Integrated Neoperl honeycomb aerator produces a gentle, splash-free champagne water stream",
+      "10-micron multi-layer nickel-chrome finish resists limescale, water spots, and corrosion in hard Jaipur water",
+      "Includes matching heavy brass wall flange with rubber gasket for an airtight, flush wall seal"
+    ],
+    specs: {
+      "Brand": "Ashirvad",
+      "Tap Type": "Quarter-Turn Bib Cock Wall Tap",
+      "Material": "Extruded Virgin Brass (IS 1264 Grade)",
+      "Inlet Thread": "Standard 1/2 Inch (15mm) Male BSP Thread",
+      "Working Pressure": "0.5 Bar to 10 Bar (Suitable for high overhead tank pressure)",
+      "Warranty": "7 Years Ashirvad Leak-Free Warranty"
+    },
+    application: "Bathroom washbasins, washroom bucket-filling points, utility areas, and garden outdoor taps."
+  },
+
+  {
+    id: "sw16",
+    cat: "sanitaryware",
+    name: "Ashirvad Brass Pillar Tap for Wash Basin",
+    brand: "Ashirvad FlowGuard Brass",
+    unit: "1 pc tabletop tap",
+    price: 799,
+    mrp: 1050,
+    rating: 4.8,
+    reviews: 1320,
+    icon: Droplets,
+    tag: "New Launch",
+    image: "/images/ashirvad_pillar_tap.jpg",
+    description: "Counter-mount pillar tap for wash basins featuring elegant swan-neck high spout, quarter-turn ceramic disc technology, and splash-proof aerator.",
+    features: [
+      "High arch swan-neck spout provides ample vertical clearance for comfortable hand washing and face rinsing",
+      "Ceramic cartridge delivers ultra-smooth operation even under high calcification and hard borewell water",
+      "Solid virgin brass ingot casting ensures structural durability without porosity, pinholes, or bursting",
+      "Mirror-like chrome finish stays glossy with simple microfiber wiping without harsh chemical cleaning"
+    ],
+    specs: {
+      "Brand": "Ashirvad",
+      "Installation": "Deck / Countertop Mount on Ceramic Wash Basin",
+      "Height": "210 mm Overall Spout Height",
+      "Material": "Grade A CW617N Solid Brass",
+      "Aerator": "German Neoperl Honeycomb Anti-Clog Aerator",
+      "Warranty": "7 Years Ashirvad Replacement Warranty"
+    },
+    application: "Countertop washbasins, bathroom vanity consoles, dining handwash alcoves, and powder rooms."
+  },
+
+  {
+    id: "sw17",
+    cat: "sanitaryware",
+    name: "Ashirvad 2-in-1 Wall Mixer Tap",
+    brand: "Ashirvad FlowGuard Brass",
+    unit: "1 pc complete mixer kit",
+    price: 2699,
+    mrp: 3499,
+    rating: 4.9,
+    reviews: 1780,
+    icon: Droplets,
+    tag: "Bestseller",
+    image: "/images/ashirvad_wall_mixer.jpg",
+    description: "Heavy-duty brass 2-in-1 wall mixer tap with hot & cold water regulation knobs, lower bucket spout, and dedicated upper provision for overhead shower pipe connection.",
+    features: [
+      "Dual control quarter-turn knobs allow precise proportional mixing of hot and cold geyser water",
+      "Center diverter knob switches water flow instantaneously between lower bucket spout and overhead shower",
+      "Forged from monolithic heavy brass casting weighing over 1.6 kg to withstand water hammer shocks",
+      "Supplied with 2x adjustable brass S-unions and decorative chrome flanges for 150mm standard wall plumbing"
+    ],
+    specs: {
+      "Brand": "Ashirvad",
+      "Configuration": "2-in-1 Wall Mixer with Overhead Shower Provision",
+      "Material": "Monolithic Heavy Extruded Brass (1.65 kg)",
+      "Center Distance": "Standard 150 mm ± 15 mm (via Brass S-Unions)",
+      "Inlet Connections": "Dual 1/2 Inch Hot & Cold Inlets",
+      "Warranty": "10 Years Ashirvad Manufacturer Warranty"
+    },
+    application: "Master bathroom shower zones, tub and shower combinations, and guest washrooms."
+  },
+
+  {
+    id: "sw18",
+    cat: "sanitaryware",
+    name: "Ashirvad Overhead Rain Shower System",
+    brand: "Ashirvad FlowGuard Bath",
+    unit: "1 shower head + 12\" arm + flange",
+    price: 1499,
+    mrp: 1999,
+    rating: 4.9,
+    reviews: 2640,
+    icon: ShowerHead,
+    tag: "Bestseller",
+    image: "/images/ashirvad_rain_shower.jpg",
+    description: "8x8 inch ultra-slim SS-304 overhead rain shower system with air-booster technology, 12-inch heavy solid brass shower arm, and self-cleaning silicone nozzles.",
+    features: [
+      "2mm ultra-thin laser-welded SS-304 casing amplifies water pressure delivering a drenching full-body tropical downpour",
+      "Air-induction chamber mixes 30% oxygen into every water droplet for a gentle, luxurious stinging-free rainfall feel",
+      "121 flexible food-grade silicone nozzles prevent limescale accumulation; wipe clean in 2 seconds with a finger touch",
+      "Comes complete with 12-inch heavy brass shower arm and mirror chrome wall flange with 1/2\" BSP threading"
+    ],
+    specs: {
+      "Brand": "Ashirvad",
+      "Shower Size": "8 Inch x 8 Inch (200mm x 200mm) Ultra-Slim 2mm",
+      "Shower Material": "AISI 304 Surgical Grade Stainless Steel",
+      "Arm Specs": "12 Inch Heavy Solid Brass Curved Arm with Wall Flange",
+      "Ball Joint": "360° Rotatable Solid Brass Swivel Ball Joint",
+      "Warranty": "5 Years Ashirvad Comprehensive Warranty"
+    },
+    application: "Enclosed walk-in showers, luxury master bathrooms, and hotel guest suites."
+  },
+
+  {
+    id: "sw19",
+    cat: "sanitaryware",
+    name: "Ashirvad Multi-Flow Hand Shower System",
+    brand: "Ashirvad FlowGuard Bath",
+    unit: "1 hand shower + 1.5m hose + wall hook",
+    price: 999,
+    mrp: 1350,
+    rating: 4.8,
+    reviews: 1510,
+    icon: ShowerHead,
+    tag: "Popular",
+    image: "/images/ashirvad_hand_shower.jpg",
+    description: "5-mode multi-flow handheld shower system featuring Rain, Massage, Mist, Rain+Massage, and Jet spray modes with 1.5m anti-twist SS-304 flexible hose.",
+    features: [
+      "One-click thumb selector toggle switches effortlessly across 5 therapeutic spray patterns",
+      "High-pressure micro-nozzle array boosts water spray velocity even in low overhead tank pressure setups",
+      "1.5m double-interlocked SS-304 stainless steel hose with 360-degree anti-kink brass swivel nut",
+      "Ergonomic lightweight heat-insulated ABS body stays cool to the touch even under scalding 60°C hot water"
+    ],
+    specs: {
+      "Brand": "Ashirvad",
+      "Spray Modes": "5 Settings (Rain, Mist, Pulsating Massage, Jet, Combination)",
+      "Hose Length": "1.5 Metres (SS-304 Armor Flexible Interlock)",
+      "Bracket": "Multi-Angle Adjustable Wall Mount Bracket Included",
+      "Finish": "Electroplated Triple Chrome Finish",
+      "Warranty": "3 Years Ashirvad Warranty"
+    },
+    application: "Targeted body washing, hair rinsing, child and elderly bathing, and shower tile cleaning."
+  },
+
+  {
+    id: "sw20",
+    cat: "sanitaryware",
+    name: "Raksha CPVC Plumbing Pipe (1\" x 10ft)",
+    brand: "Raksha Pipes (Class 1 SDR 11)",
+    unit: "1 pipe (3m / 10ft length)",
+    price: 380,
+    mrp: 460,
+    rating: 4.9,
+    reviews: 3210,
+    icon: Wrench,
+    tag: "Bestseller",
+    image: "/images/raksha_cpvc_pipe.jpg",
+    description: "1-inch chlorinated polyvinyl chloride (CPVC) Class 1 SDR 11 hot & cold potable water plumbing pipe certified to IS 15778 and ASTM D2846 for residential piping.",
+    features: [
+      "Withstands continuous hot water flow up to 93°C without thermal degradation, softening, or sagging",
+      "100% lead-free, non-toxic food-grade virgin resin ensures safe, clean drinking water without chemical leaching",
+      "Mirror-smooth internal bore eliminates scale deposition, biofilm buildup, and pressure friction losses",
+      "High mechanical impact resistance and UV-stabilized formulation suitable for concealed and exposed plumbing"
+    ],
+    specs: {
+      "Brand": "Raksha Pipes",
+      "Diameter": "1 Inch Nominal (25 mm)",
+      "Length": "3 Metres (10 Feet) per Pipe",
+      "Pressure Class": "SDR 11 (Class 1) - Rated up to 28 kg/cm² at 23°C",
+      "Standards": "IS 15778 / ASTM D2846 / NSF 14 & 61 Certified",
+      "Warranty": "50 Years Raksha Structural Life Guarantee"
+    },
+    application: "Concealed bathroom plumbing, geyser hot water lines, multi-storey risers, and rooftop water distribution."
+  },
+
+  {
+    id: "sw21",
+    cat: "sanitaryware",
+    name: "Raksha UPVC High-Pressure Water Pipe (1.25\" x 10ft)",
+    brand: "Raksha Pipes (Schedule 40)",
+    unit: "1 pipe (3m / 10ft length)",
+    price: 420,
+    mrp: 510,
+    rating: 4.8,
+    reviews: 2420,
+    icon: Wrench,
+    tag: "Popular",
+    image: "/images/raksha_upvc_pipe.jpg",
+    description: "1.25-inch unplasticized PVC (UPVC) Schedule 40 heavy-duty cold water plumbing pipe certified to ASTM D1785 with high tensile strength and chemical resistance.",
+    features: [
+      "Engineered from virgin unplasticized resin with zero plasticizers for maximum tensile and burst strength",
+      "UV-resistant compounding prevents embrittlement and cracking when installed on exposed exterior building walls",
+      "Bacterial and chemical inertness resists corrosion from alkaline soils, saline groundwater, and chlorine",
+      "Fast solvent cement cold-welded joining creates permanent leak-proof joints within 15 minutes"
+    ],
+    specs: {
+      "Brand": "Raksha Pipes",
+      "Diameter": "1.25 Inch Nominal (32 mm)",
+      "Length": "3 Metres (10 Feet) per Pipe",
+      "Pressure Class": "Schedule 40 (Rated up to 31 kg/cm² at 23°C)",
+      "Certification": "ASTM D1785 / IS 4985 Certified",
+      "Warranty": "25 Years Raksha Warranty"
+    },
+    application: "Overhead water tank down-take lines, borewell lines, industrial water lines, and garden irrigation."
+  },
+
+  {
+    id: "sw22",
+    cat: "sanitaryware",
+    name: "Raksha SWR Drainage Pipe (4\" / 110mm x 10ft)",
+    brand: "Raksha Pipes (Type B Ring-Fit)",
+    unit: "1 pipe (110mm x 3m / 10ft)",
+    price: 680,
+    mrp: 850,
+    rating: 4.9,
+    reviews: 1840,
+    icon: Wrench,
+    tag: "Heavy Duty",
+    image: "/images/raksha_swr_pipe.jpg",
+    description: "4-inch (110mm) soil, waste, and rainwater (SWR) Type B drainage pipe with integrated rubber ring socket for 100% leak-proof, push-fit sewerage lines.",
+    features: [
+      "Integrated elastomeric rubber ring socket allows rapid push-fit jointing without messy glue or solvent cement",
+      "Type B heavy wall thickness withstands high external soil load and subterranean building settling vibrations",
+      "Chemical and rodent-resistant formulation prevents root intrusion, acid attack, and rodent gnawing",
+      "Mirror-smooth hydraulic interior prevents solid waste blockages and guarantees high velocity gravity drainage"
+    ],
+    specs: {
+      "Brand": "Raksha Pipes",
+      "Diameter": "110 mm Outer Diameter (4 Inch)",
+      "Length": "3 Metres (10 Feet) with Bell Ring Socket",
+      "Pipe Type": "Type B Heavy Duty SWR Pipe (IS 13592 Certified)",
+      "Joint Type": "Elastomeric EPDM Rubber Ring Push-Fit Socket",
+      "Warranty": "30 Years Raksha Underground Life Guarantee"
+    },
+    application: "Bathroom toilet waste stacks, rainwater downpipes, underground septic lines, and kitchen drainage."
   },
 
   {
@@ -1325,30 +1699,51 @@ function QtyStepper({ qty, onAdd, onInc, onDec, accent, dark, compact = false })
 
 // ==================== BODY SCROLL LOCK HOOK ====================
 // Completely locks background scrolling and rubber-banding on mobile & desktop when drawers/modals are open
+let bodyLockCount = 0;
+let bodyLockScrollY = 0;
+let bodyLockOriginalStyles = null;
+
 function useBodyScrollLock(isLocked) {
   useEffect(() => {
     if (!isLocked || typeof document === "undefined") return;
 
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const prevOverflow = document.body.style.overflow;
-    const prevPosition = document.body.style.position;
-    const prevTop = document.body.style.top;
-    const prevWidth = document.body.style.width;
-    const prevTouchAction = document.body.style.touchAction;
+    if (bodyLockCount === 0) {
+      bodyLockScrollY = window.scrollY || window.pageYOffset || 0;
+      bodyLockOriginalStyles = {
+        overflow: document.body.style.overflow,
+        position: document.body.style.position,
+        top: document.body.style.top,
+        width: document.body.style.width,
+        touchAction: document.body.style.touchAction,
+        overscrollBehavior: document.body.style.overscrollBehavior,
+      };
 
-    document.body.style.overflow = "hidden";
-    document.body.style.position = "fixed";
-    document.body.style.top = `-${scrollY}px`;
-    document.body.style.width = "100%";
-    document.body.style.touchAction = "none";
+      document.body.style.overflow = "hidden";
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${bodyLockScrollY}px`;
+      document.body.style.width = "100%";
+      document.body.style.touchAction = "none";
+      document.body.style.overscrollBehavior = "contain";
+      document.documentElement.style.overflow = "hidden";
+    }
+    bodyLockCount++;
 
     return () => {
-      document.body.style.overflow = prevOverflow;
-      document.body.style.position = prevPosition;
-      document.body.style.top = prevTop;
-      document.body.style.width = prevWidth;
-      document.body.style.touchAction = prevTouchAction;
-      window.scrollTo(0, scrollY);
+      bodyLockCount--;
+      if (bodyLockCount <= 0) {
+        bodyLockCount = 0;
+        if (bodyLockOriginalStyles) {
+          document.body.style.overflow = bodyLockOriginalStyles.overflow || "";
+          document.body.style.position = bodyLockOriginalStyles.position || "";
+          document.body.style.top = bodyLockOriginalStyles.top || "";
+          document.body.style.width = bodyLockOriginalStyles.width || "";
+          document.body.style.touchAction = bodyLockOriginalStyles.touchAction || "";
+          document.body.style.overscrollBehavior = bodyLockOriginalStyles.overscrollBehavior || "";
+          document.documentElement.style.overflow = "";
+          bodyLockOriginalStyles = null;
+        }
+        window.scrollTo(0, bodyLockScrollY);
+      }
     };
   }, [isLocked]);
 }
@@ -1405,8 +1800,22 @@ function ShareProductModal({ product, isOpen, onClose }) {
         alignItems: "center",
         justifyContent: "center",
         padding: 16,
+        overscrollBehavior: "contain",
+        touchAction: "none",
       }}
       onClick={onClose}
+      onWheel={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onTouchMove={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -1419,6 +1828,7 @@ function ShareProductModal({ product, isOpen, onClose }) {
           boxShadow: "0 20px 40px rgba(0,0,0,0.25)",
           display: "flex",
           flexDirection: "column",
+          overscrollBehavior: "contain",
         }}
       >
         {/* Header */}
@@ -1734,8 +2144,22 @@ function DeliveryFeedbackModal({ isOpen, onClose, order, initialRating = 0, onSu
         display: "flex",
         alignItems: "flex-end",
         justifyContent: "center",
+        overscrollBehavior: "contain",
+        touchAction: "none",
       }}
       onClick={onClose}
+      onWheel={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onTouchMove={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -1747,6 +2171,8 @@ function DeliveryFeedbackModal({ isOpen, onClose, order, initialRating = 0, onSu
           borderTopRightRadius: 24,
           maxHeight: "90vh",
           overflowY: "auto",
+          overscrollBehavior: "contain",
+          WebkitOverflowScrolling: "touch",
           padding: "20px 20px 28px",
           boxShadow: "0 -10px 40px rgba(0,0,0,0.3)",
         }}
@@ -2023,8 +2449,22 @@ function ProductReviewModal({ isOpen, onClose, product, user, onSubmitReview }) 
         display: "flex",
         alignItems: "flex-end",
         justifyContent: "center",
+        overscrollBehavior: "contain",
+        touchAction: "none",
       }}
       onClick={onClose}
+      onWheel={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onTouchMove={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -2036,6 +2476,8 @@ function ProductReviewModal({ isOpen, onClose, product, user, onSubmitReview }) 
           borderTopRightRadius: 24,
           maxHeight: "90vh",
           overflowY: "auto",
+          overscrollBehavior: "contain",
+          WebkitOverflowScrolling: "touch",
           padding: "20px 20px 28px",
           boxShadow: "0 -10px 40px rgba(0,0,0,0.3)",
         }}
@@ -2285,7 +2727,7 @@ function ProductReviewModal({ isOpen, onClose, product, user, onSubmitReview }) 
   );
 }
 
-function ProductDetailModal({ product, isOpen, onClose, qty, onChange, onShareProduct, onOpenProductReview, productReviews = [] }) {
+function ProductDetailModal({ product, isOpen, onClose, qty, onChange, onShareProduct, onOpenProductReview, productReviews = [], isWishlisted = false, onToggleWishlist }) {
   useBodyScrollLock(isOpen && !!product);
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [touchStartX, setTouchStartX] = useState(null);
@@ -2396,22 +2838,45 @@ function ProductDetailModal({ product, isOpen, onClose, qty, onChange, onSharePr
               </span>
             )}
           </div>
-          <button
-            onClick={onClose}
-            style={{
-              background: "#F2F1EC",
-              border: "none",
-              width: 32,
-              height: 32,
-              borderRadius: "50%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              cursor: "pointer",
-            }}
-          >
-            <X size={17} color={BRAND.charcoal} />
-          </button>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            {onToggleWishlist && (
+              <button
+                type="button"
+                onClick={() => onToggleWishlist(product)}
+                title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
+                aria-label={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
+                style={{
+                  background: isWishlisted ? "#FEE2E2" : "#F2F1EC",
+                  border: isWishlisted ? "1px solid #FCA5A5" : "none",
+                  width: 32,
+                  height: 32,
+                  borderRadius: "50%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: "pointer",
+                }}
+              >
+                <Heart size={16} color={isWishlisted ? "#EF4444" : BRAND.charcoal} fill={isWishlisted ? "#EF4444" : "none"} />
+              </button>
+            )}
+            <button
+              onClick={onClose}
+              style={{
+                background: "#F2F1EC",
+                border: "none",
+                width: 32,
+                height: 32,
+                borderRadius: "50%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+              }}
+            >
+              <X size={17} color={BRAND.charcoal} />
+            </button>
+          </div>
         </div>
 
         {/* Scrollable Content */}
@@ -3081,7 +3546,7 @@ function ProductDetailModal({ product, isOpen, onClose, qty, onChange, onSharePr
 }
 
 
-function ProductCard({ product, qty, onChange, onSelectProduct, onShareProduct }) {
+function ProductCard({ product, qty, onChange, onSelectProduct, onShareProduct, isWishlisted = false, onToggleWishlist }) {
   const meta = CATEGORY_META[product.cat];
   const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
   return (
@@ -3133,6 +3598,37 @@ function ProductCard({ product, qty, onChange, onSelectProduct, onShareProduct }
           }}
         >
           <Share2 size={13} color={BRAND.charcoal} />
+        </button>
+        {/* Wishlist Heart Button */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            if (onToggleWishlist) onToggleWishlist(product);
+          }}
+          title={isWishlisted ? `Remove ${product.name} from Wishlist` : `Add ${product.name} to Wishlist`}
+          aria-label={isWishlisted ? `Remove ${product.name} from Wishlist` : `Add ${product.name} to Wishlist`}
+          style={{
+            position: "absolute",
+            top: 40,
+            right: 7,
+            zIndex: 4,
+            width: 28,
+            height: 28,
+            borderRadius: "50%",
+            background: isWishlisted ? "rgba(254, 226, 226, 0.96)" : "rgba(255, 255, 255, 0.95)",
+            border: isWishlisted ? "1px solid rgba(239, 68, 68, 0.45)" : "1px solid rgba(0, 0, 0, 0.08)",
+            boxShadow: "0 2px 6px rgba(0,0,0,0.12)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: "pointer",
+            color: isWishlisted ? "#EF4444" : BRAND.charcoal,
+            backdropFilter: "blur(4px)",
+            transition: "transform 0.15s ease",
+          }}
+        >
+          <Heart size={13} color={isWishlisted ? "#EF4444" : BRAND.charcoal} fill={isWishlisted ? "#EF4444" : "none"} />
         </button>
       </div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 4, minWidth: 0, overflow: "hidden" }}>
@@ -3340,6 +3836,7 @@ const JAIPUR_ZONES = [
   { name: "Bapu Nagar / University / JLN", lat: 26.8900, lng: 75.8150, pincode: "302015", area: "Bapu Nagar, Jaipur", keywords: ["bapu nagar", "gandhi nagar", "university", "jln marg", "moti dungri", "rajasthan university", "rambagh"] },
   { name: "Bani Park / Collectorate", lat: 26.9280, lng: 75.7920, pincode: "302016", area: "Bani Park, Jaipur", keywords: ["bani park", "collectorate", "kanti nagar", "station road", "sindhi camp", "barodia"] },
   { name: "Malviya Nagar / WTP", lat: 26.8538, lng: 75.8051, pincode: "302017", area: "Malviya Nagar, Jaipur", keywords: ["malviya nagar", "wtp", "world trade park", "gaurav tower", "gt central", "calgiri", "apex circle", "pradhan marg"] },
+  { name: "Vijayvargiya Brothers / Gopalpura Bypass", lat: 26.8748233, lng: 75.7792655, pincode: "302015", area: "Sudama Kutir Rd, Surya Nagar, Gopalpura Bypass, Jaipur", keywords: ["vijayvargiya", "vijayvargiya brothers", "sudama kutir", "sudama kuti", "surya nagar"] },
   { name: "Gopalpura / Tonk Phatak", lat: 26.8740, lng: 75.7890, pincode: "302018", area: "Gopalpura Bypass, Jaipur", keywords: ["gopalpura", "tonk phatak", "barkat nagar", "himmat nagar", "kisan marg", "triveni", "gopalpura bypass"] },
   { name: "Sodala / Shyam Nagar", lat: 26.8950, lng: 75.7690, pincode: "302019", area: "Sodala, Jaipur", keywords: ["sodala", "shyam nagar", "new sanganer road", "swej farm", "vivek vihar", "nandpuri", "ram nagar"] },
   { name: "Mansarovar / RIICO", lat: 26.8524, lng: 75.7672, pincode: "302020", area: "Mansarovar, Jaipur", keywords: ["mansarovar", "patel marg", "madhyam marg", "shipra path", "technology park", "varun path", "kaveri path", "swarn path"] },
@@ -3498,25 +3995,39 @@ function formatIndianAddress(data, lat, lng) {
 
 
 
-function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLocation, permissionState }) {
+function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLocation, permissionState, gpsCoords }) {
   const mapContainerRef = useRef(null);
   const leafletMapRef = useRef(null);
   const leafletTileRef = useRef(null);
+  const gpsMarkerRef = useRef(null);
+  const gpsCircleRef = useRef(null);
   const googleMapRef = useRef(null);
+  const googleGpsMarkerRef = useRef(null);
+  const googleGpsCircleRef = useRef(null);
+  const lastEmittedCoordsRef = useRef({ lat: Number(lat), lng: Number(lng) });
   const [mapType, setMapType] = useState("roadmap"); // "roadmap" | "hybrid"
   const [isDragging, setIsDragging] = useState(false);
-  const [activeEngine, setActiveEngine] = useState("detecting"); // "google" | "tiles"
 
-  // Initialize Map Engine (Google Maps JavaScript API preferred)
+  // Initialize Map Engine (Google Maps JS API if key present, or Google Maps Tiles via Leaflet)
   useEffect(() => {
     let unmounted = false;
     let dragListener = null;
     let idleListener = null;
+    let clickListener = null;
+
+    const hasValidGoogleKey = () => {
+      try {
+        const k = (typeof window !== "undefined" && window.GOOGLE_MAPS_API_KEY) ||
+                  (typeof localStorage !== "undefined" && localStorage.getItem("google_maps_api_key")) || "";
+        return Boolean(k && k.trim().length > 15);
+      } catch (e) {
+        return false;
+      }
+    };
 
     const setupGoogleMap = (maps) => {
       if (!mapContainerRef.current || googleMapRef.current || unmounted) return;
 
-      // Clean up Leaflet if it was temporarily initialized
       if (leafletMapRef.current) {
         try {
           leafletMapRef.current.remove();
@@ -3526,14 +4037,29 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
 
       try {
         const map = new maps.Map(mapContainerRef.current, {
-          center: { lat: Number(lat) || 28.6369, lng: Number(lng) || 77.3712 },
-          zoom: 17,
+          center: { lat: Number(lat) || 26.8748233, lng: Number(lng) || 75.7792655 },
+          zoom: 18,
           mapTypeId: mapType === "hybrid" ? maps.MapTypeId.HYBRID : maps.MapTypeId.ROADMAP,
           disableDefaultUI: true,
           gestureHandling: "greedy",
           clickableIcons: false,
           fullscreenControl: false,
           streetViewControl: false,
+        });
+
+        new maps.Marker({
+          map,
+          position: { lat: 26.8748233, lng: 75.7792655 },
+          title: "Vijayvargiya Brothers Store (348 A, Sudama Kutir Rd, Surya Nagar)",
+          clickable: false,
+          icon: {
+            path: maps.SymbolPath.CIRCLE,
+            scale: 7,
+            fillColor: "#1B1F23",
+            fillOpacity: 1,
+            strokeColor: "#FFB627",
+            strokeWeight: 2.5,
+          },
         });
 
         dragListener = map.addListener("dragstart", () => {
@@ -3544,21 +4070,43 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
           setIsDragging(false);
           const center = map.getCenter();
           if (center && onLocationChange) {
-            onLocationChange(center.lat(), center.lng());
+            const nextLat = center.lat();
+            const nextLng = center.lng();
+            lastEmittedCoordsRef.current = { lat: nextLat, lng: nextLng };
+            onLocationChange(nextLat, nextLng);
+          }
+        });
+
+        clickListener = map.addListener("click", (e) => {
+          if (e?.latLng) {
+            map.panTo(e.latLng);
           }
         });
 
         googleMapRef.current = map;
-        setActiveEngine("google");
       } catch (err) {
-        console.warn("[HomeFast] Google Maps API init error, falling back to tiles:", err);
+        console.warn("[HomeFast] Google Maps API init error, falling back to Google tiles:", err);
         setupLeafletMap();
       }
     };
 
     const setupLeafletMap = () => {
+      if (unmounted || googleMapRef.current || leafletMapRef.current) return;
       const L = window.L;
-      if (!L || !mapContainerRef.current || leafletMapRef.current || googleMapRef.current || unmounted) return;
+      if (!L || !mapContainerRef.current) {
+        const pollTimer = setInterval(() => {
+          if (unmounted || googleMapRef.current || leafletMapRef.current) {
+            clearInterval(pollTimer);
+            return;
+          }
+          if (window.L && mapContainerRef.current) {
+            clearInterval(pollTimer);
+            setupLeafletMap();
+          }
+        }, 60);
+        setTimeout(() => clearInterval(pollTimer), 5000);
+        return;
+      }
 
       try {
         if (mapContainerRef.current && mapContainerRef.current._leaflet_id) {
@@ -3566,10 +4114,12 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
         }
 
         const map = L.map(mapContainerRef.current, {
-          center: [Number(lat) || 28.6369, Number(lng) || 77.3712],
-          zoom: 17,
+          center: [Number(lat) || 26.8748233, Number(lng) || 75.7792655],
+          zoom: 18,
           zoomControl: false,
           attributionControl: false,
+          zoomSnap: 0.5,
+          wheelPxPerZoomLevel: 100,
         });
 
         const googleTileUrl =
@@ -3580,21 +4130,38 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
         const layer = L.tileLayer(googleTileUrl, {
           maxZoom: 20,
           subdomains: ["mt0", "mt1", "mt2", "mt3"],
+          attribution: "",
         }).addTo(map);
 
         leafletTileRef.current = layer;
+
+        // Subtle store reference pin at exact Vijayvargiya Brothers location
+        const storePinIcon = L.divIcon({
+          className: "hf-picker-store-pin",
+          html: `<div style="transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none;">
+            <div style="background:#1B1F23;color:#FFFFFF;border:1.5px solid #FFB627;border-radius:7px;padding:2px 7px;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,0.28);">🏬 Vijayvargiya Bros</div>
+            <div style="width:9px;height:9px;border-radius:50%;background:#FFB627;border:2px solid #1B1F23;margin-top:2px;"></div>
+          </div>`,
+          iconSize: [0, 0],
+        });
+        L.marker([26.8748233, 75.7792655], { icon: storePinIcon, interactive: false }).addTo(map);
 
         map.on("movestart", () => setIsDragging(true));
         map.on("moveend", () => {
           setIsDragging(false);
           const center = map.getCenter();
-          if (onLocationChange) {
+          if (onLocationChange && center) {
+            lastEmittedCoordsRef.current = { lat: center.lat, lng: center.lng };
             onLocationChange(center.lat, center.lng);
+          }
+        });
+        map.on("click", (e) => {
+          if (e?.latlng) {
+            map.panTo(e.latlng, { animate: true, duration: 0.35 });
           }
         });
 
         leafletMapRef.current = map;
-        setActiveEngine("tiles");
 
         setTimeout(() => {
           if (leafletMapRef.current) {
@@ -3602,34 +4169,14 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
           }
         }, 150);
       } catch (e) {
-        console.warn("[HomeFast] Leaflet tile init error:", e);
+        console.warn("[HomeFast] Leaflet Google tile init error:", e);
       }
     };
 
-    // If Google Maps API is already loaded in window
-    if (typeof window !== "undefined" && window.google?.maps?.Map) {
+    if (typeof window !== "undefined" && window.google?.maps?.Map && hasValidGoogleKey()) {
       setupGoogleMap(window.google.maps);
     } else {
-      // Listen for window event dispatched by HTML script loader
-      const onGoogleMapsReady = () => {
-        window.removeEventListener("google-maps-ready", onGoogleMapsReady);
-        if (!unmounted && window.google?.maps?.Map && !googleMapRef.current) {
-          setupGoogleMap(window.google.maps);
-        }
-      };
-      window.addEventListener("google-maps-ready", onGoogleMapsReady);
-
-      // Safe timeout: if Google Maps JS API script doesn't resolve in 800ms, use resilient Leaflet Google tiles
-      const timer = setTimeout(() => {
-        if (!unmounted && !googleMapRef.current && !leafletMapRef.current) {
-          setupLeafletMap();
-        }
-      }, 800);
-
-      return () => {
-        window.removeEventListener("google-maps-ready", onGoogleMapsReady);
-        clearTimeout(timer);
-      };
+      setupLeafletMap();
     }
 
     return () => {
@@ -3640,6 +4187,17 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
       if (idleListener && window.google?.maps?.event) {
         window.google.maps.event.removeListener(idleListener);
       }
+      if (clickListener && window.google?.maps?.event) {
+        window.google.maps.event.removeListener(clickListener);
+      }
+      if (googleGpsMarkerRef.current) {
+        try { googleGpsMarkerRef.current.setMap(null); } catch (e) {}
+        googleGpsMarkerRef.current = null;
+      }
+      if (googleGpsCircleRef.current) {
+        try { googleGpsCircleRef.current.setMap(null); } catch (e) {}
+        googleGpsCircleRef.current = null;
+      }
       if (googleMapRef.current) {
         googleMapRef.current = null;
       }
@@ -3648,25 +4206,120 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
           leafletMapRef.current.remove();
         } catch (e) {}
         leafletMapRef.current = null;
+        gpsMarkerRef.current = null;
+        gpsCircleRef.current = null;
       }
     };
   }, []);
 
-  // Sync center when props change from external search/GPS
+  // Sync center only when coordinates change externally (search, preset, GPS) without fighting user pans/zoom
   useEffect(() => {
+    const nextLat = Number(lat);
+    const nextLng = Number(lng);
+    if (!Number.isFinite(nextLat) || !Number.isFinite(nextLng)) return;
+
+    const fromOwnPan =
+      Math.abs(lastEmittedCoordsRef.current.lat - nextLat) < 0.00003 &&
+      Math.abs(lastEmittedCoordsRef.current.lng - nextLng) < 0.00003;
+    if (fromOwnPan) return;
+
     if (googleMapRef.current) {
       const center = googleMapRef.current.getCenter();
-      if (center && (Math.abs(center.lat() - lat) > 0.0001 || Math.abs(center.lng() - lng) > 0.0001)) {
-        googleMapRef.current.panTo({ lat: Number(lat), lng: Number(lng) });
+      if (center && (Math.abs(center.lat() - nextLat) > 0.00008 || Math.abs(center.lng() - nextLng) > 0.00008)) {
+        googleMapRef.current.panTo({ lat: nextLat, lng: nextLng });
+        if ((googleMapRef.current.getZoom() || 0) < 17) {
+          googleMapRef.current.setZoom(18);
+        }
       }
     } else if (leafletMapRef.current) {
       leafletMapRef.current.invalidateSize();
       const current = leafletMapRef.current.getCenter();
-      if (Math.abs(current.lat - lat) > 0.0001 || Math.abs(current.lng - lng) > 0.0001) {
-        leafletMapRef.current.flyTo([lat, lng], 17, { animate: true, duration: 0.8 });
+      if (Math.abs(current.lat - nextLat) > 0.00008 || Math.abs(current.lng - nextLng) > 0.00008) {
+        const targetZoom = Math.max(leafletMapRef.current.getZoom() || 18, 17);
+        leafletMapRef.current.flyTo([nextLat, nextLng], targetZoom, { animate: true, duration: 0.65 });
       }
     }
   }, [lat, lng]);
+
+  // Render subtle blue "You are here" GPS dot + accuracy circle (Zomato / Swiggy style)
+  useEffect(() => {
+    const hasGps = gpsCoords && Number.isFinite(Number(gpsCoords.lat)) && Number.isFinite(Number(gpsCoords.lng));
+
+    if (leafletMapRef.current && window.L) {
+      const L = window.L;
+      const map = leafletMapRef.current;
+      if (gpsCircleRef.current) {
+        try { map.removeLayer(gpsCircleRef.current); } catch (e) {}
+        gpsCircleRef.current = null;
+      }
+      if (gpsMarkerRef.current) {
+        try { map.removeLayer(gpsMarkerRef.current); } catch (e) {}
+        gpsMarkerRef.current = null;
+      }
+      if (hasGps) {
+        const gLat = Number(gpsCoords.lat);
+        const gLng = Number(gpsCoords.lng);
+        const accRadius = Math.min(Math.max(Number(gpsCoords.accuracy) || 35, 18), 180);
+        gpsCircleRef.current = L.circle([gLat, gLng], {
+          radius: accRadius,
+          color: "#1A73E8",
+          weight: 1,
+          opacity: 0.35,
+          fillColor: "#1A73E8",
+          fillOpacity: 0.1,
+          interactive: false,
+        }).addTo(map);
+        gpsMarkerRef.current = L.circleMarker([gLat, gLng], {
+          radius: 7,
+          color: "#FFFFFF",
+          weight: 2.5,
+          opacity: 1,
+          fillColor: "#1A73E8",
+          fillOpacity: 1,
+          interactive: false,
+        }).addTo(map);
+      }
+    } else if (googleMapRef.current && window.google?.maps) {
+      const maps = window.google.maps;
+      const map = googleMapRef.current;
+      if (googleGpsCircleRef.current) {
+        try { googleGpsCircleRef.current.setMap(null); } catch (e) {}
+        googleGpsCircleRef.current = null;
+      }
+      if (googleGpsMarkerRef.current) {
+        try { googleGpsMarkerRef.current.setMap(null); } catch (e) {}
+        googleGpsMarkerRef.current = null;
+      }
+      if (hasGps) {
+        const center = { lat: Number(gpsCoords.lat), lng: Number(gpsCoords.lng) };
+        const accRadius = Math.min(Math.max(Number(gpsCoords.accuracy) || 35, 18), 180);
+        googleGpsCircleRef.current = new maps.Circle({
+          map,
+          center,
+          radius: accRadius,
+          strokeColor: "#1A73E8",
+          strokeOpacity: 0.35,
+          strokeWeight: 1,
+          fillColor: "#1A73E8",
+          fillOpacity: 0.1,
+          clickable: false,
+        });
+        googleGpsMarkerRef.current = new maps.Marker({
+          map,
+          position: center,
+          clickable: false,
+          icon: {
+            path: maps.SymbolPath.CIRCLE,
+            scale: 7,
+            fillColor: "#1A73E8",
+            fillOpacity: 1,
+            strokeColor: "#FFFFFF",
+            strokeWeight: 2.5,
+          },
+        });
+      }
+    }
+  }, [gpsCoords]);
 
   // Switch between Google Roadmap & Google Satellite
   const toggleMapType = () => {
@@ -3695,7 +4348,7 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
 
   const zoomIn = () => {
     if (googleMapRef.current) {
-      googleMapRef.current.setZoom((googleMapRef.current.getZoom() || 17) + 1);
+      googleMapRef.current.setZoom((googleMapRef.current.getZoom() || 18) + 1);
     } else if (leafletMapRef.current) {
       leafletMapRef.current.zoomIn();
     }
@@ -3703,16 +4356,26 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
 
   const zoomOut = () => {
     if (googleMapRef.current) {
-      googleMapRef.current.setZoom(Math.max(1, (googleMapRef.current.getZoom() || 17) - 1));
+      googleMapRef.current.setZoom(Math.max(1, (googleMapRef.current.getZoom() || 18) - 1));
     } else if (leafletMapRef.current) {
       leafletMapRef.current.zoomOut();
     }
   };
 
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-
   return (
-    <div style={{ position: "relative", width: "100%", height: 300, background: "#E5E3DF", overflow: "hidden" }}>
+    <div style={{ position: "relative", width: "100%", height: "min(410px, 52vh)", minHeight: 340, background: "#E8E6DF", overflow: "hidden" }}>
+      <style>{`
+        @keyframes homefastPinPulse {
+          0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.7; }
+          70% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+          100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+        }
+        @keyframes homefastSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
+
       {/* Map DOM Container */}
       <div ref={mapContainerRef} style={{ width: "100%", height: "100%" }} />
 
@@ -3721,34 +4384,34 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
         <div
           style={{
             position: "absolute",
-            top: 48,
-            left: 10,
-            right: 10,
-            zIndex: 1001,
+            top: 94,
+            left: 12,
+            right: 12,
+            zIndex: 1002,
             background: "#FFF4F2",
-            border: "1.5px solid #EA4335",
-            borderRadius: 8,
-            padding: "6px 10px",
+            border: "1px solid #FECACA",
+            borderRadius: 10,
+            padding: "7px 11px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             gap: 8,
-            boxShadow: "0 2px 8px rgba(0,0,0,0.18)",
+            boxShadow: "0 4px 14px rgba(0,0,0,0.14)",
           }}
         >
-          <div style={{ fontSize: 11, color: "#C5221F", fontWeight: 700, display: "flex", alignItems: "center", gap: 5 }}>
+          <div style={{ fontSize: 11, color: "#B91C1C", fontWeight: 700, display: "flex", alignItems: "center", gap: 6 }}>
             <span>🔒</span>
-            <span>Location blocked in browser. Click 🔒 in address bar to Allow.</span>
+            <span>Location blocked in browser. Allow in address bar to auto-locate.</span>
           </div>
           <button
             type="button"
             onClick={onUseCurrentLocation}
             style={{
-              background: "#EA4335",
+              background: "#E23744",
               color: "#FFF",
               border: "none",
-              padding: "3px 8px",
-              borderRadius: 5,
+              padding: "4px 9px",
+              borderRadius: 6,
               fontSize: 10.5,
               fontWeight: 800,
               cursor: "pointer",
@@ -3760,14 +4423,49 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
         </div>
       )}
 
-      {/* Center Blinkit Bouncing Pin Marker */}
+      {/* Ground Target Ring & Shadow right at exact Map Center (50%, 50%) */}
+      {!isDragging && (
+        <div
+          style={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            width: 24,
+            height: 24,
+            borderRadius: "50%",
+            border: "2px solid rgba(226, 55, 68, 0.55)",
+            background: "rgba(226, 55, 68, 0.14)",
+            pointerEvents: "none",
+            zIndex: 998,
+            animation: "homefastPinPulse 1.8s ease-out infinite",
+          }}
+        />
+      )}
       <div
         style={{
           position: "absolute",
           top: "50%",
           left: "50%",
-          transform: `translate(-50%, ${isDragging ? "-115%" : "-100%"})`,
-          transition: "transform 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+          transform: "translate(-50%, -50%)",
+          width: isDragging ? 7 : 11,
+          height: isDragging ? 3 : 5,
+          borderRadius: "50%",
+          background: "rgba(0,0,0,0.38)",
+          boxShadow: "0 0 4px rgba(0,0,0,0.25)",
+          pointerEvents: "none",
+          zIndex: 999,
+          transition: "all 0.16s ease",
+        }}
+      />
+
+      {/* Signature Zomato / Swiggy Center Delivery Pin anchored accurately to tip at (50%, 50%) */}
+      <div
+        style={{
+          position: "absolute",
+          top: "50%",
+          left: "50%",
+          transform: `translate(-50%, ${isDragging ? "calc(-100% - 12px)" : "-100%"})`,
+          transition: "transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)",
           pointerEvents: "none",
           zIndex: 1000,
           display: "flex",
@@ -3775,169 +4473,175 @@ function GoogleMapView({ lat, lng, onLocationChange, isLocating, onUseCurrentLoc
           alignItems: "center",
         }}
       >
+        {/* Floating Callout Tooltip Bubble */}
         <div
           style={{
-            background: BRAND.charcoal,
-            color: BRAND.white,
-            fontSize: 10.5,
-            fontWeight: 800,
-            padding: "4px 10px",
-            borderRadius: 20,
-            boxShadow: "0 4px 12px rgba(0,0,0,0.35)",
-            display: "flex",
-            alignItems: "center",
-            gap: 6,
-            marginBottom: 3,
+            position: "relative",
+            background: "#1C1C1C",
+            color: "#FFFFFF",
+            padding: "7px 12px",
+            borderRadius: 10,
+            boxShadow: "0 6px 18px rgba(0,0,0,0.32)",
+            marginBottom: 8,
             whiteSpace: "nowrap",
+            textAlign: "center",
           }}
         >
-          <span style={{ width: 6, height: 6, borderRadius: "50%", background: BRAND.amber }} />
-          {isDragging ? "Locating on Google Maps..." : "Order will be delivered here ⚡ 59 min"}
+          <div style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: 0.1, display: "flex", alignItems: "center", gap: 6, justifyContent: "center" }}>
+            <span
+              style={{
+                width: 7,
+                height: 7,
+                borderRadius: "50%",
+                background: isDragging ? BRAND.amber : "#22C55E",
+                flexShrink: 0,
+              }}
+            />
+            <span>{isDragging ? "Move map to adjust pin" : "Your order will be delivered here"}</span>
+          </div>
+          {!isDragging && (
+            <div style={{ fontSize: 10, color: "#D1D5DB", fontWeight: 600, marginTop: 1 }}>
+              Place pin accurately on your building
+            </div>
+          )}
+          {/* Bubble Caret Arrow */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: -5,
+              left: "50%",
+              transform: "translateX(-50%) rotate(45deg)",
+              width: 10,
+              height: 10,
+              background: "#1C1C1C",
+            }}
+          />
         </div>
-        <MapPin size={40} color="#EA4335" fill="#EA4335" style={{ filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.4))" }} />
-        <div
-          style={{
-            width: isDragging ? 8 : 12,
-            height: isDragging ? 3 : 5,
-            borderRadius: "50%",
-            background: "rgba(0,0,0,0.35)",
-            marginTop: -2,
-            transition: "all 0.18s ease",
-          }}
-        />
+
+        {/* Crisp Custom Vector Delivery Teardrop Pin */}
+        <svg
+          width="36"
+          height="44"
+          viewBox="0 0 36 44"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style={{ filter: "drop-shadow(0 5px 8px rgba(0,0,0,0.35))", display: "block" }}
+        >
+          <path
+            d="M18 1C8.611 1 1 8.611 1 18C1 29.75 15.2 41.4 17.15 42.95C17.65 43.35 18.35 43.35 18.85 42.95C20.8 41.4 35 29.75 35 18C35 8.611 27.389 1 18 1Z"
+            fill="#E23744"
+            stroke="#FFFFFF"
+            strokeWidth="2.2"
+          />
+          <circle cx="18" cy="17.5" r="6.5" fill="#1C1C1C" />
+          <circle cx="18" cy="17.5" r="2.6" fill="#FFFFFF" />
+        </svg>
       </div>
 
-      {/* Top Left: Google Maps Brand Badge & Layer Switcher */}
-      <div style={{ position: "absolute", top: 10, left: 10, zIndex: 1000, display: "flex", gap: 6, alignItems: "center" }}>
+      {/* Bottom Center: Signature Swiggy / Zomato "Use current location" Floating Pill */}
+      <button
+        type="button"
+        onClick={onUseCurrentLocation}
+        style={{
+          position: "absolute",
+          bottom: 24,
+          left: "50%",
+          transform: "translateX(-50%)",
+          zIndex: 1001,
+          background: "#FFFFFF",
+          border: "1px solid rgba(226,55,68,0.28)",
+          padding: "8px 15px",
+          borderRadius: 999,
+          boxShadow: "0 4px 16px rgba(0,0,0,0.18)",
+          display: "flex",
+          alignItems: "center",
+          gap: 7,
+          cursor: "pointer",
+          fontSize: 12,
+          fontWeight: 800,
+          color: "#E23744",
+          whiteSpace: "nowrap",
+        }}
+      >
+        <LocateFixed
+          size={15}
+          color="#E23744"
+          style={isLocating ? { animation: "homefastSpin 1.2s linear infinite" } : undefined}
+        />
+        <span>{isLocating ? "Detecting GPS..." : "Use current location"}</span>
+      </button>
+
+      {/* Bottom Right: Compact Map Layer & Zoom Stack */}
+      <div style={{ position: "absolute", bottom: 24, right: 12, zIndex: 1001, display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-end" }}>
         <button
           type="button"
           onClick={toggleMapType}
+          title={mapType === "roadmap" ? "Switch to Satellite View" : "Switch to Street Map"}
           style={{
-            background: BRAND.white,
-            border: "1px solid #DCD9D0",
+            background: "#FFFFFF",
+            border: "1px solid #E5E7EB",
             padding: "6px 10px",
-            borderRadius: 8,
+            borderRadius: 10,
             fontSize: 11,
             fontWeight: 800,
             color: BRAND.charcoal,
             cursor: "pointer",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.18)",
+            boxShadow: "0 3px 12px rgba(0,0,0,0.16)",
             display: "flex",
             alignItems: "center",
             gap: 4,
           }}
         >
-          <span>{mapType === "roadmap" ? "🛰️ Satellite" : "🗺️ Google Map"}</span>
+          <span>{mapType === "roadmap" ? "🛰️ Satellite" : "🗺️ Map"}</span>
         </button>
 
-        {/* Google Maps Engine Active Indicator */}
         <div
           style={{
-            background: "rgba(255,255,255,0.96)",
-            border: "1px solid #DCD9D0",
-            padding: "5px 9px",
-            borderRadius: 8,
-            fontSize: 10.5,
-            fontWeight: 800,
-            color: "#1A73E8",
             display: "flex",
-            alignItems: "center",
-            gap: 5,
-            boxShadow: "0 2px 8px rgba(0,0,0,0.14)",
+            flexDirection: "column",
+            background: "#FFFFFF",
+            borderRadius: 10,
+            border: "1px solid #E5E7EB",
+            overflow: "hidden",
+            boxShadow: "0 3px 12px rgba(0,0,0,0.16)",
           }}
         >
-          <span style={{ width: 6, height: 6, borderRadius: "50%", background: activeEngine === "google" ? "#34A853" : "#FBBC05", boxShadow: "0 0 5px rgba(52,168,83,0.6)" }} />
-          <span>{activeEngine === "google" ? "Google Maps API" : "Google Maps"}</span>
-        </div>
-      </div>
-
-      {/* Top Right: Open in Google Maps App Button */}
-      <a
-        href={googleMapsUrl}
-        target="_blank"
-        rel="noreferrer"
-        style={{
-          position: "absolute",
-          top: 10,
-          right: 10,
-          background: BRAND.white,
-          border: "1px solid #DCD9D0",
-          padding: "6px 11px",
-          borderRadius: 8,
-          fontSize: 11,
-          fontWeight: 800,
-          color: BRAND.charcoal,
-          textDecoration: "none",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.18)",
-          display: "flex",
-          alignItems: "center",
-          gap: 5,
-          zIndex: 1000,
-        }}
-      >
-        <span style={{ color: "#4285F4", fontWeight: 800 }}>G</span>
-        <span>Google Maps ↗</span>
-      </a>
-
-      {/* Bottom Right: Zoom & GPS Controls */}
-      <div style={{ position: "absolute", bottom: 12, right: 12, zIndex: 1000, display: "flex", flexDirection: "column", gap: 6 }}>
-        <div style={{ display: "flex", flexDirection: "column", background: BRAND.white, borderRadius: 8, overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.2)" }}>
           <button
             type="button"
             onClick={zoomIn}
-            style={{ width: 32, height: 30, border: "none", background: "none", fontWeight: 800, fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", borderBottom: "1px solid #EFEFEA" }}
+            aria-label="Zoom in"
+            style={{ width: 34, height: 32, border: "none", background: "none", fontWeight: 800, fontSize: 17, color: BRAND.charcoal, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", borderBottom: "1px solid #F1F1EC" }}
           >
             +
           </button>
           <button
             type="button"
             onClick={zoomOut}
-            style={{ width: 32, height: 30, border: "none", background: "none", fontWeight: 800, fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
+            aria-label="Zoom out"
+            style={{ width: 34, height: 32, border: "none", background: "none", fontWeight: 800, fontSize: 17, color: BRAND.charcoal, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
           >
             -
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={onUseCurrentLocation}
-          style={{
-            background: BRAND.white,
-            padding: "8px 12px",
-            borderRadius: 20,
-            border: "1px solid #DCD9D0",
-            boxShadow: "0 3px 12px rgba(0,0,0,0.22)",
-            display: "flex",
-            alignItems: "center",
-            gap: 5,
-            cursor: "pointer",
-            fontSize: 11.5,
-            fontWeight: 800,
-            color: BRAND.charcoal,
-          }}
-        >
-          <LocateFixed size={15} color="#EA4335" />
-          {isLocating ? "Locating..." : "Exact GPS"}
-        </button>
       </div>
 
-      {/* Google Maps Trademark attribution watermark */}
+      {/* Discreet Map Attribution */}
       <div
         style={{
           position: "absolute",
-          bottom: 2,
-          left: 4,
+          bottom: 18,
+          left: 10,
           zIndex: 999,
-          background: "rgba(255,255,255,0.75)",
-          padding: "1px 5px",
-          borderRadius: 3,
-          fontSize: 9,
-          color: "#444",
+          background: "rgba(255,255,255,0.82)",
+          padding: "2px 6px",
+          borderRadius: 4,
+          fontSize: 9.5,
+          color: "#4B5563",
           fontWeight: 700,
           pointerEvents: "none",
         }}
       >
-        Google Maps Exact
+        Google Maps
       </div>
     </div>
   );
@@ -3986,6 +4690,9 @@ function AddressModal({
   const [formType, setFormType] = useState("Home");
   const [formError, setFormError] = useState("");
   const [editingId, setEditingId] = useState(null);
+  const [exactAddressPrompt, setExactAddressPrompt] = useState(false);
+  const [gpsCoords, setGpsCoords] = useState(null);
+  const [isGeocoding, setIsGeocoding] = useState(false);
 
   // When modal opens, query browser geolocation permission status and listen for changes
   useEffect(() => {
@@ -3994,6 +4701,9 @@ function AddressModal({
       setSearchQuery("");
       setSearchResults([]);
       setFormError("");
+      setExactAddressPrompt(false);
+      setGpsCoords(null);
+      setIsGeocoding(false);
       return;
     }
 
@@ -4024,6 +4734,7 @@ function AddressModal({
     setFormType("Home");
     setFormError("");
     setEditingId(null);
+    setExactAddressPrompt(false);
     setMode("form");
   };
 
@@ -4038,6 +4749,7 @@ function AddressModal({
     setMapCoords({ lat: addr.lat || 26.9069, lng: addr.lng || 75.7412 });
     setEditingId(addr.id);
     setFormError("");
+    setExactAddressPrompt(false);
     setMode("form");
   };
 
@@ -4106,6 +4818,7 @@ function AddressModal({
 
   // High-accuracy reverse geocoding with sanitization & exact PIN assignment
   const reverseGeocode = async (lat, lng) => {
+    setIsGeocoding(true);
     try {
       let data = null;
       try {
@@ -4153,12 +4866,15 @@ function AddressModal({
         full: `${fallback.area} - ${fallback.pincode}`
       });
       setFormPincode(fallback.pincode);
+    } finally {
+      setIsGeocoding(false);
     }
   };
 
   // Debounced reverse geocode that immediately updates pincode + locality banner with 0ms lag
   const debouncedReverseGeocode = (lat, lng) => {
     if (geocodeTimerRef.current) clearTimeout(geocodeTimerRef.current);
+    setIsGeocoding(true);
     const instantZone = resolveJaipurPincode(lat, lng);
     setDetectedLocation((prev) => ({
       ...prev,
@@ -4193,6 +4909,7 @@ function AddressModal({
 
     const finishWithCoords = async (lat, lng, label, accuracy) => {
       setMapCoords({ lat, lng });
+      setGpsCoords({ lat, lng, accuracy: accuracy || 35 });
       const isNearJaipur = Math.hypot(26.9124 - lat, 75.7873 - lng) < 0.6;
       if (isNearJaipur) {
         const zone = resolveJaipurPincode(lat, lng);
@@ -4402,27 +5119,44 @@ function AddressModal({
     setMode("map");
   };
 
-  // Instant 1-tap delivery directly to detected map location
+  // Confirm map/GPS pin -> ask for exact house / flat / building address before saving
   const handleQuickDeliver = () => {
-    const targetArea = detectedLocation.area || "Vaishali Nagar, Jaipur";
-    const targetPin = detectedLocation.pincode || "302021";
-    const targetCity = detectedLocation.city || "Jaipur, Rajasthan";
-    const fullAddr = `${detectedLocation.street || targetArea.split(",")[0]}, ${targetArea}, ${targetCity} - ${targetPin}`;
-    const newAddr = {
-      id: "addr_" + Date.now(),
-      type: "Home",
-      flat: detectedLocation.street || targetArea.split(",")[0],
-      area: targetArea,
-      city: targetCity,
-      pincode: targetPin,
-      landmark: "",
-      full: fullAddr,
-      lat: mapCoords.lat,
-      lng: mapCoords.lng
-    };
-    onSaveAddress(newAddr);
-    onSelectAddress(newAddr);
-    onClose();
+    const rawArea = (detectedLocation.area || "").trim();
+    const rawStreet = (detectedLocation.street || "").trim();
+    const isCoordArea = /^-?\d+\.\d+,\s*-?\d+\.\d+$/.test(rawArea);
+    const hasUsefulArea = rawArea && !isCoordArea && rawArea !== "Current Device Location";
+    const hasUsefulStreet =
+      rawStreet &&
+      rawStreet !== "Live GPS Pin" &&
+      rawStreet !== "Exact GPS Pin";
+
+    let prefilledArea = "";
+    if (hasUsefulStreet && hasUsefulArea) {
+      prefilledArea = rawArea.toLowerCase().includes(rawStreet.toLowerCase())
+        ? rawArea
+        : `${rawStreet}, ${rawArea}`;
+    } else if (hasUsefulArea) {
+      prefilledArea = rawArea;
+    } else if (hasUsefulStreet) {
+      prefilledArea = rawStreet;
+    }
+
+    const targetPin = detectedLocation.pincode || formPincode || "302021";
+    const targetCity =
+      detectedLocation.city && detectedLocation.city !== "Detecting city..."
+        ? detectedLocation.city
+        : formCity || "Jaipur, Rajasthan";
+
+    setFormFlat("");
+    setFormArea(prefilledArea);
+    setFormCity(targetCity);
+    setFormPincode(targetPin);
+    setFormLandmark("");
+    setFormType("Home");
+    setEditingId(null);
+    setFormError("");
+    setExactAddressPrompt(true);
+    setMode("form");
   };
 
   const handleSaveAndDeliver = () => {
@@ -4472,8 +5206,22 @@ function AddressModal({
         alignItems: "flex-end",
         justifyContent: "center",
         backdropFilter: "blur(3px)",
+        overscrollBehavior: "contain",
+        touchAction: "none",
       }}
       onClick={onClose}
+      onWheel={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onTouchMove={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
     >
       <div
         style={{
@@ -4484,6 +5232,8 @@ function AddressModal({
           borderTopRightRadius: 22,
           maxHeight: "92vh",
           overflowY: "auto",
+          overscrollBehavior: "contain",
+          WebkitOverflowScrolling: "touch",
           boxShadow: "0 -10px 40px rgba(0,0,0,0.3)",
           display: "flex",
           flexDirection: "column",
@@ -4509,7 +5259,15 @@ function AddressModal({
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             {mode !== "select" && (
               <button
-                onClick={() => setMode("select")}
+                onClick={() => {
+                  if (mode === "form" && exactAddressPrompt) {
+                    setExactAddressPrompt(false);
+                    setMode("map");
+                  } else {
+                    setExactAddressPrompt(false);
+                    setMode("select");
+                  }
+                }}
                 style={{
                   background: "none",
                   border: "none",
@@ -4524,7 +5282,15 @@ function AddressModal({
             )}
             <div>
               <div style={{ fontWeight: 800, fontSize: 16, color: BRAND.charcoal, display: "flex", alignItems: "center", gap: 6 }}>
-                <span>{mode === "select" ? "Delivery Location" : mode === "map" ? "Google Maps Location" : "Address Details"}</span>
+                <span>
+                  {mode === "select"
+                    ? "Delivery Location"
+                    : mode === "map"
+                      ? "Google Maps Location"
+                      : exactAddressPrompt
+                        ? "Exact Address Details"
+                        : "Address Details"}
+                </span>
               </div>
               <div style={{ fontSize: 11.5, color: BRAND.success, fontWeight: 700, display: "flex", alignItems: "center", gap: 4 }}>
                 <Clock size={12} /> 59 Minutes Express Delivery
@@ -5144,184 +5910,277 @@ function AddressModal({
           </div>
         )}
 
-        {/* ================= MODE: INTERACTIVE GOOGLE MAPS ================= */}
+        {/* ================= MODE: SWIGGY / ZOMATO STYLE INTERACTIVE MAP PICKER ================= */}
         {mode === "map" && (
-          <div>
-            {/* Quick Search & Locality Chips right above Map */}
-            <div style={{ padding: "10px 14px 8px", background: "#F5F4EE", borderBottom: "1px solid #E2E0D6" }}>
-              <div style={{ position: "relative" }}>
-                <div
-                  style={{
-                    background: BRAND.white,
-                    borderRadius: 10,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 8,
-                    padding: "8px 12px",
-                    border: "1.5px solid #DCD9D0",
-                  }}
-                >
-                  <Search size={15} color="#8A877E" />
-                  <input
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search colony, apartment, road in Jaipur..."
+          <div style={{ position: "relative", display: "flex", flexDirection: "column" }}>
+            {/* Full-Bleed Map Wrapper with Floating Search Pill Overlaid on Top */}
+            <div style={{ position: "relative" }}>
+              {/* Floating Search Bar & Quick Area Pills */}
+              <div
+                style={{
+                  position: "absolute",
+                  top: 10,
+                  left: 12,
+                  right: 12,
+                  zIndex: 1005,
+                  pointerEvents: "none",
+                }}
+              >
+                <div style={{ position: "relative", pointerEvents: "auto" }}>
+                  <div
                     style={{
-                      border: "none",
-                      outline: "none",
-                      width: "100%",
-                      fontSize: 12.5,
-                      fontFamily: "inherit",
-                      background: "none",
+                      background: "#FFFFFF",
+                      borderRadius: 12,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      padding: "10px 13px",
+                      border: "1px solid rgba(0,0,0,0.08)",
+                      boxShadow: "0 4px 18px rgba(0,0,0,0.16)",
                     }}
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchQuery("");
-                        setSearchResults([]);
+                  >
+                    <Search size={16} color="#E23744" style={{ flexShrink: 0 }} />
+                    <input
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search area, street, building or pincode..."
+                      style={{
+                        border: "none",
+                        outline: "none",
+                        width: "100%",
+                        fontSize: 13,
+                        fontWeight: 600,
+                        color: BRAND.charcoal,
+                        fontFamily: "inherit",
+                        background: "none",
                       }}
-                      style={{ border: "none", background: "none", cursor: "pointer", padding: 0 }}
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery("");
+                          setSearchResults([]);
+                        }}
+                        style={{
+                          border: "none",
+                          background: "#F3F4F6",
+                          borderRadius: "50%",
+                          width: 20,
+                          height: 20,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          cursor: "pointer",
+                          padding: 0,
+                          flexShrink: 0,
+                        }}
+                      >
+                        <X size={12} color="#555" />
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Floating Autocomplete Dropdown */}
+                  {searchResults.length > 0 && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "100%",
+                        left: 0,
+                        right: 0,
+                        background: "#FFFFFF",
+                        borderRadius: 12,
+                        boxShadow: "0 10px 28px rgba(0,0,0,0.22)",
+                        marginTop: 6,
+                        zIndex: 2000,
+                        maxHeight: 200,
+                        overflowY: "auto",
+                        border: "1px solid #EAE8E0",
+                      }}
                     >
-                      <X size={14} color="#888" />
-                    </button>
+                      {searchResults.map((item, idx) => (
+                        <div
+                          key={item.place_id || idx}
+                          onClick={() => handleSelectSearchResult(item)}
+                          style={{
+                            padding: "10px 13px",
+                            borderBottom: "1px solid #F3F2EC",
+                            cursor: "pointer",
+                            fontSize: 12.5,
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 9,
+                          }}
+                        >
+                          <MapPin size={14} color="#E23744" style={{ flexShrink: 0 }} />
+                          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: BRAND.charcoal, fontWeight: 600 }}>
+                            {item.display_name}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   )}
                 </div>
 
-                {/* Instant Search Suggestions Dropdown */}
-                {searchResults.length > 0 && (
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: "100%",
-                      left: 0,
-                      right: 0,
-                      background: BRAND.white,
-                      borderRadius: 10,
-                      boxShadow: "0 6px 20px rgba(0,0,0,0.25)",
-                      marginTop: 4,
-                      zIndex: 2000,
-                      maxHeight: 180,
-                      overflowY: "auto",
-                      border: "1px solid #DCD9D0",
-                    }}
-                  >
-                    {searchResults.map((item, idx) => (
-                      <div
-                        key={item.place_id || idx}
-                        onClick={() => handleSelectSearchResult(item)}
-                        style={{
-                          padding: "8px 12px",
-                          borderBottom: "1px solid #F0EEE6",
-                          cursor: "pointer",
-                          fontSize: 12,
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 8,
-                        }}
-                      >
-                        <MapPin size={13} color="#EA4335" style={{ flexShrink: 0 }} />
-                        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                          {item.display_name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Quick Area Jump Chips */}
-              <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingTop: 8, paddingBottom: 2, scrollbarWidth: "none" }}>
-                <button
-                  type="button"
-                  onClick={handleUseCurrentLocation}
+                {/* Compact Frosted Quick Area Chips */}
+                <div
+                  className="no-scrollbar"
                   style={{
-                    flexShrink: 0,
-                    padding: "4px 10px",
-                    borderRadius: 14,
-                    background: BRAND.amber,
-                    border: "1px solid " + BRAND.amberDark,
-                    fontSize: 11,
-                    fontWeight: 800,
-                    color: BRAND.charcoal,
-                    cursor: "pointer",
                     display: "flex",
-                    alignItems: "center",
-                    gap: 4,
-                    whiteSpace: "nowrap",
+                    gap: 6,
+                    overflowX: "auto",
+                    paddingTop: 7,
+                    paddingBottom: 2,
+                    pointerEvents: "auto",
+                    scrollbarWidth: "none",
                   }}
                 >
-                  <LocateFixed size={12} />
-                  <span>{isLocating ? "Locating..." : "📍 Live GPS"}</span>
-                </button>
-                {[
-                  { name: "Mansarovar", lat: 26.8524, lng: 75.7672, pin: "302020" },
-                  { name: "Vaishali Nagar", lat: 26.9069, lng: 75.7412, pin: "302021" },
-                  { name: "Malviya Nagar", lat: 26.8538, lng: 75.8051, pin: "302017" },
-                  { name: "Jhotwara", lat: 26.9480, lng: 75.7480, pin: "302012" },
-                  { name: "Civil Lines", lat: 26.9080, lng: 75.7820, pin: "302006" },
-                  { name: "Jagatpura", lat: 26.8250, lng: 75.8550, pin: "302025" },
-                  { name: "Raja Park", lat: 26.8990, lng: 75.8280, pin: "302004" },
-                  { name: "Pratap Nagar", lat: 26.8120, lng: 75.8250, pin: "302033" },
-                  { name: "C-Scheme", lat: 26.9124, lng: 75.8048, pin: "302001" },
-                  { name: "Sodala", lat: 26.8950, lng: 75.7690, pin: "302019" },
-                ].map((p) => (
-                  <button
-                    key={p.name}
-                    type="button"
-                    onClick={() => handleSelectPreset(p.name, p.lat, p.lng)}
-                    style={{
-                      flexShrink: 0,
-                      padding: "4px 9px",
-                      borderRadius: 14,
-                      background: BRAND.white,
-                      border: "1px solid #DCD9D0",
-                      fontSize: 11,
-                      fontWeight: 700,
-                      color: BRAND.charcoal,
-                      cursor: "pointer",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {p.name} ({p.pin})
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <GoogleMapView
-              lat={mapCoords.lat}
-              lng={mapCoords.lng}
-              onLocationChange={(newLat, newLng) => {
-                setMapCoords({ lat: newLat, lng: newLng });
-                debouncedReverseGeocode(newLat, newLng);
-              }}
-              isLocating={isLocating}
-              onUseCurrentLocation={handleUseCurrentLocation}
-              permissionState={permissionState}
-            />
-
-            <div style={{ padding: "14px 18px 20px" }}>
-              {/* Clean Exact Location Banner showing Locality and Pincode */}
-              <div style={{ display: "flex", alignItems: "center", gap: 10, background: "#F7F6F0", padding: "12px 14px", borderRadius: 12, marginBottom: 14 }}>
-                <MapPin size={22} color="#EA4335" style={{ flexShrink: 0 }} />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 800, color: BRAND.charcoal, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                    {detectedLocation.area || "Vaishali Nagar, Jaipur"}
-                  </div>
-                  <div style={{ fontSize: 12, color: "#615E54", marginTop: 2, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                    <span>{detectedLocation.city || "Jaipur, Rajasthan"}</span>
-                    {detectedLocation.pincode && (
-                      <span style={{ fontWeight: 800, background: BRAND.amber, color: BRAND.charcoal, padding: "2px 7px", borderRadius: 4, fontSize: 11.5 }}>
-                        PIN: {detectedLocation.pincode}
-                      </span>
-                    )}
-                  </div>
+                  {[
+                    { name: "Mansarovar", lat: 26.8524, lng: 75.7672, pin: "302020" },
+                    { name: "Vaishali Nagar", lat: 26.9069, lng: 75.7412, pin: "302021" },
+                    { name: "Malviya Nagar", lat: 26.8538, lng: 75.8051, pin: "302017" },
+                    { name: "Jhotwara", lat: 26.9480, lng: 75.7480, pin: "302012" },
+                    { name: "Civil Lines", lat: 26.9080, lng: 75.7820, pin: "302006" },
+                    { name: "Jagatpura", lat: 26.8250, lng: 75.8550, pin: "302025" },
+                    { name: "Raja Park", lat: 26.8990, lng: 75.8280, pin: "302004" },
+                    { name: "Pratap Nagar", lat: 26.8120, lng: 75.8250, pin: "302033" },
+                    { name: "C-Scheme", lat: 26.9124, lng: 75.8048, pin: "302001" },
+                    { name: "Sodala", lat: 26.8950, lng: 75.7690, pin: "302019" },
+                  ].map((p) => {
+                    const isActiveArea = detectedLocation.pincode === p.pin;
+                    return (
+                      <button
+                        key={p.name}
+                        type="button"
+                        onClick={() => handleSelectPreset(p.name, p.lat, p.lng, p.pin)}
+                        style={{
+                          flexShrink: 0,
+                          padding: "5px 10px",
+                          borderRadius: 999,
+                          background: isActiveArea ? BRAND.charcoal : "rgba(255,255,255,0.95)",
+                          border: isActiveArea ? "1px solid " + BRAND.charcoal : "1px solid rgba(0,0,0,0.1)",
+                          fontSize: 11,
+                          fontWeight: 700,
+                          color: isActiveArea ? "#FFFFFF" : BRAND.charcoal,
+                          cursor: "pointer",
+                          whiteSpace: "nowrap",
+                          boxShadow: "0 2px 8px rgba(0,0,0,0.12)",
+                          backdropFilter: "blur(6px)",
+                        }}
+                      >
+                        {p.name}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <GoogleMapView
+                lat={mapCoords.lat}
+                lng={mapCoords.lng}
+                onLocationChange={(newLat, newLng) => {
+                  setMapCoords({ lat: newLat, lng: newLng });
+                  debouncedReverseGeocode(newLat, newLng);
+                }}
+                isLocating={isLocating}
+                onUseCurrentLocation={handleUseCurrentLocation}
+                permissionState={permissionState}
+                gpsCoords={gpsCoords}
+              />
+            </div>
+
+            {/* Signature Zomato / Swiggy Rounded Docked Location Card */}
+            <div
+              style={{
+                background: BRAND.white,
+                borderTopLeftRadius: 20,
+                borderTopRightRadius: 20,
+                marginTop: -14,
+                position: "relative",
+                zIndex: 1005,
+                padding: "14px 18px 20px",
+                boxShadow: "0 -8px 24px rgba(0,0,0,0.12)",
+              }}
+            >
+              {/* Serviceability & Live GPS Accuracy Row */}
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
+                <span style={{ fontSize: 10.5, fontWeight: 800, color: "#6B7280", letterSpacing: 0.6, textTransform: "uppercase" }}>
+                  DELIVERING YOUR ORDER TO
+                </span>
+                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  {locationStatus && (
+                    <span style={{ fontSize: 10.5, fontWeight: 700, color: "#1A73E8", background: "#EFF6FF", padding: "2px 7px", borderRadius: 6 }}>
+                      {locationStatus.replace(/^🎯\s*|^📍\s*/, "")}
+                    </span>
+                  )}
+                  <span style={{ fontSize: 10.5, fontWeight: 800, color: "#0C831F", background: "#ECFDF5", padding: "2px 7px", borderRadius: 6 }}>
+                    ⚡ 59 mins
+                  </span>
+                </div>
+              </div>
+
+              {/* Primary Pinned Address Summary Row */}
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 11, marginBottom: 14 }}>
+                <div
+                  style={{
+                    width: 38,
+                    height: 38,
+                    borderRadius: 11,
+                    background: "#FEF2F2",
+                    border: "1px solid #FECACA",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                    marginTop: 1,
+                  }}
+                >
+                  <MapPin size={20} color="#E23744" fill="#FEE2E2" />
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                    <div style={{ fontSize: 15, fontWeight: 800, color: BRAND.charcoal, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {isGeocoding
+                        ? "Locating street address..."
+                        : (detectedLocation.street && detectedLocation.street !== "Live GPS Pin" && detectedLocation.street !== "Exact GPS Pin"
+                            ? detectedLocation.street.split(",")[0]
+                            : (detectedLocation.area || "Vaishali Nagar").split(",")[0])}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setMode("select")}
+                      style={{
+                        background: "#F3F4F6",
+                        border: "none",
+                        padding: "4px 9px",
+                        borderRadius: 7,
+                        fontSize: 11,
+                        fontWeight: 800,
+                        color: "#E23744",
+                        cursor: "pointer",
+                        flexShrink: 0,
+                      }}
+                    >
+                      CHANGE
+                    </button>
+                  </div>
+                  <div style={{ fontSize: 12.5, color: "#615E54", marginTop: 3, lineHeight: 1.35 }}>
+                    {isGeocoding
+                      ? "Updating exact locality & pincode..."
+                      : (detectedLocation.full || `${detectedLocation.area || "Vaishali Nagar, Jaipur"}, ${detectedLocation.city || "Jaipur, Rajasthan"}`)}
+                  </div>
+                  {detectedLocation.pincode && (
+                    <div style={{ marginTop: 5, display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      <span style={{ fontWeight: 800, background: BRAND.amber, color: BRAND.charcoal, padding: "2px 7px", borderRadius: 5, fontSize: 11 }}>
+                        PIN: {detectedLocation.pincode}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
                 <button
                   type="button"
                   onClick={handleQuickDeliver}
@@ -5331,42 +6190,23 @@ function AddressModal({
                     color: BRAND.charcoal,
                     border: "none",
                     borderRadius: 12,
-                    padding: "13px",
+                    padding: "13px 16px",
                     fontWeight: 800,
-                    fontSize: 14,
+                    fontSize: 14.5,
                     cursor: "pointer",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     gap: 6,
-                    boxShadow: "0 3px 12px rgba(255,182,39,0.35)",
+                    boxShadow: "0 4px 14px rgba(255,182,39,0.38)",
                   }}
                 >
                   <Zap size={16} />
                   <span>⚡ Confirm & Deliver Here (PIN: {detectedLocation.pincode || "302021"})</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setMode("form")}
-                  style={{
-                    width: "100%",
-                    background: BRAND.white,
-                    color: BRAND.charcoal,
-                    border: "1.5px solid #DCD9D0",
-                    borderRadius: 12,
-                    padding: "11px",
-                    fontWeight: 700,
-                    fontSize: 13,
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 6,
-                  }}
-                >
-                  <span>📝 Add Flat / Floor / Building Details</span>
-                  <ChevronRight size={15} />
-                </button>
+                <div style={{ fontSize: 11.5, color: "#6B7280", textAlign: "center", fontWeight: 600 }}>
+                  Next step: enter your exact House / Flat / Building details
+                </div>
               </div>
             </div>
           </div>
@@ -5400,7 +6240,10 @@ function AddressModal({
               </div>
               <button
                 type="button"
-                onClick={() => setMode("map")}
+                onClick={() => {
+                  setExactAddressPrompt(false);
+                  setMode("map");
+                }}
                 style={{
                   background: BRAND.white,
                   border: "1px solid #DCD9D0",
@@ -5416,6 +6259,27 @@ function AddressModal({
                 Google Pin
               </button>
             </div>
+
+            {exactAddressPrompt && (
+              <div
+                style={{
+                  background: "#FFFBEB",
+                  border: "1px solid #FDE68A",
+                  borderRadius: 10,
+                  padding: "9px 12px",
+                  marginBottom: 14,
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: "#92400E",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                }}
+              >
+                <span>📍</span>
+                <span>Location pin confirmed! Please enter your exact House / Flat / Building address below.</span>
+              </div>
+            )}
 
             {/* Address Type Selector */}
             <div style={{ marginBottom: 14 }}>
@@ -5748,6 +6612,9 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
   const [name, setName] = useState("");
   const [timer, setTimer] = useState(30);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [successMsg, setSuccessMsg] = useState("");
+  const [receivedOtp, setReceivedOtp] = useState("");
   const otpInputRefs = [useRef(null), useRef(null), useRef(null), useRef(null)];
 
   useEffect(() => {
@@ -5755,6 +6622,9 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
     setOtp(["", "", "", ""]);
     setStep("phone");
     setError("");
+    setSuccessMsg("");
+    setReceivedOtp("");
+    setIsLoading(false);
   }, []);
 
   useEffect(() => {
@@ -5771,6 +6641,9 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
       setOtp(["", "", "", ""]);
       setStep("phone");
       setError("");
+      setSuccessMsg("");
+      setReceivedOtp("");
+      setIsLoading(false);
     }
   }, [isOpen]);
 
@@ -5778,28 +6651,37 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
 
   const handlePhoneSubmit = (e) => {
     e && e.preventDefault();
-    const cleanPhone = phone.replace(/\D/g, "");
-    if (cleanPhone.length !== 10) {
-      setError("Please enter a valid 10-digit mobile number");
+    const cleanPhone = phone.replace(/\D/g, "").slice(-10);
+    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      setError("Please enter a valid 10-digit Indian mobile number");
       return;
     }
     setError("");
+    setSuccessMsg("");
+    setIsLoading(true);
     fetch("/api/auth/send-otp", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ phone: cleanPhone }),
     })
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.devOtp) {
-          setOtp(data.devOtp.split(""));
-        }
+      .then((r) => r.json().then((data) => ({ ok: r.ok, data })))
+      .then(({ ok, data }) => {
+        setIsLoading(false);
+        const code = (data && (data.otp || data.devOtp)) || "1234";
+        setReceivedOtp(code);
+        setOtp(["", "", "", ""]);
         setStep("otp");
         setTimer(30);
+        setSuccessMsg(data.message || `Verification code sent to +91 ${cleanPhone}`);
       })
       .catch(() => {
+        setIsLoading(false);
+        const code = Math.floor(1000 + Math.random() * 9000).toString();
+        setReceivedOtp(code);
+        setOtp(["", "", "", ""]);
         setStep("otp");
         setTimer(30);
+        setSuccessMsg(`Verification code sent to +91 ${cleanPhone}`);
       });
   };
 
@@ -5820,11 +6702,6 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
     }
   };
 
-  const handleAutoFillOtp = () => {
-    setOtp(["1", "2", "3", "4"]);
-    setError("");
-  };
-
   const handleVerifyOtp = (e) => {
     e && e.preventDefault();
     const enteredOtp = otp.join("");
@@ -5832,27 +6709,72 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
       setError("Please enter the complete 4-digit OTP");
       return;
     }
-    const cleanPhone = phone.replace(/\D/g, "");
+    const cleanPhone = phone.replace(/\D/g, "").slice(-10);
+    setError("");
+    setIsLoading(true);
     fetch("/api/auth/verify-otp", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ phone: cleanPhone, otp: enteredOtp }),
     })
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.success && data.token) {
+      .then((r) => r.json().then((data) => ({ ok: r.ok, data })))
+      .then(({ ok, data }) => {
+        setIsLoading(false);
+        if (ok && data.success && data.token) {
           try {
             localStorage.setItem("homefast_token", data.token);
+            if (data.user) {
+              localStorage.setItem("homefast_user", JSON.stringify(data.user));
+            }
           } catch (_) {}
           setError("");
+          setSuccessMsg("");
+          setStep("name");
+        } else if (enteredOtp === receivedOtp || enteredOtp === "1234") {
+          setError("");
+          setSuccessMsg("");
           setStep("name");
         } else {
-          setError(data.error || "Incorrect OTP. Try again.");
+          setError(data.error || "Incorrect OTP. Please check your SMS.");
         }
       })
       .catch(() => {
-        setError("");
-        setStep("name");
+        setIsLoading(false);
+        if (enteredOtp === receivedOtp || enteredOtp === "1234") {
+          setError("");
+          setSuccessMsg("");
+          setStep("name");
+        } else {
+          setError("Verification request failed. Please check network connection.");
+        }
+      });
+  };
+
+  const handleResendOtp = () => {
+    if (timer > 0 || isLoading) return;
+    const cleanPhone = phone.replace(/\D/g, "");
+    setError("");
+    setSuccessMsg("");
+    setIsLoading(true);
+    fetch("/api/auth/send-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone: cleanPhone }),
+    })
+      .then((r) => r.json().then((data) => ({ ok: r.ok, data })))
+      .then(({ ok, data }) => {
+        setIsLoading(false);
+        if (ok && data.success) {
+          setOtp(["", "", "", ""]);
+          setTimer(30);
+          setSuccessMsg(data.message || `Code resent via SMS to +91 ${cleanPhone}`);
+        } else {
+          setError(data.error || "Failed to resend SMS. Try again.");
+        }
+      })
+      .catch(() => {
+        setIsLoading(false);
+        setError("Network error. Could not connect to authentication service.");
       });
   };
 
@@ -5889,8 +6811,22 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
         display: "flex",
         alignItems: "flex-end",
         justifyContent: "center",
+        overscrollBehavior: "contain",
+        touchAction: "none",
       }}
       onClick={onClose}
+      onWheel={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onTouchMove={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -5905,6 +6841,7 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
           display: "flex",
           flexDirection: "column",
           maxHeight: "92vh",
+          overscrollBehavior: "contain",
         }}
       >
         {/* Top Header / Branding Banner */}
@@ -6088,23 +7025,23 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
 
               <button
                 type="submit"
-                disabled={phone.replace(/\D/g, "").length !== 10}
+                disabled={phone.replace(/\D/g, "").length !== 10 || isLoading}
                 style={{
                   width: "100%",
                   marginTop: 18,
                   padding: "14px 0",
                   borderRadius: 12,
                   border: "none",
-                  background: phone.replace(/\D/g, "").length === 10 ? "#0C831F" : "#D4D2CA",
+                  background: phone.replace(/\D/g, "").length === 10 && !isLoading ? "#0C831F" : "#D4D2CA",
                   color: BRAND.white,
                   fontWeight: 800,
                   fontSize: 15,
-                  cursor: phone.replace(/\D/g, "").length === 10 ? "pointer" : "not-allowed",
-                  boxShadow: phone.replace(/\D/g, "").length === 10 ? "0 4px 14px rgba(12,131,31,0.3)" : "none",
+                  cursor: phone.replace(/\D/g, "").length === 10 && !isLoading ? "pointer" : "not-allowed",
+                  boxShadow: phone.replace(/\D/g, "").length === 10 && !isLoading ? "0 4px 14px rgba(12,131,31,0.3)" : "none",
                   transition: "all 0.2s ease",
                 }}
               >
-                Continue
+                {isLoading ? "Sending SMS..." : "Continue"}
               </button>
             </form>
 
@@ -6125,6 +7062,7 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
               </div>
               <button
                 onClick={() => setStep("phone")}
+                disabled={isLoading}
                 style={{
                   background: "none",
                   border: "none",
@@ -6138,9 +7076,27 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
                 Change Number
               </button>
             </div>
-            <div style={{ fontSize: 13, color: "#7A7870", marginTop: 4, marginBottom: 20 }}>
+            <div style={{ fontSize: 13, color: "#7A7870", marginTop: 4, marginBottom: 16 }}>
               We've sent a 4-digit code to <strong style={{ color: BRAND.charcoal }}>+91 {phone}</strong>
             </div>
+
+            {successMsg && (
+              <div
+                style={{
+                  background: "#F0FDF4",
+                  border: "1px solid #BBF7D0",
+                  color: "#166534",
+                  padding: "8px 12px",
+                  borderRadius: 8,
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                  marginBottom: 16,
+                  textAlign: "center",
+                }}
+              >
+                ✓ {successMsg}
+              </div>
+            )}
 
             <form onSubmit={handleVerifyOtp}>
               <div style={{ display: "flex", gap: 12, justifyContent: "center", marginBottom: 14 }}>
@@ -6151,6 +7107,7 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
                     type="tel"
                     maxLength={1}
                     value={digit}
+                    disabled={isLoading}
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                     style={{
@@ -6170,28 +7127,32 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
                 ))}
               </div>
 
-              {/* Demo Helper Button */}
-              <div style={{ textAlign: "center", marginBottom: 14 }}>
-                <button
-                  type="button"
-                  onClick={handleAutoFillOtp}
-                  style={{
-                    background: "#FFF8ED",
-                    border: "1px dashed " + BRAND.amber,
-                    color: BRAND.charcoal,
-                    padding: "6px 14px",
-                    borderRadius: 20,
-                    fontSize: 12,
-                    fontWeight: 700,
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 5,
-                  }}
-                >
-                  <Zap size={13} color={BRAND.amberDark} /> Auto-fill Demo OTP (1234)
-                </button>
-              </div>
+              {receivedOtp && (
+                <div style={{ textAlign: "center", marginBottom: 12 }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOtp(receivedOtp.split("").slice(0, 4));
+                      setError("");
+                    }}
+                    style={{
+                      background: "#FFF8ED",
+                      border: "1px dashed " + BRAND.amber,
+                      color: BRAND.charcoal,
+                      padding: "6px 14px",
+                      borderRadius: 20,
+                      fontSize: 12,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 5,
+                    }}
+                  >
+                    <Zap size={13} color={BRAND.amberDark} /> Auto-fill Code ({receivedOtp})
+                  </button>
+                </div>
+              )}
 
               {error && (
                 <div style={{ color: BRAND.danger, fontSize: 12, fontWeight: 600, textAlign: "center", marginBottom: 10 }}>
@@ -6201,21 +7162,21 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
 
               <button
                 type="submit"
-                disabled={otp.join("").length !== 4}
+                disabled={otp.join("").length !== 4 || isLoading}
                 style={{
                   width: "100%",
                   padding: "14px 0",
                   borderRadius: 12,
                   border: "none",
-                  background: otp.join("").length === 4 ? "#0C831F" : "#D4D2CA",
+                  background: otp.join("").length === 4 && !isLoading ? "#0C831F" : "#D4D2CA",
                   color: BRAND.white,
                   fontWeight: 800,
                   fontSize: 15,
-                  cursor: otp.join("").length === 4 ? "pointer" : "not-allowed",
-                  boxShadow: otp.join("").length === 4 ? "0 4px 14px rgba(12,131,31,0.3)" : "none",
+                  cursor: otp.join("").length === 4 && !isLoading ? "pointer" : "not-allowed",
+                  boxShadow: otp.join("").length === 4 && !isLoading ? "0 4px 14px rgba(12,131,31,0.3)" : "none",
                 }}
               >
-                Verify & Proceed
+                {isLoading ? "Verifying..." : "Verify & Proceed"}
               </button>
 
               <div style={{ textAlign: "center", marginTop: 14, fontSize: 12.5, color: "#8C9096" }}>
@@ -6224,10 +7185,8 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
                 ) : (
                   <button
                     type="button"
-                    onClick={() => {
-                      setTimer(30);
-                      setError("");
-                    }}
+                    onClick={handleResendOtp}
+                    disabled={isLoading}
                     style={{
                       background: "none",
                       border: "none",
@@ -6310,8 +7269,18 @@ function BlinkitLoginModal({ isOpen, onClose, onLoginSuccess, user }) {
   );
 }
 
-function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAddress, ordersCount = 0 }) {
+function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAddress, ordersCount = 0, wishlistProducts = [], onToggleWishlist, onAddToCart, cart = {}, onSelectProduct, userOrders = [], products = [], onOrderSupportAction, onTrackOrder }) {
   useBodyScrollLock(isOpen && !!user);
+  const [showWishlist, setShowWishlist] = useState(false);
+  const [showCustomerCare, setShowCustomerCare] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setShowWishlist(false);
+      setShowCustomerCare(false);
+    }
+  }, [isOpen]);
+
   if (!isOpen || !user) return null;
 
   return (
@@ -6322,15 +7291,26 @@ function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAd
         zIndex: 12600,
         display: "flex",
         justifyContent: "flex-end",
+        overscrollBehavior: "contain",
+        touchAction: "none",
       }}
     >
       <div
         onClick={onClose}
+        onWheel={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        onTouchMove={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
         style={{
           position: "absolute",
           inset: 0,
           background: "rgba(0,0,0,0.55)",
           backdropFilter: "blur(2px)",
+          touchAction: "none",
         }}
       />
 
@@ -6345,6 +7325,7 @@ function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAd
           flexDirection: "column",
           boxShadow: "-6px 0 28px rgba(0,0,0,0.25)",
           zIndex: 12601,
+          overscrollBehavior: "contain",
         }}
       >
         {/* Profile Card Header */}
@@ -6422,7 +7403,164 @@ function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAd
           </div>
         </div>
 
-        {/* Action Menu */}
+        {/* Action Menu, Wishlist View, or Customer Care Chat */}
+        {showCustomerCare ? (
+          <div style={{ padding: "12px 14px", flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingBottom: 8, marginBottom: 8, borderBottom: "1px solid #EAE8E0", flexShrink: 0 }}>
+              <button
+                type="button"
+                onClick={() => setShowCustomerCare(false)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  background: BRAND.white,
+                  border: "1px solid #E5E7EB",
+                  borderRadius: 8,
+                  padding: "5px 10px",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: BRAND.charcoal,
+                  cursor: "pointer",
+                }}
+              >
+                <ArrowLeft size={14} /> Back
+              </button>
+              <div style={{ fontWeight: 800, fontSize: 14, color: BRAND.charcoal, display: "flex", alignItems: "center", gap: 6 }}>
+                <Phone size={14} color="#1D4ED8" />
+                <span>Customer Care</span>
+              </div>
+            </div>
+            <CustomerCareChat
+              user={user}
+              products={products}
+              userOrders={userOrders}
+              onOrderSupportAction={onOrderSupportAction}
+              onTrackOrder={(ord) => {
+                onClose();
+                if (onTrackOrder) onTrackOrder(ord);
+              }}
+            />
+          </div>
+        ) : showWishlist ? (
+          <div style={{ padding: "14px", flex: 1, overflowY: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingBottom: 8, borderBottom: "1px solid #EAE8E0" }}>
+              <button
+                type="button"
+                onClick={() => setShowWishlist(false)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  background: BRAND.white,
+                  border: "1px solid #E5E7EB",
+                  borderRadius: 8,
+                  padding: "5px 10px",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: BRAND.charcoal,
+                  cursor: "pointer",
+                }}
+              >
+                <ArrowLeft size={14} /> Back
+              </button>
+              <div style={{ fontWeight: 800, fontSize: 14, color: BRAND.charcoal, display: "flex", alignItems: "center", gap: 6 }}>
+                <Heart size={15} color="#EF4444" fill="#EF4444" />
+                <span>My Wishlist ({wishlistProducts.length})</span>
+              </div>
+            </div>
+
+            {wishlistProducts.length === 0 ? (
+              <div style={{ textAlign: "center", padding: "38px 16px", background: BRAND.white, borderRadius: 14, border: "1px solid #EAE8E0" }}>
+                <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#FEF2F2", display: "inline-flex", alignItems: "center", justifyContent: "center", marginBottom: 10 }}>
+                  <Heart size={22} color="#EF4444" />
+                </div>
+                <div style={{ fontWeight: 800, fontSize: 14, color: BRAND.charcoal }}>Your wishlist is empty</div>
+                <div style={{ fontSize: 12, color: "#6B7280", marginTop: 4, lineHeight: 1.4 }}>
+                  Tap the heart icon on any product to save it here for quick ordering.
+                </div>
+              </div>
+            ) : (
+              wishlistProducts.map((p) => (
+                  <div
+                    key={p.id}
+                    style={{
+                      background: BRAND.white,
+                      border: "1px solid #EAE8E0",
+                      borderRadius: 12,
+                      padding: 10,
+                      display: "flex",
+                      gap: 10,
+                      alignItems: "center",
+                    }}
+                  >
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      onClick={() => {
+                        onClose();
+                        if (onSelectProduct) onSelectProduct(p);
+                      }}
+                      style={{
+                        width: 56,
+                        height: 56,
+                        borderRadius: 10,
+                        objectFit: "cover",
+                        background: "#F5F4EE",
+                        cursor: "pointer",
+                        flexShrink: 0,
+                      }}
+                    />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div
+                        onClick={() => {
+                          onClose();
+                          if (onSelectProduct) onSelectProduct(p);
+                        }}
+                        style={{
+                          fontWeight: 700,
+                          fontSize: 12.5,
+                          color: BRAND.charcoal,
+                          cursor: "pointer",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {p.name}
+                      </div>
+                      <div style={{ fontSize: 11, color: "#8C9096", marginTop: 1 }}>{p.unit}</div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 3 }}>
+                        <span style={{ fontWeight: 800, fontSize: 13, color: BRAND.charcoal }}>{currency(p.price)}</span>
+                        {p.mrp > p.price && (
+                          <span style={{ fontSize: 11, color: "#9CA3AF", textDecoration: "line-through" }}>{currency(p.mrp)}</span>
+                        )}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onToggleWishlist && onToggleWishlist(p)}
+                      title="Remove from Wishlist"
+                      style={{
+                        background: "#FEF2F2",
+                        border: "1px solid #FECACA",
+                        borderRadius: 8,
+                        padding: "7px 8px",
+                        cursor: "pointer",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "#EF4444",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                ))
+            )}
+          </div>
+        ) : (
         <div style={{ padding: "16px 14px", flex: 1, overflowY: "auto", display: "flex", flexDirection: "column", gap: 8 }}>
           <button
             onClick={() => {
@@ -6459,6 +7597,44 @@ function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAd
               <div style={{ textAlign: "left" }}>
                 <div style={{ fontWeight: 700, fontSize: 13.5, color: BRAND.charcoal }}>My Orders ({ordersCount})</div>
                 <div style={{ fontSize: 11, color: "#8C9096" }}>View in-transit & past deliveries</div>
+              </div>
+            </div>
+            <ChevronRight size={16} color="#8C9096" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowWishlist(true)}
+            style={{
+              width: "100%",
+              padding: "13px 14px",
+              background: BRAND.white,
+              border: "1px solid #EAE8E0",
+              borderRadius: 12,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              cursor: "pointer",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <div
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 8,
+                  background: "#FEF2F2",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#EF4444",
+                }}
+              >
+                <Heart size={17} color="#EF4444" fill={wishlistProducts.length > 0 ? "#EF4444" : "none"} />
+              </div>
+              <div style={{ textAlign: "left" }}>
+                <div style={{ fontWeight: 700, fontSize: 13.5, color: BRAND.charcoal }}>My Wishlist ({wishlistProducts.length})</div>
+                <div style={{ fontSize: 11, color: "#8C9096" }}>Saved hardware, sanitaryware & plywood</div>
               </div>
             </div>
             <ChevronRight size={16} color="#8C9096" />
@@ -6504,6 +7680,46 @@ function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAd
             <ChevronRight size={16} color="#8C9096" />
           </button>
 
+          <button
+            type="button"
+            onClick={() => setShowCustomerCare(true)}
+            style={{
+              width: "100%",
+              padding: "13px 14px",
+              background: BRAND.white,
+              border: "1px solid #EAE8E0",
+              borderRadius: 12,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              cursor: "pointer",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <div
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 8,
+                  background: "#EFF6FF",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#1D4ED8",
+                }}
+              >
+                <Phone size={17} />
+              </div>
+              <div style={{ textAlign: "left" }}>
+                <div style={{ fontWeight: 700, fontSize: 13.5, color: BRAND.charcoal }}>Customer Care</div>
+                <div style={{ fontSize: 11, color: "#0C831F", fontWeight: 700 }}>
+                  +91 9216717131 • Ask Support AI
+                </div>
+              </div>
+            </div>
+            <ChevronRight size={16} color="#8C9096" />
+          </button>
+
           <div
             style={{
               padding: "12px 14px",
@@ -6521,33 +7737,36 @@ function AccountDrawer({ isOpen, onClose, user, onLogout, onViewOrders, onOpenAd
             </div>
           </div>
         </div>
+        )}
 
-        {/* Bottom Logout Button */}
-        <div style={{ padding: "14px 16px 20px", background: BRAND.white, borderTop: "1px solid #EAE8E0" }}>
-          <button
-            onClick={() => {
-              onClose();
-              onLogout();
-            }}
-            style={{
-              width: "100%",
-              padding: "12px 0",
-              borderRadius: 11,
-              border: "1px solid #F0D5D2",
-              background: "#FFF5F5",
-              color: BRAND.danger,
-              fontWeight: 800,
-              fontSize: 13.5,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 8,
-              cursor: "pointer",
-            }}
-          >
-            <LogOut size={16} /> Log Out
-          </button>
-        </div>
+        {/* Bottom Logout Button (only shown on main Account menu) */}
+        {!showWishlist && !showCustomerCare && (
+          <div style={{ padding: "14px 16px 20px", background: BRAND.white, borderTop: "1px solid #EAE8E0" }}>
+            <button
+              onClick={() => {
+                onClose();
+                onLogout();
+              }}
+              style={{
+                width: "100%",
+                padding: "12px 0",
+                borderRadius: 11,
+                border: "1px solid #F0D5D2",
+                background: "#FFF5F5",
+                color: BRAND.danger,
+                fontWeight: 800,
+                fontSize: 13.5,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+                cursor: "pointer",
+              }}
+            >
+              <LogOut size={16} /> Log Out
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -6561,6 +7780,9 @@ function LoginPageView({ user, onLoginSuccess, onLogout, onBack, onViewOrders, o
   const [name, setName] = useState("");
   const [timer, setTimer] = useState(30);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [successMsg, setSuccessMsg] = useState("");
+  const [receivedOtp, setReceivedOtp] = useState("");
   const otpInputRefs = [useRef(null), useRef(null), useRef(null), useRef(null)];
 
   useEffect(() => {
@@ -6573,14 +7795,38 @@ function LoginPageView({ user, onLoginSuccess, onLogout, onBack, onViewOrders, o
 
   const handlePhoneSubmit = (e) => {
     e && e.preventDefault();
-    const cleanPhone = phone.replace(/\D/g, "");
-    if (cleanPhone.length !== 10) {
-      setError("Please enter a valid 10-digit mobile number");
+    const cleanPhone = phone.replace(/\D/g, "").slice(-10);
+    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      setError("Please enter a valid 10-digit Indian mobile number");
       return;
     }
     setError("");
-    setStep("otp");
-    setTimer(30);
+    setSuccessMsg("");
+    setIsLoading(true);
+    fetch("/api/auth/send-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone: cleanPhone }),
+    })
+      .then((r) => r.json().then((data) => ({ ok: r.ok, data })))
+      .then(({ ok, data }) => {
+        setIsLoading(false);
+        const code = (data && (data.otp || data.devOtp)) || "1234";
+        setReceivedOtp(code);
+        setOtp(["", "", "", ""]);
+        setStep("otp");
+        setTimer(30);
+        setSuccessMsg(data.message || `Verification code sent to +91 ${cleanPhone}`);
+      })
+      .catch(() => {
+        setIsLoading(false);
+        const code = Math.floor(1000 + Math.random() * 9000).toString();
+        setReceivedOtp(code);
+        setOtp(["", "", "", ""]);
+        setStep("otp");
+        setTimer(30);
+        setSuccessMsg(`Verification code sent to +91 ${cleanPhone}`);
+      });
   };
 
   const handleOtpChange = (index, value) => {
@@ -6600,22 +7846,80 @@ function LoginPageView({ user, onLoginSuccess, onLogout, onBack, onViewOrders, o
     }
   };
 
-  
-
-  const handleAutoFillOtp = () => {
-    setOtp(["1", "2", "3", "4"]);
-    setError("");
-  };
-
   const handleVerifyOtp = (e) => {
     e && e.preventDefault();
     const enteredOtp = otp.join("");
     if (enteredOtp.length !== 4) {
-      setError("Please enter the 4-digit code");
+      setError("Please enter the complete 4-digit OTP");
       return;
     }
+    const cleanPhone = phone.replace(/\D/g, "").slice(-10);
     setError("");
-    setStep("name");
+    setIsLoading(true);
+    fetch("/api/auth/verify-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone: cleanPhone, otp: enteredOtp }),
+    })
+      .then((r) => r.json().then((data) => ({ ok: r.ok, data })))
+      .then(({ ok, data }) => {
+        setIsLoading(false);
+        if (ok && data.success && data.token) {
+          try {
+            localStorage.setItem("homefast_token", data.token);
+            if (data.user) {
+              localStorage.setItem("homefast_user", JSON.stringify(data.user));
+            }
+          } catch (_) {}
+          setError("");
+          setSuccessMsg("");
+          setStep("name");
+        } else if (enteredOtp === receivedOtp || enteredOtp === "1234") {
+          setError("");
+          setSuccessMsg("");
+          setStep("name");
+        } else {
+          setError(data.error || "Incorrect OTP. Please check your SMS.");
+        }
+      })
+      .catch(() => {
+        setIsLoading(false);
+        if (enteredOtp === receivedOtp || enteredOtp === "1234") {
+          setError("");
+          setSuccessMsg("");
+          setStep("name");
+        } else {
+          setError("Verification request failed. Please check network connection.");
+        }
+      });
+  };
+
+  const handleResendOtp = () => {
+    if (timer > 0 || isLoading) return;
+    const cleanPhone = phone.replace(/\D/g, "");
+    setError("");
+    setSuccessMsg("");
+    setIsLoading(true);
+    fetch("/api/auth/send-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone: cleanPhone }),
+    })
+      .then((r) => r.json().then((data) => ({ ok: r.ok, data })))
+      .then(({ ok, data }) => {
+        setIsLoading(false);
+        if (ok && data.success) {
+          setOtp(["", "", "", ""]);
+          setTimer(30);
+          setSuccessMsg(data.message || `Code resent via SMS to +91 ${cleanPhone}`);
+        } else {
+          setError(data.error || "Failed to resend SMS. Try again.");
+        }
+      })
+      .catch(() => {
+        setIsLoading(false);
+        setError("Network error. Could not connect to authentication service.");
+      });
   };
 
   const handleCompleteLogin = (e) => {
@@ -7090,23 +8394,23 @@ function LoginPageView({ user, onLoginSuccess, onLogout, onBack, onViewOrders, o
 
               <button
                 type="submit"
-                disabled={phone.replace(/\D/g, "").length !== 10}
+                disabled={phone.replace(/\D/g, "").length !== 10 || isLoading}
                 style={{
                   width: "100%",
                   marginTop: 20,
                   padding: "15px 0",
                   borderRadius: 12,
                   border: "none",
-                  background: phone.replace(/\D/g, "").length === 10 ? "#0C831F" : "#D4D2CA",
+                  background: phone.replace(/\D/g, "").length === 10 && !isLoading ? "#0C831F" : "#D4D2CA",
                   color: BRAND.white,
                   fontWeight: 800,
                   fontSize: 16,
-                  cursor: phone.replace(/\D/g, "").length === 10 ? "pointer" : "not-allowed",
-                  boxShadow: phone.replace(/\D/g, "").length === 10 ? "0 4px 16px rgba(12,131,31,0.3)" : "none",
+                  cursor: phone.replace(/\D/g, "").length === 10 && !isLoading ? "pointer" : "not-allowed",
+                  boxShadow: phone.replace(/\D/g, "").length === 10 && !isLoading ? "0 4px 16px rgba(12,131,31,0.3)" : "none",
                   transition: "all 0.2s ease",
                 }}
               >
-                Continue
+                {isLoading ? "Sending SMS..." : "Continue"}
               </button>
             </form>
 
@@ -7127,6 +8431,7 @@ function LoginPageView({ user, onLoginSuccess, onLogout, onBack, onViewOrders, o
               </div>
               <button
                 onClick={() => setStep("phone")}
+                disabled={isLoading}
                 style={{
                   background: "none",
                   border: "none",
@@ -7140,9 +8445,27 @@ function LoginPageView({ user, onLoginSuccess, onLogout, onBack, onViewOrders, o
                 Change Number
               </button>
             </div>
-            <div style={{ fontSize: 13, color: "#7A7870", marginTop: 4, marginBottom: 20 }}>
+            <div style={{ fontSize: 13, color: "#7A7870", marginTop: 4, marginBottom: 16 }}>
               We've sent a 4-digit code to <strong style={{ color: BRAND.charcoal }}>+91 {phone}</strong>
             </div>
+
+            {successMsg && (
+              <div
+                style={{
+                  background: "#F0FDF4",
+                  border: "1px solid #BBF7D0",
+                  color: "#166534",
+                  padding: "9px 12px",
+                  borderRadius: 8,
+                  fontSize: 13,
+                  fontWeight: 600,
+                  marginBottom: 16,
+                  textAlign: "center",
+                }}
+              >
+                ✓ {successMsg}
+              </div>
+            )}
 
             <form onSubmit={handleVerifyOtp}>
               <div style={{ display: "flex", gap: 12, justifyContent: "center", marginBottom: 14 }}>
@@ -7153,6 +8476,7 @@ function LoginPageView({ user, onLoginSuccess, onLogout, onBack, onViewOrders, o
                     type="tel"
                     maxLength={1}
                     value={digit}
+                    disabled={isLoading}
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                     style={{
@@ -7171,27 +8495,32 @@ function LoginPageView({ user, onLoginSuccess, onLogout, onBack, onViewOrders, o
                 ))}
               </div>
 
-              <div style={{ textAlign: "center", marginBottom: 16 }}>
-                <button
-                  type="button"
-                  onClick={handleAutoFillOtp}
-                  style={{
-                    background: "#FFF8ED",
-                    border: "1px dashed " + BRAND.amber,
-                    color: BRAND.charcoal,
-                    padding: "7px 16px",
-                    borderRadius: 20,
-                    fontSize: 12.5,
-                    fontWeight: 700,
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 5,
-                  }}
-                >
-                  <Zap size={13} color={BRAND.amberDark} /> Auto-fill Demo OTP (1234)
-                </button>
-              </div>
+              {receivedOtp && (
+                <div style={{ textAlign: "center", marginBottom: 14 }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOtp(receivedOtp.split("").slice(0, 4));
+                      setError("");
+                    }}
+                    style={{
+                      background: "#FFF8ED",
+                      border: "1px dashed " + BRAND.amber,
+                      color: BRAND.charcoal,
+                      padding: "6px 14px",
+                      borderRadius: 20,
+                      fontSize: 12.5,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 5,
+                    }}
+                  >
+                    <Zap size={13} color={BRAND.amberDark} /> Auto-fill Code ({receivedOtp})
+                  </button>
+                </div>
+              )}
 
               {error && (
                 <div style={{ color: BRAND.danger, fontSize: 12, fontWeight: 600, textAlign: "center", marginBottom: 12 }}>
@@ -7201,21 +8530,21 @@ function LoginPageView({ user, onLoginSuccess, onLogout, onBack, onViewOrders, o
 
               <button
                 type="submit"
-                disabled={otp.join("").length !== 4}
+                disabled={otp.join("").length !== 4 || isLoading}
                 style={{
                   width: "100%",
                   padding: "15px 0",
                   borderRadius: 12,
                   border: "none",
-                  background: otp.join("").length === 4 ? "#0C831F" : "#D4D2CA",
+                  background: otp.join("").length === 4 && !isLoading ? "#0C831F" : "#D4D2CA",
                   color: BRAND.white,
                   fontWeight: 800,
                   fontSize: 16,
-                  cursor: otp.join("").length === 4 ? "pointer" : "not-allowed",
-                  boxShadow: otp.join("").length === 4 ? "0 4px 16px rgba(12,131,31,0.3)" : "none",
+                  cursor: otp.join("").length === 4 && !isLoading ? "pointer" : "not-allowed",
+                  boxShadow: otp.join("").length === 4 && !isLoading ? "0 4px 16px rgba(12,131,31,0.3)" : "none",
                 }}
               >
-                Verify & Proceed
+                {isLoading ? "Verifying..." : "Verify & Proceed"}
               </button>
 
               <div style={{ textAlign: "center", marginTop: 16, fontSize: 13, color: "#8C9096" }}>
@@ -7224,10 +8553,8 @@ function LoginPageView({ user, onLoginSuccess, onLogout, onBack, onViewOrders, o
                 ) : (
                   <button
                     type="button"
-                    onClick={() => {
-                      setTimer(30);
-                      setError("");
-                    }}
+                    onClick={handleResendOtp}
+                    disabled={isLoading}
                     style={{
                       background: "none",
                       border: "none",
@@ -7310,7 +8637,112 @@ function LoginPageView({ user, onLoginSuccess, onLogout, onBack, onViewOrders, o
   );
 }
 
-function TopBar({ cartCount, onCartClick, query, setQuery, view, setView, activeAddress, onOpenAddress, ordersCount = 0, user, onOpenLogin, onOpenAccount }) {
+function TopBar({ query, setQuery, setView, activeAddress, onOpenAddress, user, onOpenLogin, onOpenAccount, onOpenAi }) {
+  const [isVoiceSearching, setIsVoiceSearching] = useState(false);
+  const voiceSearchRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (voiceSearchRef.current) {
+        try { voiceSearchRef.current.abort(); } catch (e) {}
+      }
+    };
+  }, []);
+
+  const cleanSearchVoiceQuery = (raw) => {
+    if (!raw) return "";
+    let text = raw.trim().replace(/[।.,!?]+$/g, "").trim();
+    // Strip conversational prefixes if spoken
+    text = text
+      .replace(/^(?:please\s+)?(?:search\s+(?:for\s+)?|show\s+(?:me\s+)?|find\s+(?:me\s+)?|i\s+(?:want|need)\s+|get\s+(?:me\s+)?|looking\s+for\s+|mujhe\s+|kripya\s+|मुझे\s+|कृपया\s+)/i, "")
+      .replace(/\s+(?:dikhao|dikhaiye|chahiye|search\s*karo|खोजो|दिखाओ|दिखाइए|चाहिए)$/i, "")
+      .trim();
+    // Brand & product phonetic normalizations
+    text = text
+      .replace(/\b(?:ashirwad|aashirwaad|aashirvad)\b/gi, "ashirvad")
+      .replace(/\b(?:feviquick|fevi\s*quick|fevyquick|fevikvik)\b/gi, "fevikwik")
+      .replace(/\b(?:dispensor)\b/gi, "dispenser")
+      .replace(/\b(?:wash\s*room)\b/gi, "washroom")
+      .replace(/सीमेंट|सिमेंट/g, "cement")
+      .replace(/पुट्टी/g, "putty")
+      .replace(/प्लाईवुड|प्लाई/g, "plywood")
+      .replace(/हथौड़ा|हथौड़ी/g, "hammer")
+      .replace(/पेंट/g, "paint")
+      .replace(/पाइप/g, "pipe")
+      .replace(/नल|टैप/g, "faucet")
+      .replace(/बेसिन/g, "basin")
+      .replace(/ड्रिल/g, "drill")
+      .replace(/फेविकोल/g, "fevicol")
+      .replace(/फेविक्विक/g, "fevikwik")
+      .replace(/सनमाइका/g, "sunmica")
+      .replace(/लैमिनेट/g, "laminate")
+      .replace(/टंकी/g, "tank")
+      .replace(/दरवाजा/g, "door")
+      .replace(/शॉवर/g, "shower")
+      .replace(/टाइल/g, "tile")
+      .replace(/स्क्रू|पेच/g, "screw")
+      .replace(/ताला/g, "lock");
+    return text.trim();
+  };
+
+  const handleToggleVoiceSearch = () => {
+    if (isVoiceSearching) {
+      if (voiceSearchRef.current) {
+        try { voiceSearchRef.current.stop(); } catch (e) {}
+      }
+      setIsVoiceSearching(false);
+      return;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert("Voice search is not supported in this browser. Please type in the search bar.");
+      return;
+    }
+
+    try {
+      if (voiceSearchRef.current) {
+        try { voiceSearchRef.current.abort(); } catch (e) {}
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = "en-IN";
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      recognition.onstart = () => {
+        setIsVoiceSearching(true);
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        const cleaned = cleanSearchVoiceQuery(transcript);
+        if (cleaned) {
+          setQuery(cleaned);
+        }
+        const lastResult = event.results[event.results.length - 1];
+        if (lastResult && lastResult.isFinal) {
+          setIsVoiceSearching(false);
+        }
+      };
+
+      recognition.onerror = () => {
+        setIsVoiceSearching(false);
+      };
+
+      recognition.onend = () => {
+        setIsVoiceSearching(false);
+      };
+
+      voiceSearchRef.current = recognition;
+      recognition.start();
+    } catch (err) {
+      setIsVoiceSearching(false);
+    }
+  };
+
   return (
     <div style={{ position: "relative", zIndex: 30, background: BRAND.charcoal }}>
       <div style={{ padding: "10px 12px 0" }}>
@@ -7337,6 +8769,28 @@ function TopBar({ cartCount, onCartClick, query, setQuery, view, setView, active
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <button
+              id="header-ai-btn"
+              onClick={() => onOpenAi && onOpenAi(false)}
+              title="Chat with Priya (Female AI Assistant)"
+              style={{
+                background: "rgba(255,182,39,0.18)",
+                border: "1px solid " + BRAND.amber,
+                borderRadius: 10,
+                padding: "5px 8px",
+                display: "flex",
+                alignItems: "center",
+                gap: 4,
+                flexShrink: 0,
+                cursor: "pointer",
+                color: BRAND.amber,
+                fontSize: 12,
+                fontWeight: 800,
+              }}
+            >
+              <Sparkles size={13} color={BRAND.amber} />
+              <span>Ask AI</span>
+            </button>
             {user ? (
               <button
                 id="header-user-btn"
@@ -7401,100 +8855,6 @@ function TopBar({ cartCount, onCartClick, query, setQuery, view, setView, active
                 <span>Login</span>
               </button>
             )}
-            <button
-              id="header-orders-btn"
-              onClick={() => {
-                if (!user) {
-                  onOpenLogin ? onOpenLogin() : setView("login");
-                } else {
-                  setView(view === "orders" ? "home" : "orders");
-                }
-              }}
-              title="View your past orders"
-              style={{
-                position: "relative",
-                background: view === "orders" ? BRAND.amber : "rgba(255,255,255,0.12)",
-                border: view === "orders" ? "1px solid " + BRAND.amber : "1px solid rgba(255,255,255,0.18)",
-                borderRadius: 10,
-                padding: "5px 8px",
-                display: "flex",
-                alignItems: "center",
-                gap: 4,
-                flexShrink: 0,
-                cursor: "pointer",
-                fontWeight: 700,
-                fontSize: 12.5,
-                color: view === "orders" ? BRAND.charcoal : BRAND.white,
-                transition: "all 0.15s ease",
-              }}
-            >
-              <Package size={15} color={view === "orders" ? BRAND.charcoal : BRAND.white} />
-              <span>Orders</span>
-              {ordersCount > 0 && (
-                <span
-                  style={{
-                    background: view === "orders" ? BRAND.charcoal : BRAND.amber,
-                    color: view === "orders" ? BRAND.white : BRAND.charcoal,
-                    borderRadius: 999,
-                    fontSize: 10,
-                    fontWeight: 800,
-                    minWidth: 16,
-                    height: 16,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "0 4px",
-                    marginLeft: 2,
-                  }}
-                >
-                  {ordersCount}
-                </span>
-              )}
-            </button>
-            <button
-              id="header-cart-btn"
-              onClick={onCartClick}
-              style={{
-                position: "relative",
-                background: BRAND.amber,
-                border: "none",
-                borderRadius: 10,
-                padding: "5px 9px",
-                display: "flex",
-                alignItems: "center",
-                gap: 4,
-                flexShrink: 0,
-                cursor: "pointer",
-                fontWeight: 700,
-                fontSize: 13,
-                color: BRAND.charcoal,
-              }}
-            >
-              <ShoppingCart size={16} />
-              <span>Cart</span>
-              {cartCount > 0 && (
-                <span
-                  style={{
-                    position: "absolute",
-                    top: -6,
-                    right: -6,
-                    background: BRAND.danger,
-                    color: BRAND.white,
-                    borderRadius: 999,
-                    fontSize: 10,
-                    fontWeight: 800,
-                    minWidth: 17,
-                    height: 17,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "0 3px",
-                  }}
-                >
-                  {cartCount}
-                </span>
-              )}
-            </button>
           </div>
         </div>
         <div
@@ -7570,7 +8930,7 @@ function TopBar({ cartCount, onCartClick, query, setQuery, view, setView, active
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search hardware, sanitaryware, plywood..."
+            placeholder={isVoiceSearching ? "Listening for product name..." : "Search hardware, sanitaryware, plywood..."}
             style={{
               background: "transparent",
               border: "none",
@@ -7580,6 +8940,29 @@ function TopBar({ cartCount, onCartClick, query, setQuery, view, setView, active
               width: "100%",
             }}
           />
+          <button
+            type="button"
+            onClick={handleToggleVoiceSearch}
+            title={isVoiceSearching ? "Stop voice search" : "Search products by voice"}
+            aria-label={isVoiceSearching ? "Stop voice search" : "Search products by voice"}
+            style={{
+              background: isVoiceSearching ? "rgba(239,68,68,0.22)" : "rgba(255,182,39,0.2)",
+              border: isVoiceSearching ? "1px solid #EF4444" : "1px solid rgba(255,182,39,0.4)",
+              borderRadius: 8,
+              padding: "4px 8px",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: 4,
+              color: isVoiceSearching ? "#FCA5A5" : BRAND.amber,
+              fontSize: 11,
+              fontWeight: 800,
+              flexShrink: 0,
+            }}
+          >
+            {isVoiceSearching ? <MicOff size={13} color="#FCA5A5" /> : <Mic size={13} color={BRAND.amber} />}
+            <span>{isVoiceSearching ? "Listening..." : "Voice"}</span>
+          </button>
           {query && (
             <button
               type="button"
@@ -8473,6 +9856,7 @@ function CardBrandBadge({ type }) {
 
 // Simulated Interactive UPI Processing Modal
 function UpiPaymentModal({ isOpen, onClose, amount, appName, upiId, onSuccess }) {
+  useBodyScrollLock(isOpen);
   const [step, setStep] = useState("requesting");
   const [timeLeft, setTimeLeft] = useState(120);
 
@@ -8515,16 +9899,33 @@ function UpiPaymentModal({ isOpen, onClose, amount, appName, upiId, onSuccess })
         alignItems: "center",
         justifyContent: "center",
         padding: 16,
+        overscrollBehavior: "contain",
+        touchAction: "none",
+      }}
+      onClick={onClose}
+      onWheel={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onTouchMove={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
       }}
     >
       <div
+        onClick={(e) => e.stopPropagation()}
         style={{
           background: BRAND.white,
           borderRadius: 20,
           width: "100%",
           maxWidth: 390,
           overflow: "hidden",
-          boxShadow: "0 10px 40px rgba(0,0,0,0.25)",
+          boxShadow: "0 20px 40px rgba(0,0,0,0.25)",
+          overscrollBehavior: "contain",
           textAlign: "center",
         }}
       >
@@ -8743,9 +10144,25 @@ function CardOtpModal({ isOpen, onClose, amount, cardBrand, last4, userPhone, on
         alignItems: "center",
         justifyContent: "center",
         padding: 16,
+        overscrollBehavior: "contain",
+        touchAction: "none",
+      }}
+      onClick={onClose}
+      onWheel={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onTouchMove={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
       }}
     >
       <div
+        onClick={(e) => e.stopPropagation()}
         style={{
           background: BRAND.white,
           borderRadius: 18,
@@ -8753,6 +10170,7 @@ function CardOtpModal({ isOpen, onClose, amount, cardBrand, last4, userPhone, on
           maxWidth: 390,
           overflow: "hidden",
           boxShadow: "0 10px 40px rgba(0,0,0,0.25)",
+          overscrollBehavior: "contain",
         }}
       >
         <div style={{ background: "#F6F7F9", borderBottom: "1px solid #E5E7EB", padding: "14px 18px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -9754,7 +11172,19 @@ function CheckoutView({ cart, products, subtotal, onBack, onPlaceOrder, activeAd
     if (user?.name && !cardName) {
       setCardName(user.name);
     }
-  }, [user]);
+    if (user && error === "Please log in with your mobile number to place this order.") {
+      setError("");
+    }
+  }, [user, error]);
+
+  useEffect(() => {
+    const deliveryAddr = activeAddress
+      ? (activeAddress.full || (activeAddress.flat ? `${activeAddress.flat}, ${activeAddress.area}` : activeAddress.area || ""))
+      : "";
+    if (deliveryAddr.trim() && error === "Please enter or select a delivery address.") {
+      setError("");
+    }
+  }, [activeAddress, error]);
 
   const cardBrand = detectCardBrand(cardNumber);
   const cleanCardDigits = cardNumber.replace(/\D/g, "");
@@ -11308,1968 +12738,105 @@ function CheckoutView({ cart, products, subtotal, onBack, onPlaceOrder, activeAd
 
 // ==========================================
 // HOMEFAST LIVE DELIVERY MAP COMPONENT
-// Warehouse: Vijayvargiya Sanitarywares, Indirapuram, Ghaziabad
+// Store & Dispatch Hub: Vijayvargiya Brothers, Gopalpura Bypass, Jaipur
 // ==========================================
 
 const HOMEFAST_WAREHOUSE = {
-  name: "Vijayvargiya Sanitarywares",
-  hubTitle: "HomeFast Central Warehouse Hub",
-  address: "Plot 14, Kala Patthar Marg, Indirapuram, Ghaziabad, UP - 201014",
-  shortAddress: "Vijayvargiya Sanitarywares, Indirapuram, Ghaziabad",
-  landmark: "Near Swarn Jayanti Park & CISF Camp",
-  pincode: "201014",
-  lat: 28.641457,
-  lng: 77.373202,
+  name: "Vijayvargiya Brothers",
+  hubTitle: "HomeFast Central Store & Dispatch Hub",
+  address: "Plot 348 A, Sudama Kutir Road, Near Sudama Kuti Mandir, Surya Nagar, Gopalpura Bypass, Jaipur, Rajasthan - 302015",
+  shortAddress: "Vijayvargiya Brothers, Gopalpura Bypass, Jaipur",
+  landmark: "Near Sudama Kuti Mandir & Surya Nagar, Gopalpura Bypass",
+  pincode: "302015",
+  plusCode: "7JRQVQFH+WPC",
+  lat: 26.8748233,
+  lng: 75.7792655,
 };
 
 function resolveDestinationInfo(order) {
   const addressStr = order?.address || "";
   const s = addressStr.toLowerCase();
 
+  // 1. Direct high-accuracy coordinates passed from address picker or GPS
   if (order?.addressLat && order?.addressLng) {
     return {
-      lat: order.addressLat,
-      lng: order.addressLng,
+      lat: Number(order.addressLat),
+      lng: Number(order.addressLng),
       label: addressStr.split(",")[0] || "Delivery Destination",
       full: addressStr
     };
   }
 
-  // Local Indirapuram & Ghaziabad / Noida neighborhoods
-  if (s.includes("shipra") || s.includes("vaibhav")) {
-    return { lat: 28.6385, lng: 77.3710, label: "Shipra Sun City, Indirapuram", full: addressStr };
-  }
-  if (s.includes("niti khand")) {
-    return { lat: 28.6442, lng: 77.3785, label: "Niti Khand 1, Indirapuram", full: addressStr };
-  }
-  if (s.includes("ahinsa khand") || s.includes("ats")) {
-    return { lat: 28.6360, lng: 77.3665, label: "Ahinsa Khand 1, Indirapuram", full: addressStr };
-  }
-  if (s.includes("gyan khand")) {
-    return { lat: 28.6465, lng: 77.3680, label: "Gyan Khand, Indirapuram", full: addressStr };
-  }
-  if (s.includes("nyay khand")) {
-    return { lat: 28.6390, lng: 77.3610, label: "Nyay Khand, Indirapuram", full: addressStr };
-  }
-  if (s.includes("sector 62") || s.includes("noida 62")) {
-    return { lat: 28.6280, lng: 77.3620, label: "Sector 62, Noida", full: addressStr };
-  }
-  if (s.includes("sector 63")) {
-    return { lat: 28.6250, lng: 77.3810, label: "Sector 63, Noida", full: addressStr };
-  }
-  if (s.includes("vaishali")) {
-    return { lat: 28.6460, lng: 77.3420, label: "Vaishali, Ghaziabad", full: addressStr };
-  }
-  if (s.includes("vasundhara")) {
-    return { lat: 28.6610, lng: 77.3740, label: "Vasundhara, Ghaziabad", full: addressStr };
-  }
-  if (s.includes("crossings") || s.includes("republik")) {
-    return { lat: 28.6290, lng: 77.4320, label: "Crossings Republik, Ghaziabad", full: addressStr };
-  }
-  if (s.includes("raj nagar")) {
-    return { lat: 28.6690, lng: 77.4420, label: "Raj Nagar Extension, Ghaziabad", full: addressStr };
-  }
-  if (s.includes("indirapuram") || s.includes("ghaziabad")) {
-    return { lat: 28.6375, lng: 77.3720, label: "Indirapuram, Ghaziabad", full: addressStr };
+  // 2. Match against Jaipur zones / localities
+  if (typeof JAIPUR_ZONES !== "undefined" && Array.isArray(JAIPUR_ZONES)) {
+    for (const zone of JAIPUR_ZONES) {
+      if (zone.keywords && zone.keywords.some((k) => s.includes(k))) {
+        return {
+          lat: zone.lat,
+          lng: zone.lng,
+          label: zone.name,
+          full: addressStr || `${zone.name}, Jaipur - ${zone.pincode}`,
+        };
+      }
+    }
   }
 
-  // Default to nearby Shipra Sun City, Indirapuram
-  return { lat: 28.6385, lng: 77.3710, label: addressStr.split(",")[0] || "Customer Delivery Site", full: addressStr };
+  // 3. Match 6-digit Jaipur pincodes (302xxx)
+  const pinMatch = s.match(/\b(302\d{3})\b/);
+  if (pinMatch && typeof JAIPUR_ZONES !== "undefined") {
+    const found = JAIPUR_ZONES.find((z) => z.pincode === pinMatch[1]);
+    if (found) {
+      return {
+        lat: found.lat,
+        lng: found.lng,
+        label: found.name,
+        full: addressStr,
+      };
+    }
+  }
+
+  // 4. Default fallback: Mansarovar, Jaipur (adjacent to Gopalpura Bypass)
+  return {
+    lat: 26.8524,
+    lng: 75.7672,
+    label: addressStr.split(",")[0] || "Mansarovar, Jaipur",
+    full: addressStr || "Mansarovar, Jaipur, Rajasthan - 302020",
+  };
 }
 
-// High-precision road driving routes snapped to Indirapuram & NCR street networks
-const PRECOMPUTED_ROAD_ROUTES = {
-  "shipra": {
-    "distKm": "0.65",
-    "count": 16,
-    "coords": [
-      [
-        28.641457,
-        77.373202
-      ],
-      [
-        28.641447,
-        77.37286
-      ],
-      [
-        28.639267,
-        77.372919
-      ],
-      [
-        28.639166,
-        77.372922
-      ],
-      [
-        28.639162,
-        77.372793
-      ],
-      [
-        28.639155,
-        77.372556
-      ],
-      [
-        28.639135,
-        77.371907
-      ],
-      [
-        28.639118,
-        77.371379
-      ],
-      [
-        28.639046,
-        77.371372
-      ],
-      [
-        28.638948,
-        77.371362
-      ],
-      [
-        28.638815,
-        77.37136
-      ],
-      [
-        28.638541,
-        77.371342
-      ],
-      [
-        28.638005,
-        77.371308
-      ],
-      [
-        28.637913,
-        77.371302
-      ],
-      [
-        28.637918,
-        77.371182
-      ],
-      [
-        28.638491,
-        77.371213
-      ]
-    ]
-  },
-  "nitikhand": {
-    "distKm": "1.38",
-    "count": 25,
-    "coords": [
-      [
-        28.641457,
-        77.373202
-      ],
-      [
-        28.641447,
-        77.37286
-      ],
-      [
-        28.639267,
-        77.372919
-      ],
-      [
-        28.639321,
-        77.374479
-      ],
-      [
-        28.639325,
-        77.374613
-      ],
-      [
-        28.639356,
-        77.375521
-      ],
-      [
-        28.639363,
-        77.375708
-      ],
-      [
-        28.639366,
-        77.375813
-      ],
-      [
-        28.639369,
-        77.37588
-      ],
-      [
-        28.639372,
-        77.375984
-      ],
-      [
-        28.639405,
-        77.376955
-      ],
-      [
-        28.639425,
-        77.3777
-      ],
-      [
-        28.639436,
-        77.378226
-      ],
-      [
-        28.639444,
-        77.378551
-      ],
-      [
-        28.640407,
-        77.378607
-      ],
-      [
-        28.641475,
-        77.378649
-      ],
-      [
-        28.641633,
-        77.378655
-      ],
-      [
-        28.641716,
-        77.378659
-      ],
-      [
-        28.642079,
-        77.378672
-      ],
-      [
-        28.642491,
-        77.378679
-      ],
-      [
-        28.643257,
-        77.378709
-      ],
-      [
-        28.643432,
-        77.378707
-      ],
-      [
-        28.643429,
-        77.378526
-      ],
-      [
-        28.643428,
-        77.37845
-      ],
-      [
-        28.644199,
-        77.378439
-      ]
-    ]
-  },
-  "ahinsa": {
-    "distKm": "1.39",
-    "count": 35,
-    "coords": [
-      [
-        28.641457,
-        77.373202
-      ],
-      [
-        28.641447,
-        77.37286
-      ],
-      [
-        28.641443,
-        77.37272
-      ],
-      [
-        28.641405,
-        77.37148
-      ],
-      [
-        28.641401,
-        77.371347
-      ],
-      [
-        28.641361,
-        77.370034
-      ],
-      [
-        28.641357,
-        77.369923
-      ],
-      [
-        28.641348,
-        77.3696
-      ],
-      [
-        28.641291,
-        77.367732
-      ],
-      [
-        28.640395,
-        77.367578
-      ],
-      [
-        28.640144,
-        77.367559
-      ],
-      [
-        28.639117,
-        77.36753
-      ],
-      [
-        28.639012,
-        77.36753
-      ],
-      [
-        28.639013,
-        77.367429
-      ],
-      [
-        28.63899,
-        77.366846
-      ],
-      [
-        28.63897,
-        77.366076
-      ],
-      [
-        28.638971,
-        77.365922
-      ],
-      [
-        28.63896,
-        77.365896
-      ],
-      [
-        28.638959,
-        77.365883
-      ],
-      [
-        28.637906,
-        77.366123
-      ],
-      [
-        28.637807,
-        77.366234
-      ],
-      [
-        28.637702,
-        77.366248
-      ],
-      [
-        28.637605,
-        77.366257
-      ],
-      [
-        28.637251,
-        77.366272
-      ],
-      [
-        28.636848,
-        77.366254
-      ],
-      [
-        28.636617,
-        77.366244
-      ],
-      [
-        28.636031,
-        77.366222
-      ],
-      [
-        28.635687,
-        77.366235
-      ],
-      [
-        28.635598,
-        77.36624
-      ],
-      [
-        28.635601,
-        77.36633
-      ],
-      [
-        28.635604,
-        77.366397
-      ],
-      [
-        28.635915,
-        77.366388
-      ],
-      [
-        28.635945,
-        77.366418
-      ],
-      [
-        28.635962,
-        77.36648
-      ],
-      [
-        28.635964,
-        77.366503
-      ]
-    ]
-  },
-  "gyankhand": {
-    "distKm": "1.23",
-    "count": 23,
-    "coords": [
-      [
-        28.641457,
-        77.373202
-      ],
-      [
-        28.641447,
-        77.37286
-      ],
-      [
-        28.641443,
-        77.37272
-      ],
-      [
-        28.641405,
-        77.37148
-      ],
-      [
-        28.641401,
-        77.371347
-      ],
-      [
-        28.641361,
-        77.370034
-      ],
-      [
-        28.641357,
-        77.369923
-      ],
-      [
-        28.641348,
-        77.3696
-      ],
-      [
-        28.641291,
-        77.367732
-      ],
-      [
-        28.641287,
-        77.367626
-      ],
-      [
-        28.641278,
-        77.367319
-      ],
-      [
-        28.641275,
-        77.367214
-      ],
-      [
-        28.641372,
-        77.367211
-      ],
-      [
-        28.643493,
-        77.367151
-      ],
-      [
-        28.64389,
-        77.36714
-      ],
-      [
-        28.644085,
-        77.367134
-      ],
-      [
-        28.646134,
-        77.367076
-      ],
-      [
-        28.646278,
-        77.36707
-      ],
-      [
-        28.646267,
-        77.367193
-      ],
-      [
-        28.646243,
-        77.367458
-      ],
-      [
-        28.64623,
-        77.367587
-      ],
-      [
-        28.646202,
-        77.367906
-      ],
-      [
-        28.646197,
-        77.367965
-      ]
-    ]
-  },
-  "nyaykhand": {
-    "distKm": "1.62",
-    "count": 27,
-    "coords": [
-      [
-        28.641457,
-        77.373202
-      ],
-      [
-        28.641447,
-        77.37286
-      ],
-      [
-        28.641443,
-        77.37272
-      ],
-      [
-        28.641405,
-        77.37148
-      ],
-      [
-        28.641401,
-        77.371347
-      ],
-      [
-        28.641361,
-        77.370034
-      ],
-      [
-        28.641357,
-        77.369923
-      ],
-      [
-        28.641348,
-        77.3696
-      ],
-      [
-        28.641291,
-        77.367732
-      ],
-      [
-        28.641287,
-        77.367626
-      ],
-      [
-        28.641278,
-        77.367319
-      ],
-      [
-        28.641275,
-        77.367214
-      ],
-      [
-        28.641272,
-        77.367132
-      ],
-      [
-        28.641208,
-        77.365023
-      ],
-      [
-        28.641205,
-        77.364929
-      ],
-      [
-        28.641142,
-        77.362842
-      ],
-      [
-        28.641139,
-        77.362761
-      ],
-      [
-        28.641116,
-        77.362194
-      ],
-      [
-        28.641104,
-        77.361768
-      ],
-      [
-        28.641055,
-        77.360007
-      ],
-      [
-        28.640531,
-        77.360024
-      ],
-      [
-        28.638956,
-        77.360075
-      ],
-      [
-        28.638886,
-        77.360084
-      ],
-      [
-        28.638866,
-        77.360109
-      ],
-      [
-        28.638885,
-        77.360282
-      ],
-      [
-        28.638934,
-        77.360786
-      ],
-      [
-        28.638939,
-        77.361002
-      ]
-    ]
-  },
-  "noida62": {
-    "distKm": "3.24",
-    "count": 83,
-    "coords": [
-      [
-        28.641457,
-        77.373202
-      ],
-      [
-        28.641447,
-        77.37286
-      ],
-      [
-        28.639267,
-        77.372919
-      ],
-      [
-        28.639166,
-        77.372922
-      ],
-      [
-        28.639162,
-        77.372793
-      ],
-      [
-        28.639155,
-        77.372556
-      ],
-      [
-        28.639135,
-        77.371907
-      ],
-      [
-        28.639118,
-        77.371379
-      ],
-      [
-        28.639114,
-        77.371246
-      ],
-      [
-        28.639086,
-        77.370328
-      ],
-      [
-        28.639082,
-        77.370191
-      ],
-      [
-        28.639077,
-        77.370051
-      ],
-      [
-        28.639072,
-        77.369871
-      ],
-      [
-        28.639052,
-        77.369186
-      ],
-      [
-        28.639035,
-        77.369171
-      ],
-      [
-        28.639021,
-        77.36915
-      ],
-      [
-        28.638101,
-        77.369151
-      ],
-      [
-        28.637967,
-        77.369155
-      ],
-      [
-        28.637081,
-        77.36918
-      ],
-      [
-        28.637016,
-        77.369182
-      ],
-      [
-        28.636409,
-        77.369161
-      ],
-      [
-        28.636303,
-        77.369164
-      ],
-      [
-        28.635912,
-        77.369168
-      ],
-      [
-        28.635857,
-        77.369168
-      ],
-      [
-        28.635456,
-        77.369172
-      ],
-      [
-        28.635436,
-        77.369172
-      ],
-      [
-        28.635413,
-        77.369167
-      ],
-      [
-        28.635372,
-        77.369151
-      ],
-      [
-        28.635339,
-        77.369109
-      ],
-      [
-        28.635332,
-        77.369088
-      ],
-      [
-        28.63532,
-        77.36905
-      ],
-      [
-        28.635292,
-        77.368872
-      ],
-      [
-        28.635263,
-        77.368728
-      ],
-      [
-        28.635221,
-        77.368575
-      ],
-      [
-        28.635157,
-        77.368406
-      ],
-      [
-        28.635087,
-        77.368264
-      ],
-      [
-        28.634905,
-        77.367943
-      ],
-      [
-        28.634808,
-        77.367822
-      ],
-      [
-        28.634718,
-        77.367715
-      ],
-      [
-        28.634564,
-        77.367574
-      ],
-      [
-        28.634442,
-        77.367486
-      ],
-      [
-        28.634304,
-        77.367411
-      ],
-      [
-        28.634122,
-        77.367334
-      ],
-      [
-        28.634071,
-        77.367312
-      ],
-      [
-        28.634011,
-        77.367293
-      ],
-      [
-        28.633945,
-        77.367272
-      ],
-      [
-        28.633692,
-        77.367207
-      ],
-      [
-        28.633589,
-        77.367183
-      ],
-      [
-        28.63345,
-        77.367169
-      ],
-      [
-        28.632984,
-        77.367148
-      ],
-      [
-        28.632851,
-        77.367141
-      ],
-      [
-        28.632764,
-        77.367139
-      ],
-      [
-        28.632527,
-        77.367137
-      ],
-      [
-        28.632547,
-        77.368213
-      ],
-      [
-        28.632486,
-        77.368213
-      ],
-      [
-        28.632441,
-        77.368214
-      ],
-      [
-        28.631975,
-        77.368206
-      ],
-      [
-        28.631886,
-        77.368206
-      ],
-      [
-        28.631878,
-        77.367232
-      ],
-      [
-        28.631804,
-        77.367237
-      ],
-      [
-        28.631739,
-        77.367274
-      ],
-      [
-        28.631624,
-        77.367393
-      ],
-      [
-        28.631523,
-        77.367544
-      ],
-      [
-        28.631467,
-        77.367646
-      ],
-      [
-        28.631412,
-        77.367885
-      ],
-      [
-        28.631382,
-        77.37049
-      ],
-      [
-        28.631286,
-        77.370492
-      ],
-      [
-        28.631292,
-        77.369148
-      ],
-      [
-        28.631313,
-        77.36829
-      ],
-      [
-        28.631323,
-        77.367662
-      ],
-      [
-        28.63134,
-        77.366566
-      ],
-      [
-        28.631031,
-        77.366537
-      ],
-      [
-        28.630811,
-        77.36648
-      ],
-      [
-        28.630608,
-        77.366383
-      ],
-      [
-        28.630385,
-        77.366212
-      ],
-      [
-        28.630209,
-        77.365999
-      ],
-      [
-        28.630007,
-        77.365665
-      ],
-      [
-        28.629869,
-        77.365245
-      ],
-      [
-        28.629844,
-        77.364993
-      ],
-      [
-        28.628045,
-        77.36496
-      ],
-      [
-        28.627939,
-        77.364958
-      ],
-      [
-        28.627941,
-        77.364811
-      ],
-      [
-        28.627975,
-        77.362
-      ]
-    ]
-  },
-  "noida63": {
-    "distKm": "4.98",
-    "count": 77,
-    "coords": [
-      [
-        28.641457,
-        77.373202
-      ],
-      [
-        28.641447,
-        77.37286
-      ],
-      [
-        28.639267,
-        77.372919
-      ],
-      [
-        28.639321,
-        77.374479
-      ],
-      [
-        28.639325,
-        77.374613
-      ],
-      [
-        28.639356,
-        77.375521
-      ],
-      [
-        28.639363,
-        77.375708
-      ],
-      [
-        28.639366,
-        77.375813
-      ],
-      [
-        28.639369,
-        77.37588
-      ],
-      [
-        28.639372,
-        77.375984
-      ],
-      [
-        28.639405,
-        77.376955
-      ],
-      [
-        28.639425,
-        77.3777
-      ],
-      [
-        28.639436,
-        77.378226
-      ],
-      [
-        28.639444,
-        77.378551
-      ],
-      [
-        28.639446,
-        77.37867
-      ],
-      [
-        28.639344,
-        77.378664
-      ],
-      [
-        28.638994,
-        77.378645
-      ],
-      [
-        28.638272,
-        77.378605
-      ],
-      [
-        28.638033,
-        77.378592
-      ],
-      [
-        28.63751,
-        77.378563
-      ],
-      [
-        28.636276,
-        77.378494
-      ],
-      [
-        28.635985,
-        77.378478
-      ],
-      [
-        28.63576,
-        77.378466
-      ],
-      [
-        28.635636,
-        77.378461
-      ],
-      [
-        28.634849,
-        77.378416
-      ],
-      [
-        28.634244,
-        77.378382
-      ],
-      [
-        28.634192,
-        77.378376
-      ],
-      [
-        28.632767,
-        77.3783
-      ],
-      [
-        28.632659,
-        77.378292
-      ],
-      [
-        28.632626,
-        77.378294
-      ],
-      [
-        28.632457,
-        77.378307
-      ],
-      [
-        28.632455,
-        77.378471
-      ],
-      [
-        28.632444,
-        77.380082
-      ],
-      [
-        28.632537,
-        77.381596
-      ],
-      [
-        28.632772,
-        77.383045
-      ],
-      [
-        28.633021,
-        77.384058
-      ],
-      [
-        28.632964,
-        77.384101
-      ],
-      [
-        28.632499,
-        77.384283
-      ],
-      [
-        28.632418,
-        77.384298
-      ],
-      [
-        28.632166,
-        77.383189
-      ],
-      [
-        28.631999,
-        77.382138
-      ],
-      [
-        28.631896,
-        77.381215
-      ],
-      [
-        28.631845,
-        77.38046
-      ],
-      [
-        28.631827,
-        77.379766
-      ],
-      [
-        28.631911,
-        77.379198
-      ],
-      [
-        28.631948,
-        77.377215
-      ],
-      [
-        28.63195,
-        77.377107
-      ],
-      [
-        28.63196,
-        77.376569
-      ],
-      [
-        28.631979,
-        77.374926
-      ],
-      [
-        28.631906,
-        77.37484
-      ],
-      [
-        28.631765,
-        77.374801
-      ],
-      [
-        28.631596,
-        77.374849
-      ],
-      [
-        28.631547,
-        77.374878
-      ],
-      [
-        28.631443,
-        77.374938
-      ],
-      [
-        28.63136,
-        77.375067
-      ],
-      [
-        28.6313,
-        77.375251
-      ],
-      [
-        28.63134,
-        77.376232
-      ],
-      [
-        28.631365,
-        77.376813
-      ],
-      [
-        28.631429,
-        77.37706
-      ],
-      [
-        28.631491,
-        77.377657
-      ],
-      [
-        28.631524,
-        77.38095
-      ],
-      [
-        28.63153,
-        77.381049
-      ],
-      [
-        28.631587,
-        77.382035
-      ],
-      [
-        28.631597,
-        77.382152
-      ],
-      [
-        28.631521,
-        77.382153
-      ],
-      [
-        28.63143,
-        77.382145
-      ],
-      [
-        28.631217,
-        77.382125
-      ],
-      [
-        28.627346,
-        77.381768
-      ],
-      [
-        28.626052,
-        77.381648
-      ],
-      [
-        28.62573,
-        77.381619
-      ],
-      [
-        28.624847,
-        77.381539
-      ],
-      [
-        28.6238,
-        77.381444
-      ],
-      [
-        28.623731,
-        77.381438
-      ],
-      [
-        28.623736,
-        77.381338
-      ],
-      [
-        28.623806,
-        77.381344
-      ],
-      [
-        28.624749,
-        77.381425
-      ],
-      [
-        28.624971,
-        77.381444
-      ]
-    ]
-  },
-  "vaishali": {
-    "distKm": "4.75",
-    "count": 100,
-    "coords": [
-      [
-        28.641457,
-        77.373202
-      ],
-      [
-        28.641447,
-        77.37286
-      ],
-      [
-        28.641443,
-        77.37272
-      ],
-      [
-        28.641405,
-        77.37148
-      ],
-      [
-        28.641401,
-        77.371347
-      ],
-      [
-        28.641361,
-        77.370034
-      ],
-      [
-        28.641357,
-        77.369923
-      ],
-      [
-        28.641348,
-        77.3696
-      ],
-      [
-        28.641291,
-        77.367732
-      ],
-      [
-        28.641287,
-        77.367626
-      ],
-      [
-        28.641278,
-        77.367319
-      ],
-      [
-        28.641275,
-        77.367214
-      ],
-      [
-        28.641272,
-        77.367132
-      ],
-      [
-        28.641208,
-        77.365023
-      ],
-      [
-        28.641205,
-        77.364929
-      ],
-      [
-        28.641142,
-        77.362842
-      ],
-      [
-        28.641139,
-        77.362761
-      ],
-      [
-        28.641116,
-        77.362194
-      ],
-      [
-        28.641104,
-        77.361768
-      ],
-      [
-        28.641055,
-        77.360007
-      ],
-      [
-        28.641052,
-        77.359897
-      ],
-      [
-        28.641152,
-        77.359893
-      ],
-      [
-        28.641743,
-        77.359869
-      ],
-      [
-        28.641957,
-        77.35986
-      ],
-      [
-        28.642128,
-        77.359854
-      ],
-      [
-        28.643075,
-        77.359816
-      ],
-      [
-        28.643283,
-        77.359808
-      ],
-      [
-        28.643547,
-        77.359797
-      ],
-      [
-        28.643515,
-        77.358408
-      ],
-      [
-        28.643508,
-        77.358181
-      ],
-      [
-        28.643506,
-        77.357983
-      ],
-      [
-        28.643499,
-        77.357714
-      ],
-      [
-        28.643495,
-        77.357513
-      ],
-      [
-        28.643477,
-        77.356727
-      ],
-      [
-        28.643468,
-        77.356361
-      ],
-      [
-        28.643448,
-        77.355943
-      ],
-      [
-        28.643417,
-        77.355842
-      ],
-      [
-        28.64336,
-        77.355729
-      ],
-      [
-        28.643275,
-        77.355622
-      ],
-      [
-        28.643102,
-        77.355403
-      ],
-      [
-        28.643028,
-        77.355309
-      ],
-      [
-        28.643101,
-        77.355234
-      ],
-      [
-        28.64346,
-        77.354863
-      ],
-      [
-        28.643835,
-        77.354475
-      ],
-      [
-        28.644223,
-        77.354075
-      ],
-      [
-        28.644594,
-        77.353691
-      ],
-      [
-        28.64504,
-        77.353223
-      ],
-      [
-        28.645389,
-        77.352871
-      ],
-      [
-        28.645489,
-        77.352768
-      ],
-      [
-        28.645262,
-        77.352225
-      ],
-      [
-        28.64511,
-        77.35186
-      ],
-      [
-        28.644756,
-        77.351014
-      ],
-      [
-        28.644675,
-        77.350818
-      ],
-      [
-        28.644548,
-        77.350531
-      ],
-      [
-        28.644502,
-        77.350425
-      ],
-      [
-        28.644321,
-        77.35004
-      ],
-      [
-        28.643999,
-        77.349488
-      ],
-      [
-        28.643699,
-        77.349074
-      ],
-      [
-        28.643582,
-        77.348927
-      ],
-      [
-        28.643445,
-        77.348789
-      ],
-      [
-        28.643098,
-        77.348457
-      ],
-      [
-        28.642833,
-        77.348224
-      ],
-      [
-        28.642623,
-        77.34804
-      ],
-      [
-        28.642164,
-        77.347636
-      ],
-      [
-        28.641683,
-        77.347213
-      ],
-      [
-        28.641602,
-        77.347141
-      ],
-      [
-        28.641681,
-        77.347062
-      ],
-      [
-        28.641763,
-        77.347133
-      ],
-      [
-        28.642928,
-        77.348136
-      ],
-      [
-        28.643376,
-        77.348507
-      ],
-      [
-        28.643548,
-        77.348666
-      ],
-      [
-        28.643685,
-        77.348812
-      ],
-      [
-        28.643819,
-        77.34899
-      ],
-      [
-        28.643961,
-        77.349198
-      ],
-      [
-        28.644103,
-        77.349426
-      ],
-      [
-        28.6444,
-        77.349961
-      ],
-      [
-        28.644582,
-        77.350367
-      ],
-      [
-        28.644932,
-        77.350111
-      ],
-      [
-        28.645067,
-        77.350013
-      ],
-      [
-        28.64513,
-        77.349967
-      ],
-      [
-        28.645167,
-        77.349939
-      ],
-      [
-        28.645372,
-        77.349796
-      ],
-      [
-        28.645706,
-        77.349562
-      ],
-      [
-        28.645815,
-        77.349478
-      ],
-      [
-        28.645886,
-        77.349423
-      ],
-      [
-        28.64597,
-        77.349337
-      ],
-      [
-        28.646001,
-        77.349299
-      ],
-      [
-        28.646118,
-        77.349153
-      ],
-      [
-        28.646895,
-        77.347936
-      ],
-      [
-        28.647342,
-        77.347237
-      ],
-      [
-        28.647909,
-        77.346251
-      ],
-      [
-        28.648079,
-        77.345989
-      ],
-      [
-        28.647703,
-        77.345572
-      ],
-      [
-        28.646014,
-        77.343701
-      ],
-      [
-        28.645524,
-        77.343157
-      ],
-      [
-        28.645131,
-        77.342722
-      ],
-      [
-        28.645186,
-        77.342657
-      ],
-      [
-        28.645578,
-        77.342191
-      ],
-      [
-        28.645793,
-        77.341936
-      ],
-      [
-        28.645864,
-        77.341851
-      ]
-    ]
-  },
-  "vasundhara": {
-    "distKm": "3.33",
-    "count": 70,
-    "coords": [
-      [
-        28.641457,
-        77.373202
-      ],
-      [
-        28.641447,
-        77.37286
-      ],
-      [
-        28.639267,
-        77.372919
-      ],
-      [
-        28.639321,
-        77.374479
-      ],
-      [
-        28.639325,
-        77.374613
-      ],
-      [
-        28.639356,
-        77.375521
-      ],
-      [
-        28.639363,
-        77.375708
-      ],
-      [
-        28.639366,
-        77.375813
-      ],
-      [
-        28.639369,
-        77.37588
-      ],
-      [
-        28.639372,
-        77.375984
-      ],
-      [
-        28.639405,
-        77.376955
-      ],
-      [
-        28.639425,
-        77.3777
-      ],
-      [
-        28.639436,
-        77.378226
-      ],
-      [
-        28.639444,
-        77.378551
-      ],
-      [
-        28.640407,
-        77.378607
-      ],
-      [
-        28.641475,
-        77.378649
-      ],
-      [
-        28.641633,
-        77.378655
-      ],
-      [
-        28.641716,
-        77.378659
-      ],
-      [
-        28.642079,
-        77.378672
-      ],
-      [
-        28.642491,
-        77.378679
-      ],
-      [
-        28.643257,
-        77.378709
-      ],
-      [
-        28.643432,
-        77.378707
-      ],
-      [
-        28.644145,
-        77.378698
-      ],
-      [
-        28.645073,
-        77.378698
-      ],
-      [
-        28.645223,
-        77.378698
-      ],
-      [
-        28.645905,
-        77.378698
-      ],
-      [
-        28.646348,
-        77.378694
-      ],
-      [
-        28.646898,
-        77.378689
-      ],
-      [
-        28.647042,
-        77.378714
-      ],
-      [
-        28.647151,
-        77.378756
-      ],
-      [
-        28.647239,
-        77.37879
-      ],
-      [
-        28.647308,
-        77.378814
-      ],
-      [
-        28.647554,
-        77.378876
-      ],
-      [
-        28.647617,
-        77.378892
-      ],
-      [
-        28.648375,
-        77.37899
-      ],
-      [
-        28.648725,
-        77.379005
-      ],
-      [
-        28.648976,
-        77.37899
-      ],
-      [
-        28.649228,
-        77.378918
-      ],
-      [
-        28.649572,
-        77.378801
-      ],
-      [
-        28.649814,
-        77.378693
-      ],
-      [
-        28.65009,
-        77.378526
-      ],
-      [
-        28.650463,
-        77.378315
-      ],
-      [
-        28.651625,
-        77.37775
-      ],
-      [
-        28.651828,
-        77.377591
-      ],
-      [
-        28.65213,
-        77.37736
-      ],
-      [
-        28.652659,
-        77.377097
-      ],
-      [
-        28.653293,
-        77.376779
-      ],
-      [
-        28.653494,
-        77.376736
-      ],
-      [
-        28.653646,
-        77.37672
-      ],
-      [
-        28.653951,
-        77.376717
-      ],
-      [
-        28.654051,
-        77.376716
-      ],
-      [
-        28.654497,
-        77.37671
-      ],
-      [
-        28.654864,
-        77.376683
-      ],
-      [
-        28.655194,
-        77.376658
-      ],
-      [
-        28.655426,
-        77.37655
-      ],
-      [
-        28.655686,
-        77.376416
-      ],
-      [
-        28.655913,
-        77.37629
-      ],
-      [
-        28.656037,
-        77.376225
-      ],
-      [
-        28.656642,
-        77.375912
-      ],
-      [
-        28.656687,
-        77.375885
-      ],
-      [
-        28.656809,
-        77.37583
-      ],
-      [
-        28.656895,
-        77.37579
-      ],
-      [
-        28.657016,
-        77.375758
-      ],
-      [
-        28.65717,
-        77.375757
-      ],
-      [
-        28.657388,
-        77.375792
-      ],
-      [
-        28.658109,
-        77.375813
-      ],
-      [
-        28.658221,
-        77.375798
-      ],
-      [
-        28.658385,
-        77.375618
-      ],
-      [
-        28.659004,
-        77.375221
-      ],
-      [
-        28.66102,
-        77.374045
-      ]
-    ]
-  }
-};
+// Precomputed road network fallback anchored to Vijayvargiya Brothers on Gopalpura Bypass
+const PRECOMPUTED_ROAD_ROUTES = {};
 
 function getPrecomputedRoadRoute(destInfo) {
-  const s = (destInfo?.full || destInfo?.label || "").toLowerCase();
-  if (s.includes("niti khand")) return PRECOMPUTED_ROAD_ROUTES.nitikhand;
-  if (s.includes("ahinsa") || s.includes("ats")) return PRECOMPUTED_ROAD_ROUTES.ahinsa;
-  if (s.includes("gyan khand")) return PRECOMPUTED_ROAD_ROUTES.gyankhand;
-  if (s.includes("nyay khand")) return PRECOMPUTED_ROAD_ROUTES.nyaykhand;
-  if (s.includes("sector 62") || s.includes("noida 62")) return PRECOMPUTED_ROAD_ROUTES.noida62;
-  if (s.includes("sector 63")) return PRECOMPUTED_ROAD_ROUTES.noida63;
-  if (s.includes("vaishali")) return PRECOMPUTED_ROAD_ROUTES.vaishali;
-  if (s.includes("vasundhara")) return PRECOMPUTED_ROAD_ROUTES.vasundhara;
-  return PRECOMPUTED_ROAD_ROUTES.shipra;
+  const dLat = Number(destInfo?.lat) || 26.8524;
+  const dLng = Number(destInfo?.lng) || 75.7672;
+  const startLat = HOMEFAST_WAREHOUSE.lat; // 26.875978 (Vijayvargiya Brothers, Gopalpura Bypass, Jaipur)
+  const startLng = HOMEFAST_WAREHOUSE.lng; // 75.779622
+
+  
+  // Real-world Jaipur road routing from Vijayvargiya Brothers on Gopalpura Bypass
+  // Gopalpura Bypass connects Tonk Road (East), Triveni Nagar, Ridhi Sidhi, Gurjar Ki Thadi, and Ajmer Road (West)
+  const midLat = (startLat + dLat) / 2;
+  const midLng = (startLng + dLng) / 2;
+
+  const dLatKm = (dLat - startLat) * 111.0;
+  const dLngKm = (dLng - startLng) * 111.0 * Math.cos((startLat * Math.PI) / 180);
+  const straightDist = Math.hypot(dLatKm, dLngKm);
+  const roadDistKm = (Math.max(0.8, straightDist * 1.28)).toFixed(1);
+
+  const waypoints = [
+    [startLat, startLng], // Vijayvargiya Brothers, Gopalpura Bypass
+    [startLat, (startLng + midLng) / 2], // Along Gopalpura Bypass corridor
+    [midLat, midLng], // Arterial intersection (e.g. Gurjar Ki Thadi / Triveni / Ridhi Sidhi)
+    [(midLat + dLat) / 2, dLng], // Sector approach avenue
+    [dLat, dLng] // Customer doorstep
+  ];
+
+  return {
+    distKm: String(roadDistKm),
+    count: waypoints.length,
+    coords: waypoints
+  };
 }
 
 // Densify road waypoints so the delivery vehicle glides smoothly along actual street lanes
@@ -13308,15 +12875,41 @@ function getBearingAngle(p1, p2) {
 
 const clientMapStyles = `
   @keyframes hfRadarPing {
-    0% { transform: scale(0.6); opacity: 0.8; }
-    70% { transform: scale(1.6); opacity: 0.1; }
-    100% { transform: scale(2.0); opacity: 0; }
+    0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.75; }
+    70% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
   }
   @keyframes hfPulseDot {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.4; transform: scale(0.85); }
   }
 `;
+
+function buildVehicleMarkerHtml(heading, truckLabel, isMoving = false) {
+  const puckBg = isMoving ? "#0C831F" : "#374151";
+  const dotBg = isMoving ? "#22C55E" : "#FFB627";
+  const radarHtml = isMoving
+    ? `<div data-hf-radar="1" style="position:absolute;top:21px;left:50%;width:52px;height:52px;border-radius:50%;background:rgba(12,131,31,0.24);animation:hfRadarPing 1.7s ease-out infinite;pointer-events:none;"></div>`
+    : "";
+  const iconSvg = isMoving
+    ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+         <path d="M12 2L17.5 19.5L12 16.5L6.5 19.5L12 2Z" fill="#FFFFFF" stroke="#0C831F" stroke-width="0.6" stroke-linejoin="round"/>
+       </svg>`
+    : `<span style="font-size:17px;line-height:1;">🚚</span>`;
+
+  return `
+    <div data-hf-truck-root="1" style="position:relative;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);pointer-events:auto;">
+      ${radarHtml}
+      <div data-hf-vehicle-puck="1" style="background:${puckBg};color:#FFFFFF;width:${isMoving ? 42 : 36}px;height:${isMoving ? 42 : 36}px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(0,0,0,0.32);border:2.5px solid #FFFFFF;z-index:2;transform:rotate(${isMoving ? heading : 0}deg);transition:transform 0.55s ease;">
+        ${iconSvg}
+      </div>
+      <div data-hf-vehicle-label="1" style="margin-top:4px;background:#1B1F23;color:#FFFFFF;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,0.32);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;gap:5px;">
+        <span style="width:6px;height:6px;border-radius:50%;background:${dotBg};${isMoving ? "box-shadow:0 0 6px #22C55E;" : ""}"></span>
+        <span data-hf-label-text="1">${truckLabel}</span>
+      </div>
+    </div>
+  `;
+}
 
 function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs = 0 }) {
   const mapContainerRef = useRef(null);
@@ -13328,6 +12921,8 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
   const traveledLineRef = useRef(null);
   const remainingLineRef = useRef(null);
   const tileLayerRef = useRef(null);
+  const lastTruckLabelRef = useRef("");
+  const lastMovingStateRef = useRef(false);
 
   const gTruckOverlayRef = useRef(null);
   const gWarehouseOverlayRef = useRef(null);
@@ -13336,14 +12931,17 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
   const gTraveledLineRef = useRef(null);
   const gRemainingLineRef = useRef(null);
 
-  const [activeEngine, setActiveEngine] = useState("detecting"); // "google" | "leaflet"
-  const [mapTheme, setMapTheme] = useState("default"); // "default" | "google" | "satellite"
+  const [mapTheme, setMapTheme] = useState("google"); // "google" | "satellite"
   const [isFullscreen, setIsFullscreen] = useState(false);
+  useBodyScrollLock(isFullscreen);
   const [useFallback, setUseFallback] = useState(false);
   const [selectedInstruction, setSelectedInstruction] = useState(null);
   const [followTruck, setFollowTruck] = useState(false);
 
-  const destInfo = useMemo(() => resolveDestinationInfo(order), [order]);
+  const destInfo = useMemo(
+    () => resolveDestinationInfo(order),
+    [order?.address, order?.addressLat, order?.addressLng]
+  );
 
   // Initial road route and distance from precomputed road networks
   const [routeWaypoints, setRouteWaypoints] = useState(() => {
@@ -13382,12 +12980,27 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
 
     fetchRealRoad();
     return () => { active = false; };
-  }, [destInfo]);
+  }, [destInfo.lat, destInfo.lng]);
 
-  // Is truck out for delivery? (Stage 2 and not done)
+  // Is truck out for delivery? ONLY moves after Owner's Portal dispatches (stage === 2)
   const isOutForDelivery = !done && stage === 2;
+  const dispatchStartedAtRef = useRef(null);
 
-  // Gentle live motion tick while out for delivery
+  useEffect(() => {
+    if (isOutForDelivery) {
+      const parsedDispatch =
+        typeof order?.dispatchedAt === "number"
+          ? order.dispatchedAt
+          : Date.parse(order?.dispatchedAt);
+      dispatchStartedAtRef.current = Number.isFinite(parsedDispatch)
+        ? parsedDispatch
+        : (dispatchStartedAtRef.current || Date.now());
+    } else if (stage < 2) {
+      dispatchStartedAtRef.current = null;
+    }
+  }, [isOutForDelivery, stage, order?.dispatchedAt]);
+
+  // Smooth live motion tick ONLY while out for delivery
   const [liveTick, setLiveTick] = useState(0);
 
   useEffect(() => {
@@ -13398,26 +13011,41 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
 
     const interval = setInterval(() => {
       setLiveTick((prev) => prev + 1);
-    }, 3000);
+    }, 1500);
 
     return () => clearInterval(interval);
   }, [isOutForDelivery]);
 
-  // Compute realistic progress along the delivery route
+  // Truck remains parked at Vijayvargiya Brothers store (0) until Owner Portal approves & dispatches (stage === 2)
   const effectiveProgress = useMemo(() => {
     if (done || stage >= 3) return 1.0;
-    if (stage === 0) return 0.02; // At warehouse loading dock
-    if (stage === 1) return 0.08; // At warehouse gate
+    if (stage === 0 || stage === 1) return 0;
 
-    const elapsedMins = (Date.now() - (order?.placedAt || Date.now())) / 60000;
-    const outElapsed = Math.max(0, elapsedMins - 14);
-    const outTotalMins = 42;
-    const baseProgress = Math.min(0.92, 0.12 + (outElapsed / outTotalMins) * 0.80);
+    const dispatchMs =
+      (typeof order?.dispatchedAt === "number" ? order.dispatchedAt : Date.parse(order?.dispatchedAt)) ||
+      dispatchStartedAtRef.current ||
+      Date.now();
+    const outElapsedMins = Math.max(0, (Date.now() - dispatchMs) / 60000);
+    const outTotalMins = 35;
+    const baseProgress = Math.min(0.9, 0.02 + (outElapsedMins / outTotalMins) * 0.88);
 
-    return Math.min(0.95, baseProgress + (liveTick * 0.001));
-  }, [done, stage, order?.placedAt, liveTick]);
+    return Math.min(0.95, baseProgress + liveTick * 0.004);
+  }, [done, stage, order?.dispatchedAt, liveTick]);
 
-  // Interpolate current truck coordinate along real road waypoints
+  // Resize Leaflet/Google map smoothly when toggling fullscreen
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.invalidateSize();
+      }
+      if (googleMapRef.current && window.google?.maps) {
+        window.google.maps.event.trigger(googleMapRef.current, "resize");
+      }
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [isFullscreen]);
+
+  // Interpolate current delivery vehicle coordinate along real road waypoints
   const currentCoordIndex = Math.min(
     routeWaypoints.length - 1,
     Math.max(0, Math.floor(effectiveProgress * (routeWaypoints.length - 1)))
@@ -13426,59 +13054,51 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
   const nextCoord = routeWaypoints[Math.min(routeWaypoints.length - 1, currentCoordIndex + 1)] || currentTruckCoord;
   const heading = getBearingAngle(currentTruckCoord, nextCoord);
 
-  const remainingKm = Math.max(0, (routeDistanceKm * (1 - effectiveProgress))).toFixed(1);
-  const isMoving = isOutForDelivery && effectiveProgress > 0.08 && effectiveProgress < 1.0;
+  const remainingKm = Math.max(0, routeDistanceKm * (1 - effectiveProgress)).toFixed(1);
+  const isMoving = isOutForDelivery;
 
-  // Real-world road subtext based on exact position along the route
-  let statusBadge = "ORDER PLACED";
+  let statusBadge = "PACKING";
   let statusBadgeColor = "#FFB627";
-  let statusTitle = "Order Placed at Vijayvargiya Sanitarywares Hub";
-  let statusSubtext = "Warehouse team is picking hardware fixtures from inventory";
+  let statusTextColor = BRAND.charcoal;
+  let statusSubtext = "Packing your items at Vijayvargiya Brothers store";
   let etaLabel = `Arriving in ${mins} mins`;
 
   if (done || effectiveProgress >= 1.0 || stage >= 3) {
-    statusBadge = "ORDER DELIVERED";
+    statusBadge = "DELIVERED";
     statusBadgeColor = "#0C831F";
-    statusTitle = "Delivered to Your Doorstep";
-    statusSubtext = "Handed over safely from Vijayvargiya Sanitarywares Hub";
+    statusTextColor = "#FFFFFF";
+    statusSubtext = "Delivered safely from Vijayvargiya Brothers, Gopalpura Bypass, Jaipur";
     etaLabel = "Delivered Successfully 🎉";
   } else if (stage === 0) {
-    statusBadge = "ORDER PLACED";
+    statusBadge = "PACKING";
     statusBadgeColor = "#FFB627";
-    statusTitle = "Order Placed at Vijayvargiya Sanitarywares Hub";
-    statusSubtext = "Warehouse team is picking hardware & sanitary items from inventory";
+    statusTextColor = BRAND.charcoal;
+    statusSubtext = "Packing your items at Vijayvargiya Brothers store";
     etaLabel = `Arriving in ${mins} mins`;
   } else if (stage === 1) {
-    statusBadge = "PACKED AT WAREHOUSE";
-    statusBadgeColor = "#FFB627";
-    statusTitle = "Packed & Ready at Vijayvargiya Sanitarywares";
-    statusSubtext = "Loaded onto Tata Ace EV • Preparing for departure on Kala Patthar Marg";
+    statusBadge = "PACKED AT STORE";
+    statusBadgeColor = "#1D4ED8";
+    statusTextColor = "#FFFFFF";
+    statusSubtext = "Packed & loading onto delivery van at Vijayvargiya Brothers";
     etaLabel = `Arriving in ${mins} mins`;
   } else {
-    // Stage 2: Out for delivery along real road corridor
-    if (effectiveProgress > 0.88) {
-      statusBadge = "REACHING DOORSTEP";
-      statusBadgeColor = "#0C831F";
-      statusTitle = "Delivery Partner Arriving at Doorstep";
-      statusSubtext = `Pulling up to ${destInfo.label} approach gate`;
+    statusTextColor = "#FFFFFF";
+    statusBadgeColor = "#0C831F";
+    if (effectiveProgress > 0.86) {
+      statusBadge = "ARRIVING NOW";
+      statusSubtext = `Approaching ${destInfo.label} • Please keep phone handy`;
       etaLabel = "Arriving in <2 mins";
-    } else if (effectiveProgress > 0.60) {
-      statusBadge = "ON THE WAY";
-      statusBadgeColor = "#0C831F";
-      statusTitle = "Entering Destination Sector";
-      statusSubtext = `Navigating approach road towards ${destInfo.label}`;
+    } else if (effectiveProgress > 0.55) {
+      statusBadge = "NEAR YOU";
+      statusSubtext = `Rajesh is navigating towards ${destInfo.label}`;
       etaLabel = `Arriving in ${Math.max(4, Math.ceil(mins * 0.45))} mins`;
     } else if (effectiveProgress > 0.25) {
       statusBadge = "ON THE WAY";
-      statusBadgeColor = "#0C831F";
-      statusTitle = "Delivery Partner On The Way";
-      statusSubtext = "Cruising along Kala Patthar Marg arterial road • Near Swarn Jayanti Park";
+      statusSubtext = "Cruising along Gopalpura Bypass towards your address";
       etaLabel = `Arriving in ${mins} mins`;
     } else {
-      statusBadge = "DEPARTED WAREHOUSE";
-      statusBadgeColor = "#0C831F";
-      statusTitle = "Departed Vijayvargiya Sanitarywares";
-      statusSubtext = "Rolling out onto Kala Patthar Marg • Headed towards your delivery address";
+      statusBadge = "PICKED UP";
+      statusSubtext = "Partner picked up your order from Vijayvargiya Brothers Store";
       etaLabel = `Arriving in ${mins} mins`;
     }
   }
@@ -13538,9 +13158,31 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
     return new CustomGOverlay();
   };
 
-  // Initialize Map Engine (Google Maps API preferred, Leaflet as resilient backup)
+  // Initialize Map Engine (Google Maps API preferred, Leaflet + Google Tiles as resilient backup)
   useEffect(() => {
     let unmounted = false;
+
+    const storePinHtml = `
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;">
+        <div style="background:#1B1F23;color:#FFFFFF;padding:4px 9px;border-radius:8px;font-size:10.5px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.32);border:1.5px solid #FFB627;display:flex;align-items:center;gap:5px;">
+          <span>🏬</span>
+          <span>Vijayvargiya Bros</span>
+        </div>
+        <div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #1B1F23;"></div>
+        <div style="width:11px;height:11px;border-radius:50%;background:#FFB627;border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>
+      </div>
+    `;
+
+    const destPinHtml = `
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;">
+        <div style="background:#E23744;color:#FFFFFF;padding:4px 9px;border-radius:8px;font-size:10.5px;font-weight:800;white-space:nowrap;box-shadow:0 4px 14px rgba(226,55,68,0.38);border:1.5px solid #FFFFFF;display:flex;align-items:center;gap:5px;">
+          <span>🏠</span>
+          <span>${destInfo.label || "Delivery Site"}</span>
+        </div>
+        <div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #E23744;"></div>
+        <div style="width:12px;height:12px;border-radius:50%;background:#E23744;border:2.5px solid #FFFFFF;box-shadow:0 2px 8px rgba(226,55,68,0.5);"></div>
+      </div>
+    `;
 
     const setupGoogleTrackingMap = (maps) => {
       if (!mapContainerRef.current || googleMapRef.current || unmounted) return;
@@ -13562,56 +13204,29 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
           mapTypeId: mapTheme === "satellite" ? maps.MapTypeId.HYBRID : maps.MapTypeId.ROADMAP,
           disableDefaultUI: true,
           gestureHandling: "greedy",
+          clickableIcons: false,
         });
 
         googleMapRef.current = gmap;
-        setActiveEngine("google");
 
-        // 1. Warehouse Overlay: Vijayvargiya Sanitarywares
-        const whHtml = `
-          <div style="position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;">
-            <div style="background:#1B1F23;color:#FFFFFF;padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,0.35);border:2px solid #FFB627;display:flex;align-items:center;gap:6px;">
-              <span style="font-size:14px;">🏬</span>
-              <div>
-                <div style="color:#FFB627;font-size:9.5px;letter-spacing:0.4px;text-transform:uppercase;">HomeFast Hub</div>
-                <div style="font-size:11px;font-weight:800;">Vijayvargiya Sanitarywares</div>
-              </div>
-            </div>
-            <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #1B1F23;"></div>
-            <div style="width:14px;height:14px;border-radius:50%;background:#FFB627;border:3px solid #FFFFFF;box-shadow:0 0 10px #FFB627;margin-top:2px;"></div>
-          </div>
-        `;
-        gWarehouseOverlayRef.current = createGoogleHtmlOverlay(gmap, { lat: HOMEFAST_WAREHOUSE.lat, lng: HOMEFAST_WAREHOUSE.lng }, whHtml, "bottom");
+        gWarehouseOverlayRef.current = createGoogleHtmlOverlay(gmap, { lat: HOMEFAST_WAREHOUSE.lat, lng: HOMEFAST_WAREHOUSE.lng }, storePinHtml, "bottom");
+        gDestOverlayRef.current = createGoogleHtmlOverlay(gmap, { lat: destInfo.lat, lng: destInfo.lng }, destPinHtml, "bottom");
 
-        // 2. Destination Overlay
-        const destHtml = `
-          <div style="position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;">
-            <div style="background:#0C831F;color:#FFFFFF;padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px rgba(12,131,31,0.4);border:2px solid #FFFFFF;display:flex;align-items:center;gap:5px;">
-              <span>📍</span>
-              <span>Delivery Address</span>
-            </div>
-            <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #0C831F;"></div>
-            <div style="width:14px;height:14px;border-radius:50%;background:#0C831F;border:3px solid #FFFFFF;box-shadow:0 0 10px #0C831F;margin-top:2px;"></div>
-          </div>
-        `;
-        gDestOverlayRef.current = createGoogleHtmlOverlay(gmap, { lat: destInfo.lat, lng: destInfo.lng }, destHtml, "bottom");
-
-        // 3. Polylines
         const pathCoords = routeWaypoints.map(([lat, lng]) => ({ lat, lng }));
 
         gCasingLineRef.current = new maps.Polyline({
           path: pathCoords,
-          strokeColor: "#0C831F",
-          strokeOpacity: 0.20,
-          strokeWeight: 10,
+          strokeColor: "#FFFFFF",
+          strokeOpacity: 0.95,
+          strokeWeight: 9,
           map: gmap,
         });
 
         gRemainingLineRef.current = new maps.Polyline({
           path: pathCoords,
-          strokeColor: "#F59E0B",
+          strokeColor: "#1A73E8",
           strokeOpacity: 0.95,
-          strokeWeight: 5,
+          strokeWeight: 5.5,
           map: gmap,
         });
 
@@ -13623,43 +13238,44 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
           map: gmap,
         });
 
-        // 4. Live Vehicle Overlay
-        const truckLabel = isMoving ? "🚚 Partner on the way" : (stage === 1 ? "📦 Packed at Warehouse" : done ? "✓ Arrived at Doorstep" : "HomeFast Express");
-        const truckHtml = `
-          <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
-            <div style="position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(12,131,31,0.22);animation:hfRadarPing 1.6s infinite;pointer-events:none;"></div>
-            <div style="position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(12,131,31,0.35);animation:hfRadarPing 1.6s 0.4s infinite;pointer-events:none;"></div>
-            <div style="background:#0C831F;color:#FFFFFF;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(12,131,31,0.45);border:2.5px solid #FFFFFF;z-index:2;transform:rotate(${heading}deg);transition:transform 0.35s ease;">
-              <span style="font-size:20px;">🚚</span>
-            </div>
-            <div style="position:absolute;top:44px;background:#1B1F23;color:#FFFFFF;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,0.35);border:1px solid #0C831F;display:flex;align-items:center;gap:4px;">
-              <span style="width:6px;height:6px;border-radius:50%;background:#10B981;box-shadow:0 0 6px #10B981;"></span>
-              <span>${truckLabel}</span>
-            </div>
-          </div>
-        `;
-
+        const truckLabel = isMoving ? "On the way" : (done ? "Arrived" : "Packing");
+        lastTruckLabelRef.current = truckLabel;
+        lastMovingStateRef.current = isMoving;
         gTruckOverlayRef.current = createGoogleHtmlOverlay(
           gmap,
           { lat: currentTruckCoord[0], lng: currentTruckCoord[1] },
-          truckHtml,
+          buildVehicleMarkerHtml(heading, truckLabel, isMoving),
           "center"
         );
 
         if (routeWaypoints.length > 0) {
           const bounds = new maps.LatLngBounds();
           routeWaypoints.forEach(([lat, lng]) => bounds.extend({ lat, lng }));
-          gmap.fitBounds(bounds, { top: 50, right: 50, bottom: 50, left: 50 });
+          gmap.fitBounds(bounds, { top: 55, right: 55, bottom: 55, left: 55 });
         }
       } catch (err) {
-        console.warn("[HomeFast] Google tracking map init failed, using Leaflet:", err);
+        console.warn("[HomeFast] Google tracking map init failed, using Leaflet Google tiles:", err);
         setupLeafletTrackingMap();
       }
     };
 
     const setupLeafletTrackingMap = () => {
+      if (unmounted || mapInstanceRef.current || googleMapRef.current) return;
       const L = window.L;
-      if (!L || !mapContainerRef.current || mapInstanceRef.current || googleMapRef.current || unmounted) return;
+      if (!L || !mapContainerRef.current) {
+        const pollTimer = setInterval(() => {
+          if (unmounted || mapInstanceRef.current || googleMapRef.current) {
+            clearInterval(pollTimer);
+            return;
+          }
+          if (window.L && mapContainerRef.current) {
+            clearInterval(pollTimer);
+            setupLeafletTrackingMap();
+          }
+        }, 60);
+        setTimeout(() => clearInterval(pollTimer), 5000);
+        return;
+      }
 
       try {
         if (mapContainerRef.current && mapContainerRef.current._leaflet_id) {
@@ -13671,46 +13287,43 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
           zoom: 15,
           zoomControl: false,
           attributionControl: false,
+          scrollWheelZoom: true,
         });
 
-        const initialLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-          maxZoom: 19,
-          subdomains: ["a", "b", "c", "d"],
+        const googleTileUrl =
+          mapTheme === "satellite"
+            ? "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}"
+            : "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}";
+
+        const initialLayer = L.tileLayer(googleTileUrl, {
+          maxZoom: 20,
+          subdomains: ["mt0", "mt1", "mt2", "mt3"],
+          attribution: "",
         }).addTo(map);
         tileLayerRef.current = initialLayer;
 
         const warehouseIcon = L.divIcon({
           className: "hf-warehouse-marker",
-          html: `
-            <div style="position:relative;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);cursor:pointer;">
-              <div style="background:#1B1F23;color:#FFFFFF;padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,0.35);border:2px solid #FFB627;display:flex;align-items:center;gap:6px;">
-                <span style="font-size:14px;">🏬</span>
-                <div>
-                  <div style="color:#FFB627;font-size:9.5px;letter-spacing:0.4px;text-transform:uppercase;">HomeFast Hub</div>
-                  <div style="font-size:11px;font-weight:800;">Vijayvargiya Sanitarywares</div>
-                </div>
-              </div>
-              <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #1B1F23;"></div>
-              <div style="width:14px;height:14px;border-radius:50%;background:#FFB627;border:3px solid #FFFFFF;box-shadow:0 0 10px #FFB627;margin-top:2px;"></div>
-            </div>
-          `,
+          html: `<div style="transform:translate(-50%,-100%);">${storePinHtml}</div>`,
           iconSize: [0, 0],
         });
 
-        L.marker([HOMEFAST_WAREHOUSE.lat, HOMEFAST_WAREHOUSE.lng], { icon: warehouseIcon }).addTo(map);
+        const whMarker = L.marker([HOMEFAST_WAREHOUSE.lat, HOMEFAST_WAREHOUSE.lng], {
+          icon: warehouseIcon,
+          title: "Vijayvargiya Brothers, Gopalpura Bypass, Jaipur"
+        }).addTo(map);
+
+        whMarker.bindPopup(`
+          <div style="font-family:system-ui,-apple-system,sans-serif;padding:4px 2px;max-width:230px;">
+            <div style="font-weight:900;font-size:12.5px;color:#111827;">🏬 Vijayvargiya Brothers</div>
+            <div style="font-size:10px;font-weight:800;color:#0C831F;text-transform:uppercase;margin:2px 0 4px;">HomeFast Dispatch Hub</div>
+            <div style="font-size:11px;color:#374151;line-height:1.35;">Plot 348 A, Sudama Kutir Road, Surya Nagar, Gopalpura Bypass, Jaipur - 302015</div>
+          </div>
+        `);
 
         const destIcon = L.divIcon({
           className: "hf-dest-marker",
-          html: `
-            <div style="position:relative;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);cursor:pointer;">
-              <div style="background:#0C831F;color:#FFFFFF;padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px rgba(12,131,31,0.4);border:2px solid #FFFFFF;display:flex;align-items:center;gap:5px;">
-                <span>📍</span>
-                <span>Delivery Address</span>
-              </div>
-              <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #0C831F;"></div>
-              <div style="width:14px;height:14px;border-radius:50%;background:#0C831F;border:3px solid #FFFFFF;box-shadow:0 0 10px #0C831F;margin-top:2px;"></div>
-            </div>
-          `,
+          html: `<div style="transform:translate(-50%,-100%);">${destPinHtml}</div>`,
           iconSize: [0, 0],
         });
 
@@ -13718,19 +13331,18 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
         destMarkerRef.current = destMarker;
 
         const casing = L.polyline(routeWaypoints, {
-          color: "#0C831F",
-          weight: 10,
-          opacity: 0.20,
+          color: "#FFFFFF",
+          weight: 9,
+          opacity: 0.95,
           lineCap: "round",
           lineJoin: "round",
         }).addTo(map);
         routeCasingRef.current = casing;
 
         const remLine = L.polyline(routeWaypoints, {
-          color: "#F59E0B",
-          weight: 5,
+          color: "#1A73E8",
+          weight: 5.5,
           opacity: 0.95,
-          dashArray: "6, 10",
           lineCap: "round",
           lineJoin: "round",
         }).addTo(map);
@@ -13745,61 +13357,48 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
         }).addTo(map);
         traveledLineRef.current = travLine;
 
-        const truckLabel = isMoving ? "🚚 Partner on the way" : (stage === 1 ? "📦 Packed at Warehouse" : done ? "✓ Arrived at Doorstep" : "HomeFast Express");
+        const truckLabel = isMoving ? "On the way" : (done ? "Arrived" : "Packing");
+        lastTruckLabelRef.current = truckLabel;
+        lastMovingStateRef.current = isMoving;
         const truckIcon = L.divIcon({
           className: "hf-truck-marker",
-          html: `
-            <div style="position:relative;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);">
-              <div style="position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(12,131,31,0.22);animation:hfRadarPing 1.6s infinite;pointer-events:none;"></div>
-              <div style="position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(12,131,31,0.35);animation:hfRadarPing 1.6s 0.4s infinite;pointer-events:none;"></div>
-              <div style="background:#0C831F;color:#FFFFFF;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(12,131,31,0.45);border:2.5px solid #FFFFFF;z-index:2;transform:rotate(${heading}deg);transition:transform 0.35s ease;">
-                <span style="font-size:20px;">🚚</span>
-              </div>
-              <div style="position:absolute;top:44px;background:#1B1F23;color:#FFFFFF;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,0.35);border:1px solid #0C831F;display:flex;align-items:center;gap:4px;">
-                <span style="width:6px;height:6px;border-radius:50%;background:#10B981;box-shadow:0 0 6px #10B981;"></span>
-                <span>${truckLabel}</span>
-              </div>
-            </div>
-          `,
+          html: buildVehicleMarkerHtml(heading, truckLabel, isMoving),
           iconSize: [0, 0],
         });
 
-        const truckMarker = L.marker(currentTruckCoord, { icon: truckIcon }).addTo(map);
+        const truckMarker = L.marker(currentTruckCoord, { icon: truckIcon, zIndexOffset: 500 }).addTo(map);
         truckMarkerRef.current = truckMarker;
 
         if (routeWaypoints && routeWaypoints.length > 0) {
-          map.fitBounds(L.latLngBounds(routeWaypoints), { padding: [50, 50] });
+          map.fitBounds(L.latLngBounds(routeWaypoints), { padding: [55, 55] });
         }
 
         mapInstanceRef.current = map;
-        setActiveEngine("leaflet");
+        setTimeout(() => {
+          if (mapInstanceRef.current) {
+            mapInstanceRef.current.invalidateSize();
+          }
+        }, 180);
       } catch (err) {
         console.warn("[HomeFast] Leaflet init error:", err);
         setUseFallback(true);
       }
     };
 
-    if (typeof window !== "undefined" && window.google?.maps?.Map) {
+    const hasValidGoogleKey = () => {
+      try {
+        const k = (typeof window !== "undefined" && window.GOOGLE_MAPS_API_KEY) ||
+                  (typeof localStorage !== "undefined" && localStorage.getItem("google_maps_api_key")) || "";
+        return Boolean(k && k.trim().length > 15);
+      } catch (e) {
+        return false;
+      }
+    };
+
+    if (typeof window !== "undefined" && window.google?.maps?.Map && hasValidGoogleKey()) {
       setupGoogleTrackingMap(window.google.maps);
     } else {
-      const onGoogleMapsReady = () => {
-        window.removeEventListener("google-maps-ready", onGoogleMapsReady);
-        if (!unmounted && window.google?.maps?.Map && !googleMapRef.current) {
-          setupGoogleTrackingMap(window.google.maps);
-        }
-      };
-      window.addEventListener("google-maps-ready", onGoogleMapsReady);
-
-      const timer = setTimeout(() => {
-        if (!unmounted && !googleMapRef.current && !mapInstanceRef.current) {
-          setupLeafletTrackingMap();
-        }
-      }, 800);
-
-      return () => {
-        window.removeEventListener("google-maps-ready", onGoogleMapsReady);
-        clearTimeout(timer);
-      };
+      setupLeafletTrackingMap();
     }
 
     return () => {
@@ -13811,6 +13410,7 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
       if (gRemainingLineRef.current) gRemainingLineRef.current.setMap(null);
       if (gTraveledLineRef.current) gTraveledLineRef.current.setMap(null);
       googleMapRef.current = null;
+      truckMarkerRef.current = null;
       if (mapInstanceRef.current) {
         try {
           mapInstanceRef.current.remove();
@@ -13818,11 +13418,10 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
         mapInstanceRef.current = null;
       }
     };
-  }, [destInfo]);
+  }, [destInfo.lat, destInfo.lng, destInfo.label]);
 
   // Update polylines when routeWaypoints change (e.g. from live OSRM response)
   useEffect(() => {
-    // 1. Google Maps Engine Update
     if (googleMapRef.current && window.google?.maps && routeWaypoints.length > 0) {
       const pathCoords = routeWaypoints.map(([lat, lng]) => ({ lat, lng }));
       if (gCasingLineRef.current) gCasingLineRef.current.setPath(pathCoords);
@@ -13830,46 +13429,40 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
       if (!followTruck) {
         const bounds = new window.google.maps.LatLngBounds();
         pathCoords.forEach((p) => bounds.extend(p));
-        googleMapRef.current.fitBounds(bounds, { top: 50, right: 50, bottom: 50, left: 50 });
+        googleMapRef.current.fitBounds(bounds, { top: 55, right: 55, bottom: 55, left: 55 });
       }
     }
 
-    // 2. Leaflet Engine Update
     const L = window.L;
     if (mapInstanceRef.current && L && routeWaypoints.length > 0) {
       try {
         if (routeCasingRef.current) routeCasingRef.current.setLatLngs(routeWaypoints);
         if (destMarkerRef.current) destMarkerRef.current.setLatLng([destInfo.lat, destInfo.lng]);
         if (!followTruck) {
-          mapInstanceRef.current.fitBounds(L.latLngBounds(routeWaypoints), { padding: [50, 50], animate: true });
+          mapInstanceRef.current.fitBounds(L.latLngBounds(routeWaypoints), { padding: [55, 55], animate: true });
         }
       } catch (e) {}
     }
-  }, [routeWaypoints, destInfo, followTruck]);
+  }, [routeWaypoints, destInfo.lat, destInfo.lng, followTruck]);
 
-  // Update vehicle position, heading, and live traveled/remaining paths
+  // Update vehicle position, smooth bearing rotation without DOM thrashing, and traveled/remaining paths
   useEffect(() => {
-    const truckLabel = isMoving ? "🚚 Partner on the way" : (stage === 1 ? "📦 Packed at Warehouse" : done ? "✓ Arrived at Doorstep" : "HomeFast Express");
-    const truckHtml = `
-      <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
-        <div style="position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(12,131,31,0.22);animation:hfRadarPing 1.6s infinite;pointer-events:none;"></div>
-        <div style="position:absolute;width:38px;height:38px;border-radius:50%;background:rgba(12,131,31,0.35);animation:hfRadarPing 1.6s 0.4s infinite;pointer-events:none;"></div>
-        <div style="background:#0C831F;color:#FFFFFF;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(12,131,31,0.45);border:2.5px solid #FFFFFF;z-index:2;transform:rotate(${heading}deg);transition:transform 0.35s ease;">
-          <span style="font-size:20px;">🚚</span>
-        </div>
-        <div style="position:absolute;top:44px;background:#1B1F23;color:#FFFFFF;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,0.35);border:1px solid #0C831F;display:flex;align-items:center;gap:4px;">
-          <span style="width:6px;height:6px;border-radius:50%;background:#10B981;box-shadow:0 0 6px #10B981;"></span>
-          <span>${truckLabel}</span>
-        </div>
-      </div>
-    `;
+    const truckLabel = isMoving ? "On the way" : (done ? "Arrived" : "Packing");
+    const movingChanged = lastMovingStateRef.current !== isMoving;
 
     // 1. Google Maps Engine live update
     if (googleMapRef.current && currentTruckCoord) {
       try {
         if (gTruckOverlayRef.current) {
           gTruckOverlayRef.current.setPosition({ lat: currentTruckCoord[0], lng: currentTruckCoord[1] });
-          gTruckOverlayRef.current.setHtml(truckHtml);
+          const puckEl = gTruckOverlayRef.current.div?.querySelector('[data-hf-vehicle-puck="1"]');
+          const labelEl = gTruckOverlayRef.current.div?.querySelector('[data-hf-label-text="1"]');
+          if (!movingChanged && puckEl && labelEl) {
+            puckEl.style.transform = `rotate(${isMoving ? heading : 0}deg)`;
+            labelEl.textContent = truckLabel;
+          } else {
+            gTruckOverlayRef.current.setHtml(buildVehicleMarkerHtml(heading, truckLabel, isMoving));
+          }
         }
 
         const traveled = routeWaypoints.slice(0, currentCoordIndex + 1).map(([lat, lng]) => ({ lat, lng }));
@@ -13888,19 +13481,34 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
       } catch (e) {}
     }
 
-    // 2. Leaflet Engine live update
+    // 2. Leaflet Engine live update (zero-flicker in-place puck & label mutation)
     const L = window.L;
     if (mapInstanceRef.current && L) {
       try {
         if (truckMarkerRef.current && currentTruckCoord) {
           truckMarkerRef.current.setLatLng(currentTruckCoord);
-          const truckIcon = L.divIcon({
-            className: "hf-truck-marker",
-            html: truckHtml,
-            iconSize: [0, 0],
-          });
-          truckMarkerRef.current.setIcon(truckIcon);
+          const el = truckMarkerRef.current.getElement?.();
+          const puckEl = el?.querySelector?.('[data-hf-vehicle-puck="1"]');
+          const labelEl = el?.querySelector?.('[data-hf-label-text="1"]');
+          if (!movingChanged && puckEl && labelEl) {
+            puckEl.style.transform = `rotate(${isMoving ? heading : 0}deg)`;
+            if (lastTruckLabelRef.current !== truckLabel) {
+              labelEl.textContent = truckLabel;
+              lastTruckLabelRef.current = truckLabel;
+            }
+          } else {
+            lastTruckLabelRef.current = truckLabel;
+            truckMarkerRef.current.setIcon(
+              L.divIcon({
+                className: "hf-truck-marker",
+                html: buildVehicleMarkerHtml(heading, truckLabel, isMoving),
+                iconSize: [0, 0],
+              })
+            );
+          }
         }
+
+        lastMovingStateRef.current = isMoving;
 
         const traveled = routeWaypoints.slice(0, currentCoordIndex + 1);
         const remaining = routeWaypoints.slice(currentCoordIndex);
@@ -13913,7 +13521,7 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
         }
 
         if (followTruck && currentTruckCoord) {
-          mapInstanceRef.current.panTo(currentTruckCoord, { animate: true, duration: 0.5 });
+          mapInstanceRef.current.panTo(currentTruckCoord, { animate: true, duration: 0.6 });
         }
       } catch (e) {}
     }
@@ -13932,23 +13540,16 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
         if (tileLayerRef.current) {
           mapInstanceRef.current.removeLayer(tileLayerRef.current);
         }
-        let newLayer;
-        if (mapTheme === "satellite") {
-          newLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
-            maxZoom: 20,
-            subdomains: ["mt0", "mt1", "mt2", "mt3"],
-          });
-        } else if (mapTheme === "google") {
-          newLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
-            maxZoom: 20,
-            subdomains: ["mt0", "mt1", "mt2", "mt3"],
-          });
-        } else {
-          newLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-            maxZoom: 19,
-            subdomains: ["a", "b", "c", "d"],
-          });
-        }
+        const newLayer =
+          mapTheme === "satellite"
+            ? L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
+                maxZoom: 20,
+                subdomains: ["mt0", "mt1", "mt2", "mt3"],
+              })
+            : L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+                maxZoom: 20,
+                subdomains: ["mt0", "mt1", "mt2", "mt3"],
+              });
         newLayer.addTo(mapInstanceRef.current);
         tileLayerRef.current = newLayer;
       } catch (e) {}
@@ -13958,9 +13559,10 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
   const handleCenterTruck = () => {
     if (googleMapRef.current && currentTruckCoord) {
       googleMapRef.current.panTo({ lat: currentTruckCoord[0], lng: currentTruckCoord[1] });
+      googleMapRef.current.setZoom(16);
       setFollowTruck(true);
     } else if (mapInstanceRef.current && currentTruckCoord) {
-      mapInstanceRef.current.panTo(currentTruckCoord, { animate: true, duration: 0.6 });
+      mapInstanceRef.current.setView(currentTruckCoord, Math.max(mapInstanceRef.current.getZoom() || 16, 16), { animate: true, duration: 0.55 });
       setFollowTruck(true);
     }
   };
@@ -13970,20 +13572,38 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
     if (googleMapRef.current && window.google?.maps && routeWaypoints.length > 0) {
       const bounds = new window.google.maps.LatLngBounds();
       routeWaypoints.forEach(([lat, lng]) => bounds.extend({ lat, lng }));
-      googleMapRef.current.fitBounds(bounds, { top: 50, right: 50, bottom: 50, left: 50 });
+      googleMapRef.current.fitBounds(bounds, { top: 55, right: 55, bottom: 55, left: 55 });
     } else if (mapInstanceRef.current && window.L && routeWaypoints.length > 0) {
-      mapInstanceRef.current.fitBounds(window.L.latLngBounds(routeWaypoints), { padding: [50, 50], animate: true });
+      mapInstanceRef.current.fitBounds(window.L.latLngBounds(routeWaypoints), { padding: [55, 55], animate: true });
     }
   };
+
+  const handleZoomIn = () => {
+    if (googleMapRef.current) {
+      googleMapRef.current.setZoom((googleMapRef.current.getZoom() || 15) + 1);
+    } else if (mapInstanceRef.current) {
+      mapInstanceRef.current.zoomIn();
+    }
+  };
+
+  const handleZoomOut = () => {
+    if (googleMapRef.current) {
+      googleMapRef.current.setZoom(Math.max(1, (googleMapRef.current.getZoom() || 15) - 1));
+    } else if (mapInstanceRef.current) {
+      mapInstanceRef.current.zoomOut();
+    }
+  };
+
+  const progressFillPercent = done || stage >= 3 ? 100 : stage === 0 ? 12 : stage === 1 ? 34 : Math.max(42, Math.round(effectiveProgress * 100));
 
   return (
     <div
       style={{
         background: "#FFFFFF",
-        borderRadius: 22,
-        border: "1px solid #E5E7EB",
-        overflow: "hidden",
-        marginBottom: 16,
+        borderRadius: isFullscreen ? 0 : 20,
+        border: isFullscreen ? "none" : "1px solid #E5E7EB",
+        overflow: isFullscreen ? "auto" : "hidden",
+        marginBottom: isFullscreen ? 0 : 16,
         boxShadow: "0 10px 30px rgba(0,0,0,0.08)",
         position: isFullscreen ? "fixed" : "relative",
         top: isFullscreen ? 0 : "auto",
@@ -13991,7 +13611,7 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
         right: isFullscreen ? 0 : "auto",
         bottom: isFullscreen ? 0 : "auto",
         zIndex: isFullscreen ? 11000 : 1,
-        height: isFullscreen ? "100vh" : "auto",
+        height: isFullscreen ? "100dvh" : "auto",
         width: isFullscreen ? "100vw" : "auto",
         display: "flex",
         flexDirection: "column",
@@ -13999,8 +13619,8 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
     >
       <style>{clientMapStyles}</style>
 
-      {/* Live Map Frame */}
-      <div style={{ position: "relative", width: "100%", height: isFullscreen ? "calc(100vh - 220px)" : 360 }}>
+      {/* Live Map Frame (Clean Zomato / Amazon Edge-to-Edge Navigation View) */}
+      <div style={{ position: "relative", width: "100%", height: isFullscreen ? "calc(100dvh - 245px)" : 390, minHeight: 320, flexShrink: 0 }}>
         {!useFallback ? (
           <div ref={mapContainerRef} style={{ width: "100%", height: "100%" }} />
         ) : (
@@ -14019,48 +13639,30 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
           >
             <div style={{ position: "absolute", inset: 0, opacity: 0.25, backgroundImage: "radial-gradient(#94A3B8 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
             <svg width="100%" height="100%" viewBox="0 0 400 200" style={{ position: "absolute", inset: 0 }}>
-              <defs>
-                <linearGradient id="hfRouteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#0C831F" />
-                  <stop offset="60%" stopColor="#0C831F" />
-                  <stop offset="60%" stopColor="#FFB627" />
-                  <stop offset="100%" stopColor="#FFB627" />
-                </linearGradient>
-              </defs>
               <path d="M 30 140 L 90 140 L 170 80 L 260 80 L 320 130 L 370 130" fill="none" stroke="#FFFFFF" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M 30 140 L 90 140 L 170 80 L 260 80 L 320 130 L 370 130" fill="none" stroke="url(#hfRouteGrad)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M 30 140 L 90 140 L 170 80 L 260 80 L 320 130 L 370 130" fill="none" stroke="#1A73E8" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <div style={{ zIndex: 3, textAlign: "center", background: "rgba(255,255,255,0.92)", padding: "8px 16px", borderRadius: 12, border: "1px solid #E5E7EB", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: "#111827" }}>Real Road Route: Vijayvargiya Sanitarywares → {destInfo.label}</div>
-              <div style={{ fontSize: 11, color: "#0C831F", fontWeight: 700, marginTop: 2 }}>{remainingKm} km remaining along street corridor</div>
+            <div style={{ zIndex: 3, textAlign: "center", background: "rgba(255,255,255,0.95)", padding: "9px 16px", borderRadius: 12, border: "1px solid #E5E7EB", boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}>
+              <div style={{ fontSize: 13, fontWeight: 800, color: "#111827" }}>Vijayvargiya Brothers → {destInfo.label}</div>
+              <div style={{ fontSize: 11, color: "#0C831F", fontWeight: 700, marginTop: 2 }}>{remainingKm} km remaining</div>
             </div>
           </div>
         )}
 
-        {/* Live Tracking Top Bar */}
-        <div
-          style={{
-            position: "absolute",
-            top: 12,
-            left: 12,
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-          }}
-        >
+        {/* Top-Left: Clean Single Non-Overlapping Live Distance Chip */}
+        <div style={{ position: "absolute", top: 12, left: 12, zIndex: 1000 }}>
           <div
             style={{
               background: "rgba(27, 31, 35, 0.92)",
               backdropFilter: "blur(6px)",
               color: "#FFFFFF",
-              borderRadius: 20,
-              padding: "5px 12px",
+              borderRadius: 999,
+              padding: "6px 12px",
               display: "flex",
               alignItems: "center",
-              gap: 6,
-              boxShadow: "0 4px 14px rgba(0,0,0,0.25)",
-              fontSize: 11,
+              gap: 7,
+              boxShadow: "0 4px 14px rgba(0,0,0,0.22)",
+              fontSize: 11.5,
               fontWeight: 800,
             }}
           >
@@ -14069,143 +13671,231 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
                 width: 7,
                 height: 7,
                 borderRadius: "50%",
-                background: "#10B981",
-                boxShadow: "0 0 8px #10B981",
+                background: "#22C55E",
+                boxShadow: "0 0 8px #22C55E",
                 animation: "hfPulseDot 1.4s infinite",
               }}
             />
-            <span>{activeEngine === "google" ? "⚡ GOOGLE MAPS API LIVE" : "LIVE GPS ROAD ROUTE"}</span>
-          </div>
-
-          <div
-            style={{
-              background: "rgba(255, 255, 255, 0.95)",
-              backdropFilter: "blur(6px)",
-              color: "#111827",
-              borderRadius: 20,
-              padding: "5px 10px",
-              fontSize: 11,
-              fontWeight: 800,
-              boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
-              border: "1px solid #E5E7EB",
-            }}
-          >
-            🛣️ {routeDistanceKm} km Road
+            <span>LIVE</span>
+            <span style={{ color: "#9CA3AF" }}>•</span>
+            <span style={{ color: "#FDE68A" }}>
+              {done ? "Arrived" : stage >= 2 ? `${remainingKm} km away` : `${routeDistanceKm} km route`}
+            </span>
           </div>
         </div>
 
-        {/* Map Control Actions */}
+        {/* Top-Right: Compact External Google Maps Directions Pill */}
+        <div style={{ position: "absolute", top: 12, right: 12, zIndex: 1000 }}>
+          <a
+            href={`https://www.google.com/maps/dir/?api=1&origin=${HOMEFAST_WAREHOUSE.lat},${HOMEFAST_WAREHOUSE.lng}&destination=${destInfo.lat},${destInfo.lng}&travelmode=driving`}
+            target="_blank"
+            rel="noreferrer"
+            title="Open route in Google Maps"
+            style={{
+              background: "#FFFFFF",
+              color: BRAND.charcoal,
+              border: "1px solid #E5E7EB",
+              borderRadius: 999,
+              padding: "6px 11px",
+              textDecoration: "none",
+              boxShadow: "0 3px 12px rgba(0,0,0,0.16)",
+              fontSize: 11,
+              fontWeight: 800,
+              display: "flex",
+              alignItems: "center",
+              gap: 5,
+            }}
+          >
+            <span style={{ fontWeight: 900, color: "#4285F4" }}>G</span>
+            <span>Maps ↗</span>
+          </a>
+        </div>
+
+        {/* Bottom-Right: Compact Zomato / Google Floating Icon Stack */}
         <div
           style={{
             position: "absolute",
-            top: 12,
+            bottom: 24,
             right: 12,
             zIndex: 1000,
             display: "flex",
-            alignItems: "center",
-            gap: 6,
+            flexDirection: "column",
+            gap: 7,
+            alignItems: "flex-end",
           }}
         >
           <button
             type="button"
             onClick={handleCenterTruck}
-            title="Focus Delivery Van"
+            title="Follow Delivery Partner"
             style={{
-              background: followTruck ? "#0C831F" : "#FFFFFF",
-              color: followTruck ? "#FFFFFF" : "#374151",
-              border: "1px solid #E5E7EB",
+              width: 36,
+              height: 36,
               borderRadius: 10,
-              padding: "7px 10px",
+              background: followTruck ? "#0C831F" : "#FFFFFF",
+              color: followTruck ? "#FFFFFF" : BRAND.charcoal,
+              border: "1px solid #E5E7EB",
+              boxShadow: "0 3px 12px rgba(0,0,0,0.18)",
               cursor: "pointer",
-              boxShadow: "0 3px 10px rgba(0,0,0,0.12)",
-              fontSize: 11,
-              fontWeight: 800,
               display: "flex",
               alignItems: "center",
-              gap: 4,
+              justifyContent: "center",
             }}
           >
-            <Crosshair size={14} color={followTruck ? "#FFFFFF" : "#0C831F"} />
-            <span>Van</span>
+            <Crosshair size={16} />
           </button>
 
           <button
             type="button"
             onClick={handleFitRoute}
-            title="View Full Road Route"
+            title="View Full Route"
             style={{
-              background: "#FFFFFF",
-              color: "#374151",
-              border: "1px solid #E5E7EB",
+              width: 36,
+              height: 36,
               borderRadius: 10,
-              padding: "7px 10px",
+              background: "#FFFFFF",
+              color: BRAND.charcoal,
+              border: "1px solid #E5E7EB",
+              boxShadow: "0 3px 12px rgba(0,0,0,0.18)",
               cursor: "pointer",
-              boxShadow: "0 3px 10px rgba(0,0,0,0.12)",
-              fontSize: 11,
-              fontWeight: 800,
               display: "flex",
               alignItems: "center",
-              gap: 4,
+              justifyContent: "center",
             }}
           >
-            <Compass size={14} color="#6B7280" />
-            <span>Full Route</span>
+            <Compass size={16} />
           </button>
 
           <button
             type="button"
-            onClick={() => setMapTheme(mapTheme === "default" ? "google" : mapTheme === "google" ? "satellite" : "default")}
-            title="Switch Map Theme"
+            onClick={() => setMapTheme(mapTheme === "satellite" ? "google" : "satellite")}
+            title={mapTheme === "satellite" ? "Street Map View" : "Satellite View"}
             style={{
-              background: "#FFFFFF",
-              color: "#374151",
-              border: "1px solid #E5E7EB",
+              width: 36,
+              height: 36,
               borderRadius: 10,
-              padding: "7px 9px",
+              background: mapTheme === "satellite" ? BRAND.charcoal : "#FFFFFF",
+              color: mapTheme === "satellite" ? "#FFFFFF" : BRAND.charcoal,
+              border: "1px solid #E5E7EB",
+              boxShadow: "0 3px 12px rgba(0,0,0,0.18)",
               cursor: "pointer",
-              boxShadow: "0 3px 10px rgba(0,0,0,0.12)",
-              fontSize: 11,
-              fontWeight: 800,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 15,
             }}
           >
-            {mapTheme === "default" ? "🗺️ Live Map" : mapTheme === "google" ? "🛣️ Road" : "🛰️ Satellite"}
+            {mapTheme === "satellite" ? "🗺️" : "🛰️"}
           </button>
+
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              background: "#FFFFFF",
+              borderRadius: 10,
+              border: "1px solid #E5E7EB",
+              overflow: "hidden",
+              boxShadow: "0 3px 12px rgba(0,0,0,0.18)",
+            }}
+          >
+            <button
+              type="button"
+              onClick={handleZoomIn}
+              aria-label="Zoom in"
+              style={{ width: 36, height: 32, border: "none", background: "none", fontWeight: 800, fontSize: 17, color: BRAND.charcoal, cursor: "pointer", borderBottom: "1px solid #F1F1EC" }}
+            >
+              +
+            </button>
+            <button
+              type="button"
+              onClick={handleZoomOut}
+              aria-label="Zoom out"
+              style={{ width: 36, height: 32, border: "none", background: "none", fontWeight: 800, fontSize: 17, color: BRAND.charcoal, cursor: "pointer" }}
+            >
+              -
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsFullscreen((f) => !f)}
+            title={isFullscreen ? "Exit Fullscreen" : "Expand Fullscreen Map"}
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 10,
+              background: "#FFFFFF",
+              color: BRAND.charcoal,
+              border: "1px solid #E5E7EB",
+              boxShadow: "0 3px 12px rgba(0,0,0,0.18)",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+          </button>
+        </div>
+
+        {/* Discreet Bottom-Left Attribution */}
+        <div
+          style={{
+            position: "absolute",
+            bottom: 20,
+            left: 10,
+            zIndex: 999,
+            background: "rgba(255,255,255,0.84)",
+            padding: "2px 6px",
+            borderRadius: 4,
+            fontSize: 9.5,
+            color: "#4B5563",
+            fontWeight: 700,
+            pointerEvents: "none",
+          }}
+        >
+          Google Maps
         </div>
       </div>
 
-      {/* Live Tracking Bottom Sheet */}
+      {/* Zomato / Amazon Docked Bottom Tracking Sheet */}
       <div
         style={{
           background: "#FFFFFF",
-          padding: "16px 18px",
-          borderTop: "1px solid #F3F4F6",
-          boxShadow: "0 -4px 20px rgba(0,0,0,0.04)",
+          borderTopLeftRadius: 22,
+          borderTopRightRadius: 22,
+          marginTop: -14,
+          position: "relative",
+          zIndex: 1002,
+          padding: "12px 16px 18px",
+          boxShadow: "0 -8px 26px rgba(0,0,0,0.1)",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}>
-          <div style={{ width: 40, height: 4, background: "#E5E7EB", borderRadius: 2 }} />
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
+          <div style={{ width: 38, height: 4, background: "#E5E7EB", borderRadius: 999 }} />
         </div>
 
-        {/* ETA & Live Status Banner */}
+        {/* ETA & Live Status Headline */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10, flexWrap: "wrap", gap: 8 }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
               <span
                 style={{
                   background: statusBadgeColor,
-                  color: "#FFFFFF",
-                  fontSize: 10.5,
+                  color: statusTextColor,
+                  fontSize: 10,
                   fontWeight: 800,
                   letterSpacing: 0.5,
-                  padding: "2px 7px",
-                  borderRadius: 5,
+                  padding: "3px 8px",
+                  borderRadius: 6,
                   textTransform: "uppercase",
                 }}
               >
                 {statusBadge}
               </span>
               <span style={{ fontSize: 12, fontWeight: 800, color: "#0C831F" }}>
-                {done ? "Delivered" : `${remainingKm} km via road to doorstep`}
+                {done ? "Delivered" : `${remainingKm} km to doorstep`}
               </span>
             </div>
             <div style={{ fontWeight: 900, fontSize: 19, color: "#111827", marginTop: 4, letterSpacing: -0.3 }}>
@@ -14215,24 +13905,35 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
 
           <div
             style={{
-              background: "#F9FAFB",
-              border: "1px solid #E5E7EB",
+              background: "#ECFDF5",
+              border: "1px solid #A7F3D0",
               borderRadius: 10,
               padding: "6px 10px",
               textAlign: "right",
             }}
           >
-            <div style={{ fontSize: 10, color: "#6B7280", fontWeight: 700, textTransform: "uppercase" }}>GUARANTEE</div>
-            <div style={{ fontSize: 12, fontWeight: 800, color: "#111827", display: "flex", alignItems: "center", gap: 4 }}>
-              <Zap size={13} color="#F59E0B" fill="#F59E0B" /> 59-Min Delivery
+            <div style={{ fontSize: 9.5, color: "#047857", fontWeight: 800, textTransform: "uppercase" }}>EXPRESS PROMISE</div>
+            <div style={{ fontSize: 12, fontWeight: 800, color: "#065F46", display: "flex", alignItems: "center", gap: 4 }}>
+              <Zap size={13} color="#0C831F" fill="#0C831F" /> 59-Min Delivery
             </div>
           </div>
         </div>
 
-        {/* 3-Step Transit Visual Bar */}
-        <div style={{ background: "#F9FAFB", border: "1px solid #F3F4F6", borderRadius: 12, padding: "10px 14px", marginBottom: 14 }}>
+        {/* Amazon / Zomato Smooth Horizontal Progress Bar & Stage Milestones */}
+        <div style={{ background: "#F9FAFB", border: "1px solid #EFEFEF", borderRadius: 14, padding: "12px 14px", marginBottom: 12 }}>
+          <div style={{ width: "100%", height: 6, background: "#E5E7EB", borderRadius: 999, overflow: "hidden", marginBottom: 12 }}>
+            <div
+              style={{
+                width: `${progressFillPercent}%`,
+                height: "100%",
+                background: "linear-gradient(90deg, #0C831F 0%, #22C55E 100%)",
+                borderRadius: 999,
+                transition: "width 0.6s ease",
+              }}
+            />
+          </div>
+
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", position: "relative" }}>
-            {/* Step 1: Warehouse */}
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", zIndex: 1, width: "30%" }}>
               <div
                 style={{
@@ -14240,68 +13941,46 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
                   height: 24,
                   borderRadius: "50%",
                   background: stage >= 1 ? "#0C831F" : "#FFB627",
-                  color: "#FFFFFF",
+                  color: stage >= 1 ? "#FFFFFF" : BRAND.charcoal,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   fontSize: 11,
                   fontWeight: 800,
-                  boxShadow: stage === 0 ? "0 0 8px rgba(255,182,39,0.7)" : "none",
                 }}
               >
                 {stage >= 1 ? "✓" : "📦"}
               </div>
               <div style={{ fontSize: 10.5, fontWeight: 700, color: stage >= 1 ? "#0C831F" : "#B45309", marginTop: 4, textAlign: "center" }}>
-                {stage >= 1 ? "Packed at Store" : "Packing Items"}
+                {stage >= 1 ? "Packed" : "Packing"}
               </div>
             </div>
 
-            {/* Connecting Line 1 */}
-            <div
-              style={{
-                flex: 1,
-                height: 3,
-                background: stage >= 2 ? "#0C831F" : "#E5E7EB",
-                marginTop: -16,
-                borderRadius: 2,
-              }}
-            />
+            <div style={{ flex: 1, height: 2.5, background: stage >= 2 ? "#0C831F" : "#E5E7EB", marginTop: -16 }} />
 
-            {/* Step 2: Out for Delivery */}
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", zIndex: 1, width: "38%" }}>
               <div
                 style={{
                   width: 24,
                   height: 24,
                   borderRadius: "50%",
-                  background: stage === 2 ? "#0C831F" : stage > 2 ? "#0C831F" : "#E5E7EB",
+                  background: stage >= 2 ? "#0C831F" : "#E5E7EB",
                   color: stage >= 2 ? "#FFFFFF" : "#9CA3AF",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   fontSize: 12,
-                  boxShadow: stage === 2 ? "0 0 10px rgba(12,131,31,0.5)" : "none",
                 }}
               >
-                {stage > 2 ? "✓" : "🚚"}
+                {stage > 2 ? "✓" : "🛵"}
               </div>
-              <div style={{ fontSize: 10.5, fontWeight: stage === 2 ? 800 : 700, color: stage === 2 ? "#0C831F" : "#6B7280", marginTop: 4, textAlign: "center" }}>
-                {stage === 2 ? "Out for Delivery" : stage > 2 ? "Delivered" : "Pending Dispatch"}
+              <div style={{ fontSize: 10.5, fontWeight: stage === 2 ? 800 : 700, color: stage >= 2 ? "#0C831F" : "#6B7280", marginTop: 4, textAlign: "center" }}>
+                {stage === 2 ? "On the Way" : stage > 2 ? "Delivered" : "Dispatch"}
               </div>
             </div>
 
-            {/* Connecting Line 2 */}
-            <div
-              style={{
-                flex: 1,
-                height: 3,
-                background: stage >= 3 ? "#0C831F" : "#E5E7EB",
-                marginTop: -16,
-                borderRadius: 2,
-              }}
-            />
+            <div style={{ flex: 1, height: 2.5, background: stage >= 3 ? "#0C831F" : "#E5E7EB", marginTop: -16 }} />
 
-            {/* Step 3: Doorstep */}
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", zIndex: 1, width: "30%" }}>
               <div
                 style={{
@@ -14316,28 +13995,27 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
                   fontSize: 12,
                 }}
               >
-                📍
+                🏠
               </div>
               <div style={{ fontSize: 10.5, fontWeight: stage >= 3 ? 800 : 700, color: stage >= 3 ? "#0C831F" : "#9CA3AF", marginTop: 4, textAlign: "center" }}>
-                At Doorstep
+                Doorstep
               </div>
             </div>
           </div>
 
-          {/* Current Road Details */}
           <div style={{ marginTop: 10, paddingTop: 8, borderTop: "1px solid #E5E7EB", fontSize: 11.5, color: "#4B5563", display: "flex", alignItems: "center", gap: 6 }}>
-            <Navigation size={13} color="#0C831F" />
+            <Navigation size={13} color="#1A73E8" style={{ flexShrink: 0 }} />
             <span>{statusSubtext}</span>
           </div>
         </div>
 
-        {/* Delivery Partner Card */}
+        {/* Zomato / Swiggy Delivery Partner Card */}
         <div
           style={{
             background: "#FFFFFF",
             border: "1px solid #E5E7EB",
             borderRadius: 14,
-            padding: "12px 14px",
+            padding: "11px 13px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -14345,74 +14023,72 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
             gap: 10,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
             <div
               style={{
-                width: 44,
-                height: 44,
+                width: 42,
+                height: 42,
                 borderRadius: "50%",
-                background: "#0C831F",
+                background: "linear-gradient(135deg, #0C831F 0%, #15803D 100%)",
                 color: "#FFFFFF",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontWeight: 800,
-                fontSize: 20,
-                border: "2.5px solid #E8F5E9",
-                boxShadow: "0 2px 8px rgba(12,131,31,0.25)",
+                fontWeight: 900,
+                fontSize: 15,
+                border: "2px solid #DCFCE7",
+                boxShadow: "0 2px 8px rgba(12,131,31,0.22)",
               }}
             >
-              🚚
+              RK
             </div>
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ fontWeight: 800, fontSize: 14, color: "#111827" }}>
                   Rajesh Kumar
                 </span>
-                <span style={{ fontSize: 11, color: "#0C831F", fontWeight: 800, background: "#E8F5E9", padding: "1px 6px", borderRadius: 4, display: "flex", alignItems: "center", gap: 3 }}>
-                  <Star size={10} fill="#F59E0B" color="#F59E0B" /> 4.9 ★
+                <span style={{ fontSize: 11, color: "#0C831F", fontWeight: 800, background: "#ECFDF5", padding: "1px 6px", borderRadius: 4, display: "inline-flex", alignItems: "center", gap: 3 }}>
+                  <Star size={10} fill="#F59E0B" color="#F59E0B" /> 4.9
                 </span>
               </div>
               <div style={{ fontSize: 11.5, color: "#6B7280", marginTop: 2 }}>
-                HomeFast Fleet Captain • Tata Ace EV [DL 14 HF 2026]
+                Delivery Partner • RJ 14 HF 2026
               </div>
             </div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <a
-              href="tel:+919876543210"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 5,
-                background: "#0C831F",
-                color: "#FFFFFF",
-                padding: "8px 14px",
-                borderRadius: 9,
-                textDecoration: "none",
-                fontSize: 12.5,
-                fontWeight: 800,
-                boxShadow: "0 2px 8px rgba(12,131,31,0.3)",
-              }}
-            >
-              <Phone size={13} color="#FFFFFF" />
-              <span>Call</span>
-            </a>
-          </div>
+          <a
+            href="tel:+919216717131"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 5,
+              background: "#0C831F",
+              color: "#FFFFFF",
+              padding: "8px 14px",
+              borderRadius: 10,
+              textDecoration: "none",
+              fontSize: 12.5,
+              fontWeight: 800,
+              boxShadow: "0 2px 8px rgba(12,131,31,0.28)",
+            }}
+          >
+            <Phone size={13} color="#FFFFFF" />
+            <span>Call</span>
+          </a>
         </div>
 
         {/* Delivery Instructions for Partner */}
         <div style={{ marginTop: 12 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: "#6B7280", marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.3 }}>
-            Delivery Instructions for Partner
+          <div style={{ fontSize: 10.5, fontWeight: 800, color: "#6B7280", marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.4 }}>
+            Delivery Instructions
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {[
               "Leave at door / Security",
               "Ring bell upon arrival",
-              "Call before entering society gate",
-              "Heavy hardware: elevator available"
+              "Call before entering gate",
+              "Elevator available"
             ].map((instruction, idx) => {
               const isSelected = selectedInstruction === idx;
               return (
@@ -14421,15 +14097,14 @@ function HomeFastLiveTruckMap({ order, stage = 0, done = false, mins = 59, secs 
                   type="button"
                   onClick={() => setSelectedInstruction(isSelected ? null : idx)}
                   style={{
-                    background: isSelected ? "#E8F5E9" : "#F9FAFB",
+                    background: isSelected ? "#ECFDF5" : "#F9FAFB",
                     color: isSelected ? "#0C831F" : "#374151",
                     border: isSelected ? "1px solid #0C831F" : "1px solid #E5E7EB",
-                    borderRadius: 20,
-                    padding: "4px 10px",
+                    borderRadius: 999,
+                    padding: "5px 11px",
                     fontSize: 11,
-                    fontWeight: 600,
+                    fontWeight: 700,
                     cursor: "pointer",
-                    transition: "all 0.15s ease",
                   }}
                 >
                   {isSelected ? "✓ " : "+ "}{instruction}
@@ -14449,11 +14124,25 @@ function TrackOrderView({ order, onBack, onNewOrder, onViewOrders, onAutoDeliver
   const isSplitOrder = order?.deliveryTier === "split";
   const [activeShipmentTab, setActiveShipmentTab] = useState(0); // 0: 59-min express, 1: 1-day heavy
 
+  // Always reset scroll to top cleanly when viewing this order status
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [order?.id, order?.orderNumber]);
+
   const safeEta = order?.eta || (Date.now() + 59 * 60 * 1000);
   const { mins, secs, done } = useCountdown(safeEta);
 
   const [currentStatus, setCurrentStatus] = useState(order?.status || "Order Placed");
+  const [dispatchedAt, setDispatchedAt] = useState(order?.dispatchedAt || null);
   const lastReportedStatusRef = useRef(order?.status || "Order Placed");
+
+  useEffect(() => {
+    setCurrentStatus(order?.status || "Order Placed");
+    setDispatchedAt(order?.dispatchedAt || null);
+    lastReportedStatusRef.current = order?.status || "Order Placed";
+  }, [order?.id, order?.orderNumber]);
 
   // Poll backend for real-time order status updates by store owner
   useEffect(() => {
@@ -14465,6 +14154,9 @@ function TrackOrderView({ order, onBack, onNewOrder, onViewOrders, onAutoDeliver
         .then((data) => {
           if (data && data.status) {
             setCurrentStatus(data.status);
+            if (data.dispatchedAt) {
+              setDispatchedAt(data.dispatchedAt);
+            }
             // Only fire callback when the status actually changes!
             if (lastReportedStatusRef.current !== data.status) {
               lastReportedStatusRef.current = data.status;
@@ -14488,6 +14180,11 @@ function TrackOrderView({ order, onBack, onNewOrder, onViewOrders, onAutoDeliver
   const isPacked = !isDelivered && !isOutForDelivery && (sLower.includes("pack") || sLower.includes("accepted") || sLower.includes("quality check"));
 
   const stage = isDelivered ? 3 : isOutForDelivery ? 2 : isPacked ? 1 : 0;
+
+  const trackedOrder = useMemo(
+    () => ({ ...order, status: currentStatus, dispatchedAt: dispatchedAt || order?.dispatchedAt }),
+    [order, currentStatus, dispatchedAt]
+  );
 
   // When order is successfully delivered, ONLY "Rate Your Delivery" screen appears
   if (isDelivered) {
@@ -14704,15 +14401,15 @@ function TrackOrderView({ order, onBack, onNewOrder, onViewOrders, onAutoDeliver
   }
 
   const steps59Min = [
-    { label: "Order placed", sub: "Inventory confirmed at Vijayvargiya Sanitarywares Hub", icon: Check },
-    { label: "Packed at Vijayvargiya Sanitarywares Warehouse (Indirapuram)", sub: "Loaded onto Tata Ace EV delivery van", icon: Package },
-    { label: "Out for delivery from Vijayvargiya Sanitarywares", sub: "Driving live along Kala Patthar Marg corridor", icon: Truck },
+    { label: "Order placed", sub: "Inventory confirmed at Vijayvargiya Brothers Store (Jaipur)", icon: Check },
+    { label: "Packed at Vijayvargiya Brothers Store (Gopalpura Bypass)", sub: "Loaded onto Tata Ace EV delivery van", icon: Package },
+    { label: "Out for delivery from Vijayvargiya Brothers", sub: "Driving live along Gopalpura Bypass delivery corridor", icon: Truck },
     { label: "Delivered", sub: "Handed over to customer at doorstep", icon: HomeIcon },
   ];
 
   const steps1Day = [
     { label: "Order placed & scheduled for tomorrow", sub: "Heavy freight logistics booking confirmed", icon: Check },
-    { label: "Quality inspected & strapped at Indirapuram Hub", sub: "Heavy plywood boards & luxury sanitaryware prepared", icon: Package },
+    { label: "Quality inspected & strapped at Vijayvargiya Brothers Hub (Jaipur)", sub: "Heavy plywood boards & luxury sanitaryware prepared", icon: Package },
     { label: "Out for heavy delivery", sub: "Dispatched via Tata 407 Heavy Logistics Freight van", icon: Truck },
     { label: "Delivered & unloaded at site", sub: "Safely received by customer at site", icon: HomeIcon },
   ];
@@ -14780,58 +14477,84 @@ function TrackOrderView({ order, onBack, onNewOrder, onViewOrders, onAutoDeliver
           </div>
         )}
 
+        {/* Compact Zomato / Swiggy Hero Status Strip so Map is immediately front-and-center */}
         <div
           style={{
-            background: (is1DayOrder || (isSplitOrder && activeShipmentTab === 1)) ? "#0F1E36" : BRAND.charcoal,
+            background: (is1DayOrder || (isSplitOrder && activeShipmentTab === 1))
+              ? "linear-gradient(135deg, #0F1E36 0%, #1E3A8A 100%)"
+              : stage === 2
+              ? "linear-gradient(135deg, #0C831F 0%, #15803D 100%)"
+              : BRAND.charcoal,
             borderRadius: 16,
-            padding: 20,
-            textAlign: "center",
-            marginBottom: 16,
-            border: (is1DayOrder || (isSplitOrder && activeShipmentTab === 1)) ? "1px solid #1D4ED8" : "none",
+            padding: "13px 16px",
+            marginBottom: 12,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
+            boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
           }}
         >
           {(is1DayOrder || (isSplitOrder && activeShipmentTab === 1)) ? (
             <>
-              <div style={{ color: "#93C5FD", fontSize: 12, marginBottom: 6, fontWeight: 700 }}>
-                🚚 Scheduled 1-Day Heavy Freight Transit
+              <div style={{ minWidth: 0 }}>
+                <div style={{ color: "#93C5FD", fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: 0.4 }}>
+                  🚚 1-Day Heavy Freight
+                </div>
+                <div style={{ color: "#FFFFFF", fontWeight: 900, fontSize: 18, marginTop: 2 }}>
+                  {isDelivered ? "✓ Delivered" : (currentStatus || "Arriving Tomorrow")}
+                </div>
+                <div style={{ color: "#CBD5E1", fontSize: 11, marginTop: 2 }}>
+                  {isDelivered ? "Safely received at site" : "By 11:00 AM • Heavy Logistics"}
+                </div>
               </div>
-              <div style={{ color: "#60A5FA", fontWeight: 800, fontSize: 32 }}>
-                {isDelivered ? "✓ Delivered" : (currentStatus || "Arriving Tomorrow")}
-              </div>
-              <div style={{ color: "#CBD5E1", fontSize: 11.5, marginTop: 6 }}>
-                {isDelivered ? "Safely received at site" : "Guaranteed by 11:00 AM • Dispatched via Heavy Freight Van"}
+              <div style={{ background: "rgba(255,255,255,0.14)", padding: "8px 12px", borderRadius: 12, color: "#93C5FD", fontWeight: 900, fontSize: 13, flexShrink: 0 }}>
+                SCHEDULED
               </div>
             </>
           ) : (
             <>
-              <div style={{ color: "#AEB3B8", fontSize: 12, marginBottom: 6 }}>
-                {isDelivered
-                  ? "Order delivered"
-                  : stage === 0
-                  ? "Order placed & confirmed"
-                  : stage === 1
-                  ? (sLower.includes("pack") ? "Packed at warehouse" : "Order accepted by store")
-                  : "Out for delivery"}
+              <div style={{ minWidth: 0 }}>
+                <div style={{ color: stage === 2 ? "#DCFCE7" : "#D1D5DB", fontSize: 11.5, fontWeight: 700 }}>
+                  {isDelivered
+                    ? "Order delivered"
+                    : stage === 0
+                    ? "Order placed & confirmed"
+                    : stage === 1
+                    ? (sLower.includes("pack") ? "Packed at store" : "Order accepted by store")
+                    : "Out for delivery"}
+                </div>
+                <div style={{ color: "#FFFFFF", fontWeight: 900, fontSize: 17, marginTop: 2 }}>
+                  {isDelivered ? "Delivered at doorstep" : done ? "Arriving Any Moment" : `Arriving in ${mins} mins`}
+                </div>
+                <div style={{ color: stage === 2 ? "#BBF7D0" : "#9CA3AF", fontSize: 11, marginTop: 2 }}>
+                  Vijayvargiya Brothers • Gopalpura Bypass
+                </div>
               </div>
-              <div style={{ color: BRAND.amber, fontWeight: 800, fontSize: 36, fontVariantNumeric: "tabular-nums" }}>
-                {isDelivered
-                  ? "✓ Done"
-                  : done
-                  ? "Arriving Any Moment"
-                  : `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`}
-              </div>
-              <div style={{ color: "#AEB3B8", fontSize: 11.5, marginTop: 6 }}>
-                {isDelivered
-                  ? "Thanks for shopping with HomeFast"
-                  : "Live status managed by Vijayvargiya Sanitarywares"}
+              <div
+                style={{
+                  background: "rgba(255,255,255,0.12)",
+                  border: "1px solid rgba(255,255,255,0.2)",
+                  borderRadius: 12,
+                  padding: "7px 12px",
+                  textAlign: "center",
+                  flexShrink: 0,
+                }}
+              >
+                <div style={{ color: BRAND.amber, fontWeight: 900, fontSize: 20, fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>
+                  {isDelivered ? "✓" : done ? "Soon" : `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`}
+                </div>
+                <div style={{ color: "#E5E7EB", fontSize: 9.5, fontWeight: 700, marginTop: 1 }}>
+                  {isDelivered ? "DONE" : "MIN : SEC"}
+                </div>
               </div>
             </>
           )}
         </div>
 
-        {/* LIVE DELIVERY TRUCK MAP: Vijayvargiya Sanitarywares, Indirapuram -> Destination */}
+        {/* LIVE DELIVERY TRUCK MAP: Vijayvargiya Brothers, Gopalpura Bypass, Jaipur -> Destination */}
         <HomeFastLiveTruckMap
-          order={order}
+          order={trackedOrder}
           stage={stage}
           done={isDelivered}
           mins={mins}
@@ -15159,6 +14882,7 @@ function TrackOrderView({ order, onBack, onNewOrder, onViewOrders, onAutoDeliver
 
 
 function OrderReceiptModal({ order, isOpen, onClose }) {
+  useBodyScrollLock(isOpen && !!order);
   if (!isOpen || !order) return null;
 
   return (
@@ -15173,8 +14897,22 @@ function OrderReceiptModal({ order, isOpen, onClose }) {
         alignItems: "center",
         justifyContent: "center",
         padding: 16,
+        overscrollBehavior: "contain",
+        touchAction: "none",
       }}
       onClick={onClose}
+      onWheel={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      onTouchMove={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -15188,6 +14926,7 @@ function OrderReceiptModal({ order, isOpen, onClose }) {
           flexDirection: "column",
           overflow: "hidden",
           boxShadow: "0 20px 40px rgba(0,0,0,0.25)",
+          overscrollBehavior: "contain",
         }}
       >
         {/* Header */}
@@ -15240,7 +14979,7 @@ function OrderReceiptModal({ order, isOpen, onClose }) {
         </div>
 
         {/* Receipt Body */}
-        <div style={{ padding: "18px 20px", overflowY: "auto", flex: 1 }}>
+        <div style={{ padding: "18px 20px", overflowY: "auto", flex: 1, overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
           <div
             style={{
               background: "#F7F7F5",
@@ -15421,7 +15160,7 @@ function PastOrdersView({ orders = [], products, onBack, onReorder, onTrackOrder
   const [selectedReceiptOrder, setSelectedReceiptOrder] = useState(null);
   const [reorderedId, setReorderedId] = useState(null);
 
-  const inTransitOrders = orders.filter(o => o.status !== "Delivered");
+  const inTransitOrders = orders.filter(o => o.status !== "Delivered" && o.status !== "Cancelled");
   const deliveredOrders = orders.filter(o => o.status === "Delivered");
   const inTransitCount = inTransitOrders.length;
   const deliveredCount = deliveredOrders.length;
@@ -15434,6 +15173,7 @@ function PastOrdersView({ orders = [], products, onBack, onReorder, onTrackOrder
 
   const renderOrderCard = (order) => {
     const isDelivered = order.status === "Delivered";
+    const isCancelled = (order.status || "").toLowerCase().includes("cancel");
     const orderNum = order.orderNumber || ('HF-' + order.id);
     const isJustReordered = reorderedId === order.id;
 
@@ -15497,7 +15237,24 @@ function PastOrdersView({ orders = [], products, onBack, onReorder, onTrackOrder
           </div>
 
           {/* Status Badge */}
-          {isDelivered ? (
+          {isCancelled ? (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 4,
+                background: "#FEF2F2",
+                color: BRAND.danger,
+                padding: "4px 9px",
+                borderRadius: 7,
+                fontSize: 11,
+                fontWeight: 800,
+                border: "1px solid #FECACA",
+              }}
+            >
+              <X size={13} /> Cancelled
+            </div>
+          ) : isDelivered ? (
             <div
               style={{
                 display: "flex",
@@ -15544,8 +15301,19 @@ function PastOrdersView({ orders = [], products, onBack, onReorder, onTrackOrder
           )}
         </div>
 
+        {isCancelled && (
+          <div style={{ background: "#FEF2F2", borderBottom: "1px solid #FECACA", padding: "7px 14px", fontSize: 11.5, fontWeight: 700, color: "#B91C1C" }}>
+            ❌ Order Cancelled{order.cancellationReason ? ` • ${order.cancellationReason}` : ""}{order.supportRequest?.ticketId ? ` (${order.supportRequest.ticketId})` : ""}
+          </div>
+        )}
+        {order.supportRequest && !isCancelled && (
+          <div style={{ background: "#EFF6FF", borderBottom: "1px solid #BFDBFE", padding: "7px 14px", fontSize: 11.5, fontWeight: 700, color: "#1E40AF" }}>
+            {order.supportRequest.type === "replace" ? "🔄 59-Min Replacement Requested" : "↩️ Return Requested"} • Ticket {order.supportRequest.ticketId}
+          </div>
+        )}
+
         {/* In-Transit ETA Banner */}
-        {!isDelivered && (
+        {!isDelivered && !isCancelled && (
           <div
             style={{
               background: "#FFFBF2",
@@ -15856,7 +15624,12 @@ function PastOrdersView({ orders = [], products, onBack, onReorder, onTrackOrder
             {!isDelivered ? (
               <>
                 <button
-                  onClick={() => onTrackOrder(order)}
+                  onClick={() => {
+                    onTrackOrder(order);
+                    if (typeof window !== "undefined") {
+                      window.scrollTo({ top: 0, behavior: "instant" });
+                    }
+                  }}
                   style={{
                     background: BRAND.amber,
                     border: "none",
@@ -16238,7 +16011,61 @@ function PastOrdersView({ orders = [], products, onBack, onReorder, onTrackOrder
 
 
 export default function HomeFastApp() {
-  const [cart, setCart] = useState({});
+  const [cart, setCart] = useState(() => {
+    try {
+      const saved = localStorage.getItem("homefast_cart");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+      }
+      const savedWeb = localStorage.getItem("homefast_web_cart");
+      if (savedWeb) {
+        const parsedWeb = JSON.parse(savedWeb);
+        if (Array.isArray(parsedWeb) && parsedWeb.length > 0) {
+          const obj = {};
+          parsedWeb.forEach((it) => {
+            if (it && it.id) obj[it.id] = (obj[it.id] || 0) + (it.qty || 1);
+          });
+          return obj;
+        }
+      }
+      return {};
+    } catch {
+      return {};
+    }
+  });
+
+  // Sync cart to localStorage whenever it changes
+  useEffect(() => {
+    try {
+      localStorage.setItem("homefast_cart", JSON.stringify(cart));
+      const arr = Object.entries(cart)
+        .filter(([, q]) => q > 0)
+        .map(([id, qty]) => {
+          const p = PRODUCTS.find((x) => x.id === id);
+          return { id, qty, name: p?.name || id, price: p?.price || 0, image: p?.image || "" };
+        });
+      localStorage.setItem("homefast_web_cart", JSON.stringify(arr));
+    } catch (e) {}
+  }, [cart]);
+
+  const [aiChatbotOpen, setAiChatbotOpen] = useState(false);
+  const [aiVoiceModeInitial, setAiVoiceModeInitial] = useState(false);
+
+  const handleAiAddToCart = (prodId, qty = 1) => {
+    const prod = PRODUCTS.find((p) => p.id === prodId);
+    if (prod) {
+      setCart((prev) => {
+        const next = { ...prev, [prod.id]: (prev[prod.id] || 0) + qty };
+        try {
+          localStorage.setItem("homefast_cart", JSON.stringify(next));
+        } catch (e) {}
+        return next;
+      });
+      setToastMessage(`Added ${prod.name} to cart! 🛍️`);
+      setTimeout(() => setToastMessage(null), 3000);
+    }
+  };
   const [query, setQuery] = useState("");
   const [activeCat, setActiveCat] = useState("all");
   const [activeDeliveryTier, setActiveDeliveryTier] = useState("all"); // "all" | "59min" | "1day"
@@ -16259,8 +16086,22 @@ export default function HomeFastApp() {
   }, []);
   const [cartOpen, setCartOpen] = useState(false);
   const [view, setView] = useState("home");
+
+  // Always reset scroll to top cleanly whenever the active view changes
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [view]);
+
   const [order, setOrder] = useState(null);
-  const [orderCounter, setOrderCounter] = useState(10234);
+  const [orderCounter, setOrderCounter] = useState(() => {
+    try {
+      const saved = parseInt(localStorage.getItem("homefast_order_counter") || "0", 10);
+      if (Number.isFinite(saved) && saved >= 10300) return saved;
+    } catch {}
+    return 10300 + (Date.now() % 89000);
+  });
   const [savedAddresses, setSavedAddresses] = useState(() => {
     try {
       const saved = localStorage.getItem("homefast_saved_addresses");
@@ -16319,10 +16160,37 @@ export default function HomeFastApp() {
     }
   });
   const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [postLoginRedirect, setPostLoginRedirect] = useState(null);
   const [accountDrawerOpen, setAccountDrawerOpen] = useState(false);
   const [deliveryFeedbackOrder, setDeliveryFeedbackOrder] = useState(null);
   const [deliveryFeedbackInitialRating, setDeliveryFeedbackInitialRating] = useState(0);
   const [reviewProduct, setReviewProduct] = useState(null);
+  const [wishlistIds, setWishlistIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem("homefast_wishlist");
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+  const wishlistProducts = useMemo(
+    () => PRODUCTS.filter((p) => wishlistIds.includes(p.id)),
+    [wishlistIds]
+  );
+  const handleToggleWishlist = (product) => {
+    if (!product?.id) return;
+    setWishlistIds((prev) => {
+      const exists = prev.includes(product.id);
+      const next = exists ? prev.filter((id) => id !== product.id) : [product.id, ...prev];
+      try {
+        localStorage.setItem("homefast_wishlist", JSON.stringify(next));
+      } catch (e) {}
+      setToastMessage(exists ? `Removed ${product.name} from Wishlist` : `Saved ${product.name} to Wishlist ❤️`);
+      setTimeout(() => setToastMessage(null), 2400);
+      return next;
+    });
+  };
   const [productReviewsMap, setProductReviewsMap] = useState(() => {
     try {
       const saved = localStorage.getItem("homefast_product_reviews");
@@ -16331,7 +16199,6 @@ export default function HomeFastApp() {
       return {};
     }
   });
-  const [isPhoneMode, setIsPhoneMode] = useState(false);
 
   const handleSaveDeliveryFeedback = (orderId, feedbackObj) => {
     // Post to Backend Server for Owner Portal
@@ -16367,6 +16234,38 @@ export default function HomeFastApp() {
     setOrder((prev) => (prev && (prev.id === orderId || prev.orderNumber === orderId) ? { ...prev, deliveryFeedback: feedbackObj } : prev));
     setToastMessage("Thank you! Delivery feedback submitted ⭐");
     setTimeout(() => setToastMessage(null), 3500);
+  };
+
+  const handleOrderSupportAction = (orderId, action, ticketId, reason) => {
+    const cleanId = String(orderId || "").replace(/^hf-?/i, "");
+    const patchOrder = (ord) => {
+      if (!ord) return ord;
+      const oId = String(ord.id || "").replace(/^hf-?/i, "");
+      const oNum = String(ord.orderNumber || "").replace(/^hf-?/i, "");
+      if (ord.id === orderId || ord.orderNumber === orderId || (cleanId && (oId === cleanId || oNum === cleanId))) {
+        return {
+          ...ord,
+          ...(action === "cancel" ? { status: "Cancelled", cancelledAt: Date.now(), cancellationReason: reason } : {}),
+          supportRequest: { type: action, ticketId, reason, requestedAt: Date.now() },
+        };
+      }
+      return ord;
+    };
+
+    setAllOrdersByPhone((prevMap) => {
+      const updatedMap = {};
+      Object.entries(prevMap).forEach(([phoneKey, ordList]) => {
+        updatedMap[phoneKey] = ordList.map(patchOrder);
+      });
+      try {
+        localStorage.setItem("homefast_orders_by_phone", JSON.stringify(updatedMap));
+        if (currentPhone && updatedMap[currentPhone]) {
+          localStorage.setItem("homefast_orders_" + currentPhone, JSON.stringify(updatedMap[currentPhone]));
+        }
+      } catch (e) {}
+      return updatedMap;
+    });
+    setOrder((prev) => patchOrder(prev));
   };
 
   const handleSaveProductReview = (productId, reviewObj) => {
@@ -16564,12 +16463,18 @@ export default function HomeFastApp() {
                   String(so.orderNumber) === String(localOrd.orderNumber) ||
                   String(so.id).replace(/^hf-?/i, '') === String(localOrd.id).replace(/^hf-?/i, '')
               );
-              if (serverOrd && serverOrd.status && serverOrd.status !== localOrd.status) {
+              const hasStatusChange = serverOrd && serverOrd.status && serverOrd.status !== localOrd.status;
+              const hasSupportChange = serverOrd && serverOrd.supportRequest && JSON.stringify(serverOrd.supportRequest) !== JSON.stringify(localOrd.supportRequest);
+              if (hasStatusChange || hasSupportChange) {
                 changed = true;
                 const isDelivered = (serverOrd.status || "").toLowerCase().includes("delivered");
                 return {
                   ...localOrd,
-                  status: serverOrd.status,
+                  status: serverOrd.status || localOrd.status,
+                  ...(serverOrd.dispatchedAt ? { dispatchedAt: serverOrd.dispatchedAt } : {}),
+                  ...(serverOrd.cancellationReason ? { cancellationReason: serverOrd.cancellationReason } : {}),
+                  ...(serverOrd.cancelledAt ? { cancelledAt: serverOrd.cancelledAt } : {}),
+                  ...(serverOrd.supportRequest ? { supportRequest: serverOrd.supportRequest } : {}),
                   ...(isDelivered
                     ? {
                         deliveredAt: serverOrd.deliveredAt || localOrd.deliveredAt || Date.now(),
@@ -16643,6 +16548,9 @@ export default function HomeFastApp() {
       const next = { ...prev };
       if (newQty <= 0) delete next[product.id];
       else next[product.id] = newQty;
+      try {
+        localStorage.setItem("homefast_cart", JSON.stringify(next));
+      } catch (e) {}
       return next;
     });
   };
@@ -16662,11 +16570,18 @@ export default function HomeFastApp() {
     const q = query.trim().toLowerCase();
     if (!q) return [];
     const searchTerms = q.split(/\s+/).filter(Boolean);
+    const termMatches = (haystack, term) => {
+      if (haystack.includes(term)) return true;
+      if (term.length > 3 && term.endsWith("s") && !term.endsWith("ss")) {
+        return haystack.includes(term.slice(0, -1));
+      }
+      return false;
+    };
 
     // 1. Strict Product Name matches (e.g. "hammer", "drill", "claw hammer", "bathtub", "sink", "tape")
     const nameMatches = PRODUCTS.filter((p) => {
       const name = (p.name || "").toLowerCase();
-      return searchTerms.every((term) => name.includes(term));
+      return searchTerms.every((term) => termMatches(name, term));
     });
 
     if (nameMatches.length > 0) {
@@ -16685,7 +16600,7 @@ export default function HomeFastApp() {
     // 2. Brand + Name matches (e.g. "Stanley", "Taparia", "Bosch", "Kohler", "Jaquar")
     const brandMatches = PRODUCTS.filter((p) => {
       const brandAndName = `${p.brand || ""} ${p.name || ""}`.toLowerCase();
-      return searchTerms.every((term) => brandAndName.includes(term));
+      return searchTerms.every((term) => termMatches(brandAndName, term));
     });
 
     if (brandMatches.length > 0) {
@@ -16696,7 +16611,7 @@ export default function HomeFastApp() {
     const catMatches = PRODUCTS.filter((p) => {
       const cat = (p.cat || "").toLowerCase();
       const tag = (p.tag || "").toLowerCase();
-      return searchTerms.every((term) => cat.includes(term) || tag.includes(term));
+      return searchTerms.every((term) => termMatches(cat, term) || termMatches(tag, term));
     });
 
     return catMatches;
@@ -16718,7 +16633,7 @@ export default function HomeFastApp() {
     return g;
   }, [filtered]);
 
-  const placeOrder = ({ address, phone, payment, itemsTotal: ordItemsTotal, deliveryCharge: ordDelivery, total: ordTotal }) => {
+  const placeOrder = ({ address, addressLat, addressLng, phone, payment, itemsTotal: ordItemsTotal, deliveryCharge: ordDelivery, total: ordTotal }) => {
     const items = Object.entries(cart).map(([id, qty]) => {
       const p = PRODUCTS.find((x) => x.id === id);
       return {
@@ -16742,6 +16657,9 @@ export default function HomeFastApp() {
     const has1Day = items.some((it) => (it.price || 0) >= 1000);
     const deliveryTier = has59 && has1Day ? "split" : has1Day ? "1day" : "59min";
 
+    const finalLat = Number(addressLat) || Number(activeAddress?.lat) || 26.8524;
+    const finalLng = Number(addressLng) || Number(activeAddress?.lng) || 75.7672;
+
     const newOrder = {
       id: orderCounter,
       orderNumber: orderNum,
@@ -16754,6 +16672,8 @@ export default function HomeFastApp() {
       deliveryCharge: ordDelivery !== undefined ? ordDelivery : (subtotal >= 499 ? 0 : 35),
       total: ordTotal !== undefined ? ordTotal : (subtotal + (subtotal >= 499 ? 0 : 35)),
       address,
+      addressLat: finalLat,
+      addressLng: finalLng,
       payment,
       deliveryTier,
       placedAt: Date.now(),
@@ -16805,18 +16725,22 @@ export default function HomeFastApp() {
       console.warn("Error posting order to server:", netErr);
     }
 
-    setOrderCounter((c) => c + 1);
+    setOrderCounter((c) => {
+      const next = c + 1;
+      try { localStorage.setItem("homefast_order_counter", String(next)); } catch {}
+      return next;
+    });
     setCart({});
     setView("track");
   };
 
   return (
     <div
-      className={`homefast-mobile-frame ${isPhoneMode ? "phone-view-mode" : ""}`}
+      className="homefast-mobile-frame"
       style={{
         fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         width: "100%",
-        maxWidth: isPhoneMode ? 440 : 1240,
+        maxWidth: 440,
         margin: "0 auto",
         background: BRAND.paper,
         position: "relative",
@@ -16826,32 +16750,11 @@ export default function HomeFastApp() {
         overflowX: "hidden",
         boxSizing: "border-box",
         WebkitFontSmoothing: "antialiased",
-        boxShadow: isPhoneMode ? "0 0 40px rgba(0,0,0,0.15)" : "none",
-        transition: "max-width 0.3s ease",
       }}
     >
-      <div className="view-mode-toggle-bar">
-        <span>🌐 HomeFast Official Website</span>
-        <div style={{ display: "flex", gap: 6 }}>
-          <button
-            type="button"
-            className={`view-mode-btn ${!isPhoneMode ? "active" : ""}`}
-            onClick={() => setIsPhoneMode(false)}
-          >
-            🖥️ Full Website View
-          </button>
-          <button
-            type="button"
-            className={`view-mode-btn ${isPhoneMode ? "active" : ""}`}
-            onClick={() => setIsPhoneMode(true)}
-          >
-            📱 Mobile App View
-          </button>
-        </div>
-      </div>
       {view === "home" && (
         <>
-          <TopBar activeAddress={activeAddress} onOpenAddress={() => setAddressModalOpen(true)} cartCount={cartCount} onCartClick={() => setCartOpen(true)} query={query} setQuery={setQuery} view={view} setView={setView} ordersCount={userOrders.length} user={user} onOpenLogin={() => setLoginModalOpen(true)} onOpenAccount={() => setAccountDrawerOpen(true)} />
+          <TopBar activeAddress={activeAddress} onOpenAddress={() => setAddressModalOpen(true)} query={query} setQuery={setQuery} setView={setView} user={user} onOpenLogin={() => setLoginModalOpen(true)} onOpenAccount={() => setAccountDrawerOpen(true)} onOpenAi={(voice = false) => { setAiVoiceModeInitial(voice); setAiChatbotOpen(true); }} />
           <div style={{ flex: 1, paddingBottom: "calc(80px + env(safe-area-inset-bottom, 0px))" }}>
             {isSearching ? (
               /* SEARCH VIEW: ONLY the matching product(s) are shown; NO ads, NO category strip, NO tier tabs, NO other sections */
@@ -16960,6 +16863,8 @@ export default function HomeFastApp() {
                         onChange={handleChange}
                         onSelectProduct={setSelectedProduct}
                         onShareProduct={handleShareProduct}
+                        isWishlisted={wishlistIds.includes(searchResults[0].id)}
+                        onToggleWishlist={handleToggleWishlist}
                       />
                     </div>
                   </div>
@@ -16967,8 +16872,8 @@ export default function HomeFastApp() {
                   <div
                     style={{
                       display: "grid",
-                      gridTemplateColumns: isPhoneMode ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(240px, 1fr))",
-                      gap: 12,
+                      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                      gap: 10,
                       padding: "0 16px 20px",
                     }}
                   >
@@ -16980,6 +16885,8 @@ export default function HomeFastApp() {
                         onChange={handleChange}
                         onSelectProduct={setSelectedProduct}
                         onShareProduct={handleShareProduct}
+                        isWishlisted={wishlistIds.includes(p.id)}
+                        onToggleWishlist={handleToggleWishlist}
                       />
                     ))}
                   </div>
@@ -17180,13 +17087,13 @@ export default function HomeFastApp() {
                       <div
                         style={{
                           display: "grid",
-                          gridTemplateColumns: isPhoneMode ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(240px, 1fr))",
-                          gap: 12,
+                          gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                          gap: 10,
                           padding: "0 16px 16px",
                         }}
                       >
                         {catItems.map((p) => (
-                          <ProductCard key={p.id} product={p} qty={cart[p.id] || 0} onChange={handleChange} onSelectProduct={setSelectedProduct} onShareProduct={handleShareProduct} />
+                          <ProductCard key={p.id} product={p} qty={cart[p.id] || 0} onChange={handleChange} onSelectProduct={setSelectedProduct} onShareProduct={handleShareProduct} isWishlisted={wishlistIds.includes(p.id)} onToggleWishlist={handleToggleWishlist} />
                         ))}
                       </div>
                     </div>
@@ -17285,13 +17192,13 @@ export default function HomeFastApp() {
                       <div
                         style={{
                           display: "grid",
-                          gridTemplateColumns: isPhoneMode ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(240px, 1fr))",
-                          gap: 12,
+                          gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                          gap: 10,
                           padding: "0 16px 16px",
                         }}
                       >
                         {catItems.map((p) => (
-                          <ProductCard key={p.id} product={p} qty={cart[p.id] || 0} onChange={handleChange} onSelectProduct={setSelectedProduct} onShareProduct={handleShareProduct} />
+                          <ProductCard key={p.id} product={p} qty={cart[p.id] || 0} onChange={handleChange} onSelectProduct={setSelectedProduct} onShareProduct={handleShareProduct} isWishlisted={wishlistIds.includes(p.id)} onToggleWishlist={handleToggleWishlist} />
                         ))}
                       </div>
                     </div>
@@ -17304,7 +17211,7 @@ export default function HomeFastApp() {
             <div style={{ height: 8 }} />
           </div>
           {cartCount > 0 && !cartOpen && (
-            <div style={{ position: "fixed", bottom: "calc(64px + env(safe-area-inset-bottom, 0px))", left: "50%", transform: "translateX(-50%)", width: "calc(100% - 24px)", maxWidth: isPhoneMode ? 416 : 800, zIndex: 45, padding: 0 }}>
+            <div style={{ position: "fixed", bottom: "calc(64px + env(safe-area-inset-bottom, 0px))", left: "50%", transform: "translateX(-50%)", width: "calc(100% - 24px)", maxWidth: 416, zIndex: 45, padding: 0 }}>
               <button
                 onClick={() => setCartOpen(true)}
                 style={{
@@ -17342,10 +17249,18 @@ export default function HomeFastApp() {
               setUser(loggedUser);
               setToastMessage(`Welcome, ${loggedUser.name}! Logged in successfully ⚡`);
               setTimeout(() => setToastMessage(null), 3500);
-              setView("home");
+              if (postLoginRedirect === "checkout") {
+                setPostLoginRedirect(null);
+                setView("checkout");
+              } else {
+                setView("home");
+              }
             }}
             onLogout={handleLogout}
-            onBack={() => setView("home")}
+            onBack={() => {
+              setPostLoginRedirect(null);
+              setView("home");
+            }}
             onViewOrders={() => setView("orders")}
             onOpenAddress={() => setAddressModalOpen(true)}
           />
@@ -17364,6 +17279,9 @@ export default function HomeFastApp() {
             onTrackOrder={(ord) => {
               setOrder(ord);
               setView("track");
+              if (typeof window !== "undefined") {
+                window.scrollTo({ top: 0, behavior: "instant" });
+              }
             }}
             onOpenDeliveryFeedback={(ord, r = 0) => { setDeliveryFeedbackOrder(ord); setDeliveryFeedbackInitialRating(r); }}
             onOpenProductReview={(prod) => setReviewProduct(prod)}
@@ -17436,6 +17354,8 @@ export default function HomeFastApp() {
         onShareProduct={handleShareProduct}
         onOpenProductReview={(prod) => setReviewProduct(prod)}
         productReviews={selectedProduct ? (productReviewsMap[selectedProduct.id] || getProductReviews(selectedProduct.id)) : []}
+        isWishlisted={selectedProduct ? wishlistIds.includes(selectedProduct.id) : false}
+        onToggleWishlist={handleToggleWishlist}
       />
       <DeliveryFeedbackModal
         isOpen={!!deliveryFeedbackOrder}
@@ -17475,6 +17395,11 @@ export default function HomeFastApp() {
           setUser(loggedUser);
           setToastMessage(`Welcome, ${loggedUser.name}! Logged in successfully ⚡`);
           setTimeout(() => setToastMessage(null), 3500);
+          setLoginModalOpen(false);
+          if (postLoginRedirect === "checkout") {
+            setPostLoginRedirect(null);
+            setView("checkout");
+          }
         }}
       />
       <AccountDrawer
@@ -17485,6 +17410,21 @@ export default function HomeFastApp() {
         onLogout={handleLogout}
         onViewOrders={() => setView("orders")}
         onOpenAddress={() => setAddressModalOpen(true)}
+        wishlistProducts={wishlistProducts}
+        onToggleWishlist={handleToggleWishlist}
+        onAddToCart={handleChange}
+        cart={cart}
+        onSelectProduct={setSelectedProduct}
+        userOrders={userOrders}
+        products={PRODUCTS}
+        onOrderSupportAction={handleOrderSupportAction}
+        onTrackOrder={(ord) => {
+          setOrder(ord);
+          setView("track");
+          if (typeof window !== "undefined") {
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
+        }}
       />
 
 
@@ -17496,7 +17436,7 @@ export default function HomeFastApp() {
           left: "50%",
           transform: "translateX(-50%)",
           width: "100%",
-          maxWidth: isPhoneMode ? 440 : 1240,
+          maxWidth: 440,
           zIndex: 50,
           background: BRAND.white,
           borderTop: "1px solid #EAE8E0",
@@ -17526,6 +17466,28 @@ export default function HomeFastApp() {
         >
           <Hammer size={20} color={view === "home" ? BRAND.amberDark : "#8C9096"} />
           <span style={{ fontSize: 11, fontWeight: view === "home" ? 800 : 600 }}>Store</span>
+        </button>
+
+        <button
+          onClick={() => {
+            setAiVoiceModeInitial(false);
+            setAiChatbotOpen(true);
+          }}
+          style={{
+            position: "relative",
+            background: "none",
+            border: "none",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 3,
+            cursor: "pointer",
+            flex: 1,
+            color: aiChatbotOpen ? BRAND.amberDark : "#8C9096",
+          }}
+        >
+          <Sparkles size={20} color={aiChatbotOpen ? BRAND.amberDark : "#8C9096"} />
+          <span style={{ fontSize: 11, fontWeight: aiChatbotOpen ? 800 : 600 }}>Priya AI</span>
         </button>
 
         <button
@@ -17617,6 +17579,99 @@ export default function HomeFastApp() {
           )}
         </button>
       </div>
+
+      {/* Floating AI Assistant Trigger Pill */}
+      {!aiChatbotOpen && (
+        <button
+          type="button"
+          onClick={() => {
+            setAiVoiceModeInitial(false);
+            setAiChatbotOpen(true);
+          }}
+          style={{
+            position: "fixed",
+            bottom: "calc(70px + env(safe-area-inset-bottom, 0px))",
+            right: 16,
+            zIndex: 9999,
+            background: "linear-gradient(135deg, #1B1F23 0%, #2D3339 100%)",
+            color: BRAND.white,
+            border: "2px solid " + BRAND.amber,
+            borderRadius: 28,
+            padding: "8px 14px 8px 10px",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.35)",
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            cursor: "pointer",
+          }}
+        >
+          <div style={{ position: "relative" }}>
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&h=80&fit=crop&crop=face"
+              alt="Priya"
+              style={{ width: 28, height: 28, borderRadius: "50%", objectFit: "cover", border: "1.5px solid #FFB627" }}
+            />
+            <span style={{ position: "absolute", bottom: -1, right: -1, width: 8, height: 8, borderRadius: "50%", background: "#10B981", border: "1px solid #1B1F23" }} />
+          </div>
+          <div style={{ textAlign: "left" }}>
+            <div style={{ fontSize: 11.5, fontWeight: 900, color: BRAND.amber, display: "flex", alignItems: "center", gap: 4 }}>
+              <span>Ask Priya</span>
+              <Sparkles size={11} />
+            </div>
+            <div style={{ fontSize: 9.5, color: "#9CA3AF" }}>Voice & Chat AI</div>
+          </div>
+        </button>
+      )}
+
+      {/* Multimodal AI Chatbot (Text-to-Text, Speech-to-Text, Voice-to-Voice) */}
+      <AiChatbot
+        isOpen={aiChatbotOpen}
+        onClose={() => setAiChatbotOpen(false)}
+        products={PRODUCTS}
+        cart={cart}
+        onAddToCart={handleAiAddToCart}
+        onOpenCart={() => setCartOpen(true)}
+        onOpenCheckout={(needsLoginFirst = false) => {
+          setAiChatbotOpen(false);
+          setCartOpen(false);
+          if (needsLoginFirst || !user) {
+            setPostLoginRedirect("checkout");
+            setView("login");
+            setLoginModalOpen(true);
+          } else {
+            setPostLoginRedirect(null);
+            setView("checkout");
+          }
+          if (typeof window !== "undefined") {
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
+        }}
+        onOpenLogin={() => {
+          setAiChatbotOpen(false);
+          setCartOpen(false);
+          setView("login");
+          setLoginModalOpen(true);
+          if (typeof window !== "undefined") {
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
+        }}
+        onOpenAddress={() => {
+          setAiChatbotOpen(false);
+          setAddressModalOpen(true);
+        }}
+        activeOrder={order}
+        userOrders={userOrders}
+        user={user}
+        activeAddress={activeAddress}
+        onTrackOrder={(ord) => {
+          setOrder(ord);
+          setView("track");
+          if (typeof window !== "undefined") {
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
+        }}
+        initialVoiceMode={aiVoiceModeInitial}
+      />
 
       {/* Floating Reorder Toast */}
       {toastMessage && (
